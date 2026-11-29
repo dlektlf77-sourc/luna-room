@@ -501,7 +501,7 @@
 
   <div class="links">
     <a class="linkbtn" href="https://dlektlf77-sourc.github.io/dasil-office/" target="_blank" rel="noopener">다실님 오피스<span>↗</span></a>
-    <a class="linkbtn" href="https://ceheomdan-jeoncemogrog.hatch.space/" target="_blank" rel="noopener noreferrer">체험단 전체목록<span>↗</span></a>
+    <button class="linkbtn" type="button" id="goList">체험단 전체목록<span>↓</span></button>
   </div>
 
   <div class="sum" aria-label="요약">
@@ -1183,6 +1183,16 @@
       paint();
     });
   }
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('goList');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var t=document.getElementById('tab-musinsa');
+    if(t){ t.click(); t.scrollIntoView({block:'start'}); }
+  });
 })();
 </script>
 </body>
