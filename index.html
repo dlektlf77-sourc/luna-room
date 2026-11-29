@@ -246,17 +246,30 @@
   .roomart .lu-top{fill:#E7A9B4}
   .roomart .lu-arm{fill:#F6D6C0}
   .roomart .lu-paper{fill:#FFFDF6;stroke:#D9C6AC;stroke-width:.6}
+  .roomart .lu-line{stroke:#C9B49B;stroke-width:.5;stroke-linecap:round}
+  .roomart .lu-hand{fill:#F6D6C0}
+  .roomart .lu-armStroke{fill:none;stroke:#F6D6C0;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+  .roomart .lu-eye{fill:#4A3A33}
+  .roomart .lu-mouth{fill:none;stroke:#C08878;stroke-width:.75;stroke-linecap:round}
+  .roomart .lu-cupHandle{fill:none;stroke:#D8C3AB;stroke-width:1.1}
   .roomart .lu-cup{fill:#F3E4D2}
+  .roomart .lu-noteShape{fill:#F0DEC4;stroke:#D9C6AC;stroke-width:.45}
+  .roomart .lu-lid{fill:#D9CDB6;stroke:#BCA484;stroke-width:.5}
+  .roomart .lu-glare{fill:#F7F2E6}
+  .roomart .lu-base{fill:#E4D8C2;stroke:#BCA484;stroke-width:.5}
+  .roomart .lu-keys{fill:#CFC0A6}
+  .roomart .lu-kbline{stroke:#C4AC8A;stroke-width:.45}
   .roomart .lu-steam{stroke:#C9B49B;stroke-width:1.1;stroke-linecap:round;opacity:.6}
   .roomart .lu-dot{fill:#B99BA2}
-  .roomart .lu-head{animation:luHead 3.4s ease-in-out infinite;transform-origin:206px 218px}
-  .roomart .lu-arm-t{animation:luType 1.15s ease-in-out infinite;transform-origin:213px 231px}
+  .roomart .lu-headwrap{transform:rotate(5deg);transform-origin:190px 221px}
+  .roomart .lu-head{animation:luHead 3.4s ease-in-out infinite;transform-origin:190px 214px}
+  .roomart .lu-arm-far{animation:luType 1.05s ease-in-out infinite;transform-origin:196.6px 226.4px}
   .roomart .lu-steam{animation:luSteam 2.6s ease-in-out infinite}
   .roomart .lu-dot1{animation:luDot 1.5s ease-in-out infinite}
   .roomart .lu-dot2{animation:luDot 1.5s ease-in-out .25s infinite}
   .roomart .lu-dot3{animation:luDot 1.5s ease-in-out .5s infinite}
   @keyframes luHead{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.1px)}}
-  @keyframes luType{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}}
+  @keyframes luType{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-2.6deg)}65%{transform:rotate(1.6deg)}}
   @keyframes luSteam{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.65;transform:translateY(-2.2px)}}
   @keyframes luDot{0%,100%{opacity:.18}50%{opacity:.95}}
   .roomart .rm-hand{stroke:#A98A63;stroke-width:1.6;stroke-linecap:round}
@@ -617,21 +630,37 @@
 <ellipse class="rm-leaf" cx="101" cy="238" rx="7" ry="4"/>
 <!-- 루나 (일하는 중) -->
 <g class="lu">
-<ellipse class="rm-shadow" cx="205" cy="252" rx="17" ry="7"/>
-<polygon class="lu-top" points="196,224 216,224 219,249 193,249"/>
-<polygon class="lu-arm" points="196,228 200,230 198,241 194,239"/>
-<polygon class="lu-arm-t lu-arm" points="213,230 218,231 231,226 229,222"/>
-<g class="lu-head">
-<circle class="lu-skin" cx="206" cy="217" r="8.4"/>
-<polygon class="lu-hair" points="197,215 197,209 202,205 210,205 215,209 215,216 212,211 206,209 200,211 198,216"/>
-<circle class="lu-hair" cx="206" cy="204.6" r="4.2"/>
+<ellipse class="rm-shadow" cx="188" cy="250" rx="12" ry="4"/>
+<g class="lu-laptop">
+<polygon class="lu-lid" points="196,216 218,226 218,209 196,199"/>
+<polygon class="lu-glare" points="198.6,214.6 215.4,222.4 215.4,211.6 198.6,203.8"/>
+<polygon class="lu-base" points="196,216 218,226 211,232 189,222"/>
+<polygon class="lu-keys" points="197.6,217.6 214.2,225.2 209.4,229.2 192.8,221.6"/>
 </g>
-<polygon class="lu-paper" points="228,220 240,216 240,222 228,226"/>
-<polygon class="lu-cup" points="186,236 194,236 193,242 187,242"/>
-<path class="lu-steam" d="M189,234 q1.6,-2 0,-4"/>
-<circle class="lu-dot lu-dot1" cx="200" cy="196" r="1.5"/>
-<circle class="lu-dot lu-dot2" cx="205" cy="196" r="1.5"/>
-<circle class="lu-dot lu-dot3" cx="210" cy="196" r="1.5"/>
+<path class="lu-top" d="M182.6,224 Q190,221 197.4,224 L198.4,247 Q190,249.9 181.6,247 Z"/>
+<path class="lu-armStroke lu-arm-far" d="M196.6,226.4 Q202.4,228.4 207.4,227.4"/>
+<circle class="lu-hand" cx="208" cy="227.2" r="1.7"/>
+<path class="lu-armStroke" d="M184.4,226.4 Q190,230 196.6,229.6"/>
+<circle class="lu-hand" cx="197.2" cy="229.6" r="1.65"/>
+<g class="lu-headwrap"><g class="lu-head">
+<circle class="lu-hair" cx="190" cy="212.4" r="8"/>
+<ellipse class="lu-skin" cx="190" cy="215" rx="5.7" ry="6.3"/>
+<path class="lu-hair" d="M184.3,214.8 A5.7,6.3 0 0 1 195.7,214.8 Q195.7,209.2 190,208.2 Q184.3,209.2 184.3,214.8 Z"/>
+<circle class="lu-hair" cx="190" cy="204.2" r="3.5"/>
+<circle class="lu-eye" cx="188.1" cy="216.4" r=".82"/>
+<circle class="lu-eye" cx="191.9" cy="216.4" r=".82"/>
+<path class="lu-mouth" d="M188.8,218.7 q1.4,1.1 2.8,0"/>
+</g></g>
+</g>
+<g class="lu-cupg">
+<polygon class="lu-cup" points="241,214 246.4,216.4 246,220.6 240.6,218.2"/>
+<path class="lu-cupHandle" d="M246.4,215.6 q2.2,1.3 1.5,2.9"/>
+<path class="lu-steam" d="M242,210.8 q1.4,-1.8 0,-3.6"/>
+</g>
+<g class="lu-think">
+<circle class="lu-dot lu-dot1" cx="174" cy="198" r="1.3"/>
+<circle class="lu-dot lu-dot2" cx="178.2" cy="194" r="1.6"/>
+<circle class="lu-dot lu-dot3" cx="183" cy="190" r="1.9"/>
 </g>
 </svg>
           <span class="lamp-glow" aria-hidden="true"></span>
