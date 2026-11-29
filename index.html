@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EDE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1915" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:,">
+<title>루나 방</title>
+<style>
+  :root{
+    --bg:#F3EDE3;
+    --bg-glow:#FBF4E6;
+    --surface:#FFFDF7;
+    --surface-2:#F8F2E7;
+    --surface-3:#F2EADC;
+    --line:#E4D7C3;
+    --line-soft:#EFE6D6;
+    --ink:#2A211A;
+    --ink-2:#4A3E33;
+    --muted:#8B7E6E;
+    --muted-2:#A2957F;
+    --wood:#B4874F;
+    --wood-2:#8A5F35;
+    --wood-soft:#F4E7D2;
+    --rose:#C9737F;
+    --rose-deep:#B25F6C;
+    --rose-soft:#FBEDEE;
+    --rose-line:#F1D7D8;
+    --sage:#6E8C6B;
+    --sage-soft:#EDF3EA;
+    --sage-line:#D9E4D4;
+    --amber:#C08A34;
+    --amber-soft:#FBF0DA;
+    --deep:#33291F;
+    --on-deep:#FFF7EA;
+    --shadow:0 10px 24px rgba(74,54,34,.10);
+    --shadow-sm:0 3px 10px rgba(74,54,34,.08);
+    --radius:20px;
+    --tag-bg:rgba(255,253,247,.97);
+    --tag-line:#DCC9AC;
+    --map-bg:#F6EFE2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1E1915;
+      --bg-glow:#2C231B;
+      --surface:#2A231D;
+      --surface-2:#322A23;
+      --surface-3:#3A3128;
+      --line:#463B31;
+      --line-soft:#3A3129;
+      --ink:#F3EADB;
+      --ink-2:#DCCFBE;
+      --muted:#A2937F;
+      --muted-2:#8B7D6B;
+      --wood:#C79A63;
+      --wood-2:#D9B183;
+      --wood-soft:#3A2E22;
+      --rose:#E39AA4;
+      --rose-deep:#EFAFB7;
+      --rose-soft:#3C2A2C;
+      --rose-line:#553A3D;
+      --sage:#8FB48B;
+      --sage-soft:#25332A;
+      --sage-line:#3A4C3C;
+      --amber:#E0AE63;
+      --amber-soft:#3A2E1F;
+      --deep:#F3EADB;
+      --on-deep:#241E19;
+      --shadow:0 10px 24px rgba(0,0,0,.42);
+      --shadow-sm:0 3px 10px rgba(0,0,0,.36);
+      --tag-bg:rgba(42,35,29,.96);
+      --tag-line:#5B4B3B;
+      --map-bg:#241E19;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:radial-gradient(900px 420px at 50% -8%, var(--bg-glow) 0%, transparent 62%), var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:15px;line-height:1.5;letter-spacing:-0.01em;min-height:100vh;
+  }
+  .app{width:100%;max-width:430px;margin:0 auto;padding:16px 16px 34px}
+  @media (min-width:560px){
+    .app{margin:26px auto;background:var(--surface-2);border:1px solid var(--line);
+      border-radius:28px;box-shadow:0 24px 60px rgba(74,54,34,.14);padding:20px 20px 26px}
+  }
+  @media (min-width:980px){ .app{max-width:470px} }
+
+  /* ── 머리 ── */
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .brand h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-0.045em;line-height:1.15}
+  .brand h1 em{font-style:normal;color:var(--rose-deep)}
+  .brand p{margin:4px 0 0;font-size:11.5px;color:var(--muted);font-weight:700}
+  .snap{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);font-size:10px;font-weight:800;color:var(--muted);
+    white-space:nowrap;margin-bottom:2px}
+  .snap i{width:5px;height:5px;border-radius:50%;background:var(--sage);display:block}
+
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+  .linkbtn{display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink-2);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:-0.02em;
+    min-height:42px;box-shadow:var(--shadow-sm);transition:background .15s ease,border-color .15s ease}
+  .linkbtn span{color:var(--wood);font-size:12px;font-weight:800}
+  .linkbtn:hover{background:var(--surface-2);border-color:var(--muted-2)}
+  .linkbtn:active{background:var(--surface-3)}
+
+  /* ── 요약 칩 ── */
+  .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:13px}
+  .sumc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 8px 8px;
+    box-shadow:var(--shadow-sm);text-align:left}
+  .sumc b{display:block;font-size:18px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;
+    font-variant-numeric:tabular-nums;color:var(--ink)}
+  .sumc b small{font-size:9.5px;font-weight:800;color:var(--muted);margin-left:1px;letter-spacing:0}
+  .sumc span{display:block;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:3px;letter-spacing:-0.01em}
+  .sumc.rose b{color:var(--rose-deep)}
+  .sumc.amber b{color:var(--amber)}
+  .sumc.sage b{color:var(--sage)}
+
+  /* ── 탭 ── */
+  .tabs{display:flex;gap:5px;padding:4px;margin:0 0 12px;border-radius:15px;
+    background:var(--surface-3);border:1px solid var(--line-soft)}
+  .tab{flex:1 1 0;min-width:0;appearance:none;border:0;background:transparent;color:var(--muted);
+    font:inherit;font-size:12px;font-weight:800;letter-spacing:-0.02em;padding:9px 2px;border-radius:11px;
+    cursor:pointer;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+    white-space:nowrap;transition:background .15s ease,color .15s ease}
+  .tab b{font-weight:800;font-size:10px;opacity:.65;font-variant-numeric:tabular-nums}
+  .tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+
+  .pane{display:none}
+  .pane.active{display:block}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:15px;margin-bottom:12px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .card-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-0.03em}
+  .card-head .note{font-size:10px;color:var(--muted-2);font-weight:800;white-space:nowrap}
+
+  /* ── 3D 방 ── */
+  .room-card{padding:0;overflow:hidden}
+  .room-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 15px 9px}
+  .room-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-0.03em}
+  .room-head span{font-size:10px;font-weight:800;color:var(--muted-2)}
+  .room-stage{position:relative;background:var(--map-bg);border-top:1px solid var(--line-soft)}
+  .room-stage svg{display:block;width:100%;height:auto}
+  /* 스탠드 불빛 — CSS box-shadow + 약한 blur (작은 장식 하나에만) */
+  .lamp-glow{position:absolute;left:56.2%;top:39.7%;width:26px;height:26px;
+    margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;
+    background:rgba(237,179,187,.18);
+    box-shadow:0 0 22px 9px rgba(237,179,187,.42),0 0 6px 2px rgba(255,236,214,.55);
+    filter:blur(2px);animation:lampGlow 5s ease-in-out infinite}
+  @media (prefers-color-scheme: dark){
+    .lamp-glow{background:rgba(154,95,102,.22);
+      box-shadow:0 0 22px 9px rgba(154,95,102,.45),0 0 6px 2px rgba(240,200,160,.35)}
+  }
+  .pin{position:absolute;transform:translate(-50%,-100%);
+    display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;
+    padding:6px 10px 6px 9px;border-radius:11px;
+    background:var(--tag-bg);border:1px solid var(--tag-line);
+    box-shadow:0 6px 14px rgba(74,54,34,.22);
+    font:inherit;color:var(--ink);cursor:pointer;white-space:nowrap;line-height:1.2;
+    min-height:30px;transition:transform .12s ease,box-shadow .12s ease}
+  .pin::after{content:"";position:absolute;left:14px;bottom:-5px;width:8px;height:8px;
+    background:var(--tag-bg);border-right:1px solid var(--tag-line);border-bottom:1px solid var(--tag-line);
+    transform:rotate(45deg);border-bottom-right-radius:2px}
+  .pin .pt{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:-0.02em}
+  .pin .pt i{width:6px;height:6px;border-radius:50%;display:block;flex:0 0 auto}
+  .pin .ps{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-0.01em}
+  .pin.m .pt i{background:var(--rose)}
+  .pin.n .pt i{background:var(--sage)}
+  .pin{animation:pinFloat 3s ease-in-out infinite}
+  .pin.n{animation-delay:.9s}
+  .pin:hover{box-shadow:0 10px 22px rgba(74,54,34,.3)}
+  .pin:active{animation:none;transform:translate(-50%,-100%) scale(.95)}
+  .room-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 15px 13px;border-top:1px solid var(--line-soft);background:var(--surface);
+    font-size:10px;color:var(--muted-2);font-weight:800}
+
+  /* ── 방 그림 애니메이션 (transform·opacity만) ── */
+  @keyframes pinFloat{
+    0%,100%{transform:translate(-50%,-100%) translateY(0)}
+    50%{transform:translate(-50%,-100%) translateY(-2px)}
+  }
+  @keyframes lampGlow{
+    0%,100%{opacity:.7}
+    50%{opacity:1}
+  }
+  @keyframes winLight{
+    0%,100%{opacity:.72}
+    50%{opacity:1}
+  }
+  @keyframes leafSway{
+    0%,100%{transform:rotate(-1deg)}
+    50%{transform:rotate(1deg)}
+  }
+  @keyframes clockTick{
+    0%{transform:rotate(0deg)}
+    100%{transform:rotate(360deg)}
+  }
+  .roomart .rm-glass{animation:winLight 5s ease-in-out infinite}
+  .roomart .rm-plant{animation:leafSway 4.5s ease-in-out infinite;
+    transform-box:fill-box;transform-origin:50% 92%}
+  .roomart .rm-hand.h{animation:clockTick 60s linear infinite;
+    transform-box:view-box;transform-origin:313px 153px}
+  .roomart .rm-clock{animation:winLight 7s ease-in-out infinite}
+
+  /* 방 그림 색 — 단색 면 채우기만 사용 (필터·그라디언트 없음) */
+  .roomart .rm-wallL{fill:#F0E4D0}
+  .roomart .rm-wallR{fill:#E4D3B9}
+  .roomart .rm-floor{fill:#D8BB91}
+  .roomart .rm-seam{stroke:#C4A277;stroke-width:1;opacity:.55}
+  .roomart .rm-rug{fill:#EFD3D2}
+  .roomart .rm-frame{fill:#FBF4E6;stroke:#C9AE8B;stroke-width:1.2}
+  .roomart .rm-glass{fill:#CFE4EA}
+  .roomart .rm-glass2{fill:#E7F1F2}
+  .roomart .rm-mull{stroke:#FBF4E6;stroke-width:2}
+  .roomart .rm-shadow{fill:#B99B72;opacity:.18}
+  .roomart .rm-wood{fill:#EACFA6}
+  .roomart .rm-woodSide{fill:#DCC099}
+  .roomart .rm-woodFront{fill:#D3B58C}
+  .roomart .rm-leg{fill:#C4A67C}
+  .roomart .rm-cabTop{fill:#ECD6B0}
+  .roomart .rm-cabFront{fill:#D8BC93}
+  .roomart .rm-cabSide{fill:#CBB089}
+  .roomart .rm-knob{fill:#A98A63}
+  .roomart .rm-bookA{fill:#DC949D}
+  .roomart .rm-bookB{fill:#A9C2A4}
+  .roomart .rm-bookC{fill:#E6B873}
+  .roomart .rm-chair{fill:#E6CCA6}
+  .roomart .rm-chairBack{fill:#D3B68D}
+  .roomart .rm-pot{fill:#D9A08F}
+  .roomart .rm-leaf{fill:#93B891}
+  .roomart .rm-leaf2{fill:#87AC86}
+  .roomart .rm-lamp{fill:#EDB3BB}
+  .roomart .rm-clock{fill:#FFFDF6}
+  .roomart .rm-hand{stroke:#A98A63;stroke-width:1.6;stroke-linecap:round}
+  @media (prefers-color-scheme: dark){
+    .roomart .rm-wallL{fill:#3A3027}
+    .roomart .rm-wallR{fill:#332A22}
+    .roomart .rm-floor{fill:#4A3B2C}
+    .roomart .rm-seam{stroke:#5C4A38;opacity:.7}
+    .roomart .rm-rug{fill:#5A3F42}
+    .roomart .rm-frame{fill:#4E4237;stroke:#6E5D49}
+    .roomart .rm-glass{fill:#38505A}
+    .roomart .rm-glass2{fill:#43606B}
+    .roomart .rm-mull{stroke:#4E4237}
+    .roomart .rm-shadow{fill:#120E0A;opacity:.35}
+    .roomart .rm-wood{fill:#7A5C3C}
+    .roomart .rm-woodSide{fill:#6A4F33}
+    .roomart .rm-woodFront{fill:#5E462C}
+    .roomart .rm-leg{fill:#513C27}
+    .roomart .rm-cabTop{fill:#7C5E3E}
+    .roomart .rm-cabFront{fill:#63492F}
+    .roomart .rm-cabSide{fill:#57402A}
+    .roomart .rm-knob{fill:#C8A778}
+    .roomart .rm-bookA{fill:#8E5560}
+    .roomart .rm-bookB{fill:#5E7859}
+    .roomart .rm-bookC{fill:#8E6C3E}
+    .roomart .rm-chair{fill:#7A5C3C}
+    .roomart .rm-chairBack{fill:#63492F}
+    .roomart .rm-pot{fill:#8A5E55}
+    .roomart .rm-leaf{fill:#4E6E4C}
+    .roomart .rm-leaf2{fill:#456343}
+    .roomart .rm-lamp{fill:#9A5F66}
+    .roomart .rm-clock{fill:#4A3F34}
+    .roomart .rm-hand{stroke:#C8A778}
+  }
+
+  /* ── 방 목록 ── */
+  .rooms{display:flex;flex-direction:column}
+  .room{display:flex;align-items:center;gap:10px;width:100%;appearance:none;border:0;
+    background:transparent;font:inherit;color:inherit;padding:10px 2px;border-radius:12px;
+    cursor:pointer;text-align:left;min-height:44px}
+  .room+.room{border-top:1px solid var(--line-soft)}
+  .room:active{background:var(--surface-2)}
+  .room .ico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;
+    justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:-0.03em;
+    background:var(--wood-soft);color:var(--wood-2);border:1px solid var(--line-soft)}
+  .room .txt{flex:1 1 auto;min-width:0}
+  .room .name{display:block;font-size:13px;font-weight:800;letter-spacing:-0.025em}
+  .room .desc{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .room .go{flex:0 0 auto;color:var(--muted-2);font-size:15px;font-weight:800}
+
+  /* ── 지표 ── */
+  .pf-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .pf-name{font-size:12px;font-weight:800;letter-spacing:-0.02em}
+  .pf-name em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted-2);margin-left:5px}
+  .kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .kpi{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:13px;
+    padding:9px 5px 8px;text-align:center}
+  .kpi .k{display:block;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:-0.01em}
+  .kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:-0.05em;line-height:1.1;
+    margin-top:2px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .kpi b .u{font-size:9px;font-weight:800;color:var(--muted-2);margin-left:1px;letter-spacing:0}
+  .kpi.w b{color:var(--amber)}
+  .kpi.g b{color:var(--sage)}
+  .kpi.l b{color:var(--muted)}
+  .pf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px;
+    font-size:10px;font-weight:700;color:var(--muted);line-height:1.5}
+  .pf-asof{flex:0 0 auto;font-size:9px;font-weight:800;color:var(--muted-2);white-space:nowrap}
+
+  /* ── 줄 목록 ── */
+  .rows{display:flex;flex-direction:column}
+  .row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-top:1px solid var(--line-soft)}
+  .row:first-child{border-top:0;padding-top:1px}
+  .row .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--rose);margin-top:7px}
+  .row .dot.g{background:var(--sage)}
+  .row .dot.a{background:var(--amber)}
+  .row .body{flex:1 1 auto;min-width:0}
+  .row .t{font-size:12px;font-weight:700;line-height:1.45;display:block;color:inherit;text-decoration:none}
+  .row .s{font-size:10px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.45;display:block}
+  .row .when{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:2px}
+  .tag{display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;
+    font-size:9px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;
+    margin-right:4px;vertical-align:1px}
+  .tag.p{background:var(--rose-soft);color:var(--rose-deep)}
+  .tag.a{background:var(--amber-soft);color:var(--amber)}
+  .tag.g{background:var(--sage-soft);color:var(--sage)}
+  .tag.n{background:var(--surface-3);color:var(--muted)}
+  .tag.k{background:var(--deep);color:var(--on-deep)}
+
+  /* ── 타임라인 ── */
+  .tl{display:flex;flex-direction:column}
+  .tl-item{display:grid;grid-template-columns:64px 12px 1fr;gap:7px;padding:7px 0}
+  .tl-item .d{font-size:10px;font-weight:800;color:var(--muted);padding-top:2px;white-space:nowrap}
+  .tl-item .line{position:relative}
+  .tl-item .line::before{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;border-radius:50%;
+    background:var(--line);transform:translateX(-50%)}
+  .tl-item .line::after{content:"";position:absolute;left:50%;top:15px;bottom:-13px;width:1px;
+    background:var(--line-soft);transform:translateX(-50%)}
+  .tl-item:last-child .line::after{display:none}
+  .tl-item.on .line::before{background:var(--rose);box-shadow:0 0 0 3px rgba(201,115,127,.16)}
+  .tl-item .c{font-size:12px;font-weight:800;letter-spacing:-0.02em;line-height:1.4}
+  .tl-item .c span{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:1px;line-height:1.45}
+
+  /* ── 전체 목록 (접힘) ── */
+  .list-card{padding:0;overflow:hidden}
+  .list-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 15px;cursor:pointer;list-style:none;min-height:52px}
+  .list-summary::-webkit-details-marker{display:none}
+  .list-summary::marker{content:""}
+  .ls-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .ls-t{font-size:13px;font-weight:800;letter-spacing:-0.03em}
+  .ls-note{font-size:10px;font-weight:700;color:var(--muted)}
+  .ls-r{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--muted);flex:0 0 auto}
+  .ls-r b{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .ls-cue{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-size:10px;font-weight:800}
+  .ls-cue::before{content:"펼치기"}
+  .ls-cue::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;
+    border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-1px)}
+  .list-card[open] .ls-cue{background:var(--rose-soft);border-color:var(--rose-line);color:var(--rose-deep)}
+  .list-card[open] .ls-cue::before{content:"접기"}
+  .list-card[open] .ls-cue::after{transform:rotate(-135deg) translateY(-1px)}
+  .list-inner{padding:13px 15px 15px;border-top:1px solid var(--line-soft)}
+  .list-inner[hidden]{display:none}
+  .load-more{display:block;width:100%;margin-top:13px;padding:12px;border-radius:13px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;
+    font-size:12px;font-weight:800;cursor:pointer;min-height:44px}
+  .load-more:active{background:var(--surface-3)}
+  .load-more[hidden]{display:none}
+  .load-more span{color:var(--muted);font-weight:800;margin-left:3px}
+
+  .search{position:relative;margin-bottom:8px;color:var(--muted)}
+  .search input{width:100%;appearance:none;font:inherit;font-size:13px;font-weight:600;
+    padding:10px 12px 10px 33px;border-radius:13px;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--ink);min-height:40px}
+  .search input::placeholder{color:var(--muted-2);font-weight:600}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.65}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;
+    background:var(--surface-3);border:1px solid var(--line-soft);border-radius:13px;margin-bottom:8px}
+  .seg button{appearance:none;border:0;background:transparent;font:inherit;font-size:10.5px;font-weight:800;
+    letter-spacing:-0.03em;color:var(--muted);padding:7px 1px;border-radius:10px;cursor:pointer;
+    min-height:34px;white-space:nowrap;transition:background .15s ease,color .15s ease}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+  .qf{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 8px}
+  .qf button{flex:0 0 auto;appearance:none;font:inherit;font-size:11px;font-weight:800;
+    padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink-2);cursor:pointer;min-height:34px;white-space:nowrap}
+  .qf button[aria-pressed="true"]{background:var(--rose-soft);border-color:var(--rose-line);color:var(--rose-deep)}
+  .list-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    font-size:10px;font-weight:800;color:var(--muted);margin:0 1px 8px}
+  .list-meta b{color:var(--ink);font-size:11.5px;font-variant-numeric:tabular-nums}
+
+  .group-head{display:flex;align-items:center;gap:8px;margin:13px 1px 3px}
+  .group-head:first-child{margin-top:1px}
+  .group-head .gd{font-size:11.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+  .group-head .gd em{font-style:normal;font-size:9.5px;color:var(--muted-2);font-weight:800;margin-left:4px}
+  .group-head .ln{flex:1 1 auto;height:1px;background:var(--line-soft)}
+  .group-head .gc{font-size:9.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .item{display:grid;grid-template-columns:52px 1fr auto;gap:9px;align-items:start;
+    padding:10px 0;border-top:1px solid var(--line-soft)}
+  .group-head + .item{border-top:0;padding-top:7px}
+  .item .thumb{display:block;width:52px;aspect-ratio:5/6;border-radius:10px;overflow:hidden;
+    background:var(--surface-3);border:1px solid var(--line-soft)}
+  .item .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .item .bod{min-width:0;padding-top:1px}
+  .item .br{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-0.01em;
+    display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-bottom:2px}
+  .item .nm{font-size:12px;font-weight:700;line-height:1.42;letter-spacing:-0.018em;
+    color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  .item .nm:hover{text-decoration:underline;text-underline-offset:2px}
+  .item .mt{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:4px;
+    font-size:9.5px;font-weight:700;color:var(--muted)}
+  .item .mt .pr{color:var(--ink-2);font-weight:800;font-variant-numeric:tabular-nums}
+  .item .mt .sepc{color:var(--line)}
+  .item .rt{text-align:right;padding-top:1px;display:flex;flex-direction:column;align-items:flex-end}
+  .item .dd{display:inline-flex;flex-direction:column;align-items:center;gap:1px;
+    padding:3px 6px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line-soft);
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item .dd b{font-size:10px;font-weight:800;color:var(--ink-2);line-height:1.15}
+  .item .dd em{font-style:normal;font-size:8.5px;font-weight:800;color:var(--muted-2);line-height:1.15}
+  .item .dd.now{background:var(--rose-soft);border-color:var(--rose-line)}
+  .item .dd.now b{color:var(--rose-deep)}
+  .item .dd.now em{color:var(--rose)}
+  .item .ratio{display:block;font-size:10.5px;font-weight:800;color:var(--ink-2);margin-top:4px;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item .ratio small{font-size:8.5px;color:var(--muted-2);font-weight:800;margin-left:1px}
+
+  .pcard{display:grid;grid-template-columns:78px 1fr;gap:11px;padding:11px 0;
+    border-top:1px solid var(--line-soft)}
+  .pcard:first-child{border-top:0;padding-top:1px}
+  .pcard .ph{display:block;width:78px;aspect-ratio:5/6;border-radius:12px;overflow:hidden;
+    background:var(--surface-3);border:1px solid var(--line-soft)}
+  .pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .pcard .ph.empty{display:flex;align-items:center;justify-content:center;font-size:9px;
+    font-weight:800;color:var(--muted-2);text-align:center;line-height:1.4;padding:4px}
+  .pcard .bd{min-width:0}
+  .pcard .bt{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-bottom:3px}
+  .pcard .bk{font-size:10px;font-weight:800;color:var(--muted);margin-left:2px}
+  .pcard .nm{font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-0.025em;color:var(--ink);
+    text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pcard .nm:hover{text-decoration:underline;text-underline-offset:2px}
+  .pcard .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}
+  .pcard .meta div{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:9px;
+    padding:5px 2px;text-align:center}
+  .pcard .meta b{display:block;font-size:11px;font-weight:800;letter-spacing:-0.02em;
+    font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}
+  .pcard .meta span{display:block;font-size:8px;font-weight:800;color:var(--muted-2);margin-top:1px}
+  .pcard .lm{display:flex;justify-content:space-between;gap:6px;margin-top:6px;
+    font-size:9.5px;font-weight:800;color:var(--muted)}
+
+  .mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+  .mini3 div{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;
+    padding:8px 3px;text-align:center}
+  .mini3 b{display:block;font-size:16px;font-weight:800;letter-spacing:-0.03em;line-height:1.15;
+    font-variant-numeric:tabular-nums}
+  .mini3 span{display:block;font-size:8.5px;font-weight:800;color:var(--muted);margin-top:2px}
+
+  .hero{background:linear-gradient(150deg,var(--surface) 0%,var(--surface-2) 100%)}
+  .hero h3{margin:0 0 6px;font-size:17px;line-height:1.42;font-weight:800;letter-spacing:-0.04em}
+  .hero h3 b{color:var(--rose-deep)}
+  .hero p{margin:0;font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.55}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .hero .chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);font-size:10.5px;font-weight:800;color:var(--ink-2)}
+  .hero .chip i{width:5px;height:5px;border-radius:50%;background:var(--muted-2);display:block}
+  .hero .chip.g i{background:var(--sage)}
+  .hero .chip.p i{background:var(--rose)}
+  .hero .chip.a i{background:var(--amber)}
+
+  .crit{margin:0 0 9px;font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.55}
+  .note{font-size:10px;color:var(--muted);font-weight:700;line-height:1.6;margin:8px 0 0}
+  .note b{color:var(--ink-2)}
+  .empty{text-align:center;padding:30px 12px;color:var(--muted-2);font-size:12px;font-weight:700;line-height:1.6}
+  .more{appearance:none;border:1px solid var(--line);background:var(--surface-2);font:inherit;
+    font-size:9.5px;font-weight:800;color:var(--ink-2);padding:4px 8px;border-radius:999px;
+    cursor:pointer;white-space:nowrap;min-height:26px}
+  .more:active{background:var(--surface-3)}
+  .group-head .more{margin-left:2px}
+  .foot{margin:16px 4px 0;text-align:center;font-size:9.5px;color:var(--muted-2);font-weight:700;line-height:1.7}
+  .foot b{color:var(--muted);font-weight:800}
+
+  button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{
+    outline:2px solid var(--rose-deep);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+    .pin{transform:translate(-50%,-100%)}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <h1>루나 방</h1>
+      <p id="headSub">체험단 현황 · 루나</p>
+    </div>
+    <span class="snap"><i></i>11.29 기준</span>
+  </header>
+
+  <div class="links">
+    <a class="linkbtn" href="https://dlektlf77-sourc.github.io/dasil-office/" target="_blank" rel="noopener">다실님 오피스<span>↗</span></a>
+    <a class="linkbtn" href="https://ceheomdan-jeoncemogrog.hatch.space/" target="_blank" rel="noopener noreferrer">체험단 전체목록<span>↗</span></a>
+  </div>
+
+  <div class="sum" aria-label="요약">
+    <div class="sumc rose"><b>211<small>건</small></b><span>모집 중</span></div>
+    <div class="sumc amber"><b>75<small>건</small></b><span>오늘 마감</span></div>
+    <div class="sumc sage"><b>3<small>건</small></b><span>내일 발표</span></div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="방 선택">
+    <button class="tab" role="tab" id="tab-office" aria-controls="pane-office" aria-selected="true" data-tab="office">방 지도</button>
+    <button class="tab" role="tab" id="tab-musinsa" aria-controls="pane-musinsa" aria-selected="false" data-tab="musinsa">무신사 <b>211</b></button>
+    <button class="tab" role="tab" id="tab-naver" aria-controls="pane-naver" aria-selected="false" data-tab="naver">네이버 <b>5</b></button>
+  </nav>
+
+  <main>
+    <!-- ═══════════ 방 (오피스) ═══════════ -->
+    <section class="pane active" id="pane-office" role="tabpanel" aria-labelledby="tab-office">
+
+      <div class="card room-card">
+        <div class="room-head">
+          <h2>루나의 방</h2>
+          <span>가구를 눌러 방 이동</span>
+        </div>
+        <div class="room-stage" id="roomStage">
+<svg class="roomart" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="40 60 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나무 바닥, 창문, 책상과 수납장, 화분이 있는 아늑한 방 일러스트">
+<!-- 바닥 -->
+<polygon class="rm-floor" points="200,196 354,273 200,350 46,273"/>
+<line class="rm-seam" x1="151" y1="222" x2="305" y2="299"/>
+<line class="rm-seam" x1="102" y1="248" x2="256" y2="325"/>
+<line class="rm-seam" x1="249" y1="248" x2="95" y2="325"/>
+<polygon class="rm-rug" points="196,246 262,279 200,310 134,277"/>
+<!-- 벽 -->
+<polygon class="rm-wallL" points="200,196 46,273 46,141 200,64"/>
+<polygon class="rm-wallR" points="200,196 354,273 354,141 200,64"/>
+<polygon class="rm-frame" points="200,64 46,141 46,145 200,68"/>
+<polygon class="rm-frame" points="200,64 354,141 354,145 200,68"/>
+<!-- 창문 (왼쪽 벽) -->
+<polygon class="rm-frame" points="164,169 100,201 100,141 164,110"/>
+<polygon class="rm-glass" points="159,167 105,194 105,144 159,117"/>
+<polygon class="rm-glass2" points="159,167 105,194 105,170 159,143"/>
+<line class="rm-mull" x1="159" y1="143" x2="105" y2="170"/>
+<line class="rm-mull" x1="132" y1="181" x2="132" y2="130"/>
+<!-- 액자 · 시계 (오른쪽 벽) -->
+<polygon class="rm-frame" points="252,166 292,186 292,150 252,130"/>
+<polygon class="rm-bookA" points="256,164 288,180 288,152 256,136"/>
+<circle class="rm-frame" cx="313" cy="153" r="15"/>
+<circle class="rm-clock" cx="313" cy="153" r="12"/>
+<line class="rm-hand" x1="313" y1="153" x2="313" y2="146"/>
+<line class="rm-hand h" x1="313" y1="153" x2="318" y2="155"/>
+<!-- 바닥 그림자 -->
+<ellipse class="rm-shadow" cx="233" cy="230" rx="50" ry="26"/>
+<ellipse class="rm-shadow" cx="104" cy="260" rx="32" ry="17"/>
+<!-- 책상 -->
+<polygon class="rm-woodFront" points="190,193 245,221 245,238 190,211"/>
+<polygon class="rm-woodSide" points="245,221 277,205 277,222 245,238"/>
+<polygon class="rm-wood" points="222,177 277,205 245,221 190,193"/>
+<polygon class="rm-leg" points="196,215 200,217 200,250 196,248"/>
+<polygon class="rm-leg" points="248,241 252,243 252,276 248,274"/>
+<!-- 모니터 -->
+<polygon class="rm-woodFront" points="232,185 240,189 240,196 232,192"/>
+<polygon class="rm-woodSide" points="236,171 250,178 250,190 236,183"/>
+<polygon class="rm-glass" points="238,174 248,179 248,187 238,182"/>
+<!-- 스탠드 -->
+<polygon class="rm-lamp" points="216,174 224,178 222,184 214,180"/>
+<polygon class="rm-leg" points="218,180 220,181 221,196 219,195"/>
+<!-- 의자 -->
+<polygon class="rm-chairBack" points="196,214 212,222 212,238 196,230"/>
+<polygon class="rm-chair" points="184,234 216,250 202,257 170,241"/>
+<polygon class="rm-chairBack" points="170,241 202,257 202,261 170,245"/>
+<polygon class="rm-leg" points="176,246 180,248 180,264 176,262"/>
+<polygon class="rm-leg" points="198,257 202,259 202,275 198,273"/>
+<!-- 수납장 -->
+<polygon class="rm-cabFront" points="66,241 97,256 97,279 66,263"/>
+<polygon class="rm-cabSide" points="142,234 97,256 97,279 142,256"/>
+<polygon class="rm-cabTop" points="111,218 142,234 97,256 66,241"/>
+<circle class="rm-knob" cx="74" cy="250" r="1.8"/>
+<circle class="rm-knob" cx="89" cy="258" r="1.8"/>
+<!-- 수납장 위 책 -->
+<polygon class="rm-bookA" points="108,208 112,210 100,216 96,214"/>
+<polygon class="rm-bookA" points="100,216 112,210 112,222 100,228"/>
+<polygon class="rm-bookB" points="110,215 113,217 103,222 100,220"/>
+<polygon class="rm-bookB" points="100,220 113,217 113,229 100,232"/>
+<polygon class="rm-bookC" points="116,211 120,213 109,218 105,216"/>
+<polygon class="rm-bookC" points="105,216 120,213 120,225 105,228"/>
+<!-- 화분 -->
+<g class="rm-plant">
+<polygon class="rm-pot" points="196,314 208,320 207,331 197,326"/>
+<ellipse class="rm-leaf2" cx="202" cy="305" rx="17" ry="9"/>
+<ellipse class="rm-leaf2" cx="195" cy="311" rx="13" ry="7"/>
+<ellipse class="rm-leaf2" cx="209" cy="305" rx="12" ry="7"/>
+</g>
+<ellipse class="rm-leaf" cx="98" cy="235" rx="8" ry="5"/>
+<ellipse class="rm-leaf" cx="101" cy="238" rx="7" ry="4"/>
+</svg>
+          <span class="lamp-glow" aria-hidden="true"></span>
+          <button class="pin m" style="left:60.5%;top:45.8%" data-goto="musinsa" aria-label="무신사 방 열기">
+            <span class="pt"><i></i>무신사</span>
+            <span class="ps">책상 · 모집 211</span>
+          </button>
+          <button class="pin n" style="left:20.5%;top:58.5%" data-goto="naver" aria-label="네이버 방 열기">
+            <span class="pt"><i></i>네이버</span>
+            <span class="ps">수납장 · 모집 5</span>
+          </button>
+        </div>
+        <div class="room-foot">
+          <span>2개 방 · 11.29 기준</span>
+          <span>루나 방</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>방 정리</h2>
+          <span class="note">방별 한 줄 현황</span>
+        </div>
+        <div class="rooms">
+          <button class="room" data-goto="musinsa">
+            <span class="ico">무신사</span>
+            <span class="txt">
+              <span class="name">무신사 방</span>
+              <span class="desc">모집 211 · 오늘 마감 75 · 이 목록 중 신청 10</span>
+            </span>
+            <span class="go">›</span>
+          </button>
+          <button class="room" data-goto="naver">
+            <span class="ico">네이버</span>
+            <span class="txt">
+              <span class="name">네이버 방</span>
+              <span class="desc">모집 5 · 11/30 마감 2 · 최고 경쟁 242배</span>
+            </span>
+            <span class="go">›</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>내일 발표</h2>
+          <span class="note">11.30 (월) · 3건</span>
+        </div>
+        <div class="rows" id="tomorrowAnnounce"></div>
+        <div class="next" style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:9px;font-weight:800;color:var(--muted-2)">NAVER · NEXT</span>
+          <span style="font-size:12px;font-weight:800;letter-spacing:-0.02em">12/02 10:00 닥터올가</span>
+          <span style="font-size:10px;font-weight:700;color:var(--muted);line-height:1.5">네이버는 11/30 발표 건이 없어요. 가장 이른 발표가 12/02 10:00 닥터올가예요.</span>
+        </div>
+        <p class="note">신청 내역 전체로는 <b>셀레베 글로우 캐비어 PDRN 크림</b>까지 4건이 11/30에 걸려 있어요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>무신사 신청 내역</h2>
+          <span class="note">11-29 16:41 기준</span>
+        </div>
+        <div class="kpi3">
+          <div class="kpi w"><span class="k">발표 대기</span><b>14<span class="u">건</span></b></div>
+          <div class="kpi g"><span class="k">당첨</span><b>0<span class="u">건</span></b></div>
+          <div class="kpi l"><span class="k">미당첨</span><b>0<span class="u">건</span></b></div>
+        </div>
+        <div class="pf-foot">
+          <span>신청 14건 전부 발표 대기 중 · 11/30 내일 발표 4건</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>네이버 무료체험 내역</h2>
+          <span class="note">11-28 19:20 기준</span>
+        </div>
+        <div class="kpi3">
+          <div class="kpi w"><span class="k">발표 대기</span><b>6<span class="u">건</span></b></div>
+          <div class="kpi g"><span class="k">당첨</span><b>1<span class="u">건</span></b></div>
+          <div class="kpi l"><span class="k">미당첨</span><b>12<span class="u">건</span></b></div>
+        </div>
+        <div class="pf-foot">
+          <span><span class="tag g">당첨</span>닥터시드 페퍼민트&amp;레몬 비건 스크럽 샴푸 (경품 신청 완료)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>발표 타임라인</h2>
+          <span class="note">두 방 합쳐서</span>
+        </div>
+        <div class="tl" id="tlOffice"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>마감 임박</h2>
+          <span class="note">경쟁률 낮은 순</span>
+        </div>
+        <div class="group-head">
+          <span class="gd">오늘<em>11.29 · 75건</em></span>
+          <span class="ln"></span>
+          <button class="more" data-more="today">전체 보기</button>
+        </div>
+        <div id="closeToday"></div>
+        <div class="group-head">
+          <span class="gd">내일<em>11.30 · 37건</em></span>
+          <span class="ln"></span>
+          <button class="more" data-more="tomorrow">전체 보기</button>
+        </div>
+        <div id="closeTomorrow"></div>
+        <p class="note">마감은 <b>날짜만</b> 표시해요. 무신사는 마감 시각을 사이트에 적지 않아 <b>앱</b>에서 확인해야 합니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>최근 결과</h2>
+          <span class="note">당첨 1건</span>
+        </div>
+        <div class="row" style="border-top:0;padding:1px 0 0">
+          <span class="dot g"></span>
+          <span class="body">
+            <span class="t"><span class="tag g">당첨</span>닥터시드 페퍼민트&amp;레몬 비건 스크럽 샴푸</span>
+            <span class="s">네이버 무료체험 당첨 · 경품 신청 완료 상태예요</span>
+          </span>
+          <span class="when">11/28</span>
+        </div>
+      </div>
+
+      <p class="foot">무신사 211건 · 네이버 5건 · 2026.11.29 기준<br>
+        신청자 수는 <b>2026-11-28 16:40Z</b>(한국 시간 11.29 01:40) 수집 스냅샷이에요</p>
+    </section>
+
+    <!-- ═══════════ 무신사 ═══════════ -->
+    <section class="pane" id="pane-musinsa" role="tabpanel" aria-labelledby="tab-musinsa">
+      <div class="card hero">
+        <h3>무신사 방 · 모집 중 <b>211건</b></h3>
+        <p>49,900원 미만 · 여성·공용만 담았어요. 신청은 무신사 앱에서만 돼요.</p>
+        <div class="chips">
+          <span class="chip p"><i></i>오늘 마감 75</span>
+          <span class="chip a"><i></i>신규 9</span>
+          <span class="chip g"><i></i>이 목록 중 신청 10건</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>방 상태</h2>
+          <span class="note">마감 날짜만 표시</span>
+        </div>
+        <p class="crit">모집 인원 3,400명에 지원자 990,303명 · 평균 경쟁 534배</p>
+        <div class="mini3">
+          <div><b>75</b><span>오늘 마감</span></div>
+          <div><b>37</b><span>내일 마감</span></div>
+          <div><b>10</b><span>이 목록 중 신청</span></div>
+        </div>
+        <p class="note">마감 시각은 무신사에 표시되지 않아요. 정확한 시간은 <b>앱</b>에서 확인해 주세요.</p>
+      </div>
+
+      <details class="card list-card" id="listCard">
+        <summary class="list-summary">
+          <span class="ls-l">
+            <span class="ls-t">전체 목록</span>
+            <span class="ls-note">49,900원 미만 · 모집 중</span>
+          </span>
+          <span class="ls-r"><b>211</b>건<span class="ls-cue"></span></span>
+        </summary>
+        <div class="list-inner" id="listInner" hidden>
+        <div class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+          <input id="q" type="search" placeholder="브랜드나 상품명으로 찾기" autocomplete="off" aria-label="브랜드나 상품명으로 찾기">
+        </div>
+        <div class="seg" role="group" aria-label="정렬">
+          <button data-sort="close" aria-pressed="true">마감 임박</button>
+          <button data-sort="new" aria-pressed="false">신규 등록</button>
+          <button data-sort="ratio" aria-pressed="false">경쟁 낮은</button>
+          <button data-sort="price" aria-pressed="false">가격 낮은</button>
+        </div>
+        <div class="qf" id="quick" role="group" aria-label="빠른 필터">
+          <button data-q="all" aria-pressed="true">전체</button>
+          <button data-q="today" aria-pressed="false">오늘 마감</button>
+          <button data-q="tomorrow" aria-pressed="false">내일 마감</button>
+          <button data-q="new" aria-pressed="false">신규</button>
+          <button data-q="applied" aria-pressed="false">신청함</button>
+          <button data-q="beauty" aria-pressed="false">뷰티</button>
+          <button data-q="fashion" aria-pressed="false">패션</button>
+        </div>
+        <div class="list-meta"><span><b id="listCount">211</b>건 보여요</span><span id="listSortLabel">마감 임박순 · 날짜로 묶음</span></div>
+        <div id="listBody"></div>
+        <button type="button" class="load-more" id="loadMore" hidden>더 보기 <span id="loadMoreCount"></span></button>
+        </div>
+      </details>
+      <p class="foot">행을 누르면 그 체험단 신청 페이지가 열려요<br>
+        신청자 수는 <b>2026-11-28 16:40Z</b> 수집분이에요</p>
+    </section>
+
+    <!-- ═══════════ 네이버 ═══════════ -->
+    <section class="pane" id="pane-naver" role="tabpanel" aria-labelledby="tab-naver">
+      <div class="card hero">
+        <h3>네이버 방 · 모집 중 <b>5건</b></h3>
+        <p>무료체험 0원 캠페인이에요. 알림받기 · 찜 · 댓글 미션을 함께 해야 신청이 끝나요.</p>
+        <div class="chips">
+          <span class="chip a"><i></i>11/30 마감 2</span>
+          <span class="chip p"><i></i>발표 임박 12/02</span>
+          <span class="chip"><i></i>정원 미달 1건</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>방 상태</h2>
+          <span class="note">모집 중 5건</span>
+        </div>
+        <p class="crit">모집 인원 360명에 지원자 8,292명 · 가장 낮은 경쟁은 아누아 0.3배예요</p>
+        <div class="mini3">
+          <div><b>5</b><span>모집 중</span></div>
+          <div><b>2</b><span>11/30 마감</span></div>
+          <div><b>242배</b><span>최고 경쟁</span></div>
+        </div>
+        <p class="note">마감일과 발표 시각은 공지에 적힌 그대로예요. 발표는 <b>시각까지</b> 나옵니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>모집 중 5건</h2>
+          <span class="note">마감 임박 순</span>
+        </div>
+        <div id="naverCards"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>발표 일정</h2>
+          <span class="note">시각 포함</span>
+        </div>
+        <div class="tl" id="tlNaver"></div>
+      </div>
+
+      <p class="foot">네이버 무료체험 통합 목록은 11.24 종료돼서<br>스토어 콘텐츠 &gt; 무료체험에서 하나씩 확인했어요</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"baseDate":"2026-11-29","asOf":"2026-11-28T16:40Z","asOfKst":"2026-11-29 01:40","wd":{"2026-11-30":"월","2026-12-07":"월","2026-12-04":"금","2026-11-29":"일","2026-12-03":"목","2026-12-02":"수","2026-12-01":"화"},"byClose":{"2026-11-29":75,"2026-11-30":37,"2026-12-01":23,"2026-12-02":2,"2026-12-03":73,"2026-12-04":1},"musinsa":[{"id":"50440","brand":"파이코어","name":"[3종 샤쉐 1매 증정] 파이코어 디퍼런씨 선프로텍터 40ml SPF50+/PA++++","cat":"뷰티","gender":"여성","price":24100,"listPrice":26000,"recruit":50,"applicants":4307,"ratio":86,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50440","applied":false},{"id":"50376","brand":"디오크라","name":"바이올렛 리얼 스크럽 클렌징젤 100ml","cat":"뷰티","gender":"여성","price":9900,"listPrice":18600,"recruit":50,"applicants":4320,"ratio":86,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50376","applied":true},{"id":"50438","brand":"파이코어","name":"[3종 샤쉐 1매 증정] 파이코어 디퍼런씨 수딩크림 블루바이옴 리페어 80ml","cat":"뷰티","gender":"미표기","price":32500,"listPrice":35000,"recruit":50,"applicants":5509,"ratio":110,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50438","applied":false},{"id":"50439","brand":"파이코어","name":"[3종 샤쉐 1매 증정] 파이코어 디퍼런씨 포어세럼 1989 스피큐-샷 50ml","cat":"뷰티","gender":"미표기","price":36200,"listPrice":39000,"recruit":50,"applicants":5562,"ratio":111,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50439","applied":false},{"id":"50233","brand":"아로셀","name":"톤업 퍼펙트 선 50ml(+수딩마스크 1매 증정)","cat":"뷰티","gender":"미표기","price":15470,"listPrice":35000,"recruit":50,"applicants":5579,"ratio":112,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50233","applied":false},{"id":"50416","brand":"디오딧","name":"301 수분 크림","cat":"뷰티","gender":"미표기","price":28080,"listPrice":36000,"recruit":50,"applicants":5817,"ratio":116,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50416","applied":false},{"id":"50417","brand":"누베어","name":"누베어 더블 쉴드 톤 업 선 베일 50ml","cat":"뷰티","gender":"미표기","price":26900,"listPrice":35000,"recruit":30,"applicants":3816,"ratio":127,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50417","applied":false},{"id":"50395","brand":"세렉소","name":"시카 엑소좀 진정 토너 150ml","cat":"뷰티","gender":"미표기","price":16900,"listPrice":28000,"recruit":30,"applicants":4352,"ratio":145,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50395","applied":false},{"id":"50359","brand":"미즈온","name":"더블 시너지 랩핑 마스크 3종 택1","cat":"뷰티","gender":"미표기","price":21600,"listPrice":24000,"recruit":20,"applicants":3401,"ratio":170,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50359","applied":false},{"id":"49981","brand":"구김스 컴퍼니","name":"구김스 A772_NV 딥 플라워 라이트 서퍼햇 서핑모자 아웃도어 모자 방수 자외선차단","cat":"기타(분류 NONE)","gender":"공용","price":37500,"listPrice":49000,"recruit":10,"applicants":1764,"ratio":176,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49981","applied":false},{"id":"49660","brand":"러븀","name":"카밍 리페어 어린시카 겔 마스크 5매입","cat":"뷰티","gender":"미표기","price":18750,"listPrice":25000,"recruit":30,"applicants":5817,"ratio":194,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49660","applied":false},{"id":"50356","brand":"루디스","name":"LUPEUA06 블랙 코듀로이 패딩 머플러","cat":"패션잡화","gender":"공용","price":30000,"listPrice":40000,"recruit":25,"applicants":5212,"ratio":208,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50356","applied":false},{"id":"50335","brand":"르버브","name":"르버브 섬유 스프레이 130ml (섬유향수)","cat":"뷰티","gender":"미표기","price":12800,"listPrice":16000,"recruit":30,"applicants":6278,"ratio":209,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50335","applied":false},{"id":"50423","brand":"디어에이","name":"봉봉 글로우 치크 13종(+브러쉬 증정)","cat":"뷰티","gender":"공용","price":12000,"listPrice":15000,"recruit":30,"applicants":6872,"ratio":229,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50423","applied":false},{"id":"49607","brand":"페넥","name":"HEARTY ECO BAG - BROWN","cat":"가방","gender":"여성","price":33600,"listPrice":48000,"recruit":15,"applicants":3713,"ratio":248,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49607","applied":false},{"id":"50355","brand":"호피걸","name":"매직 스킨 톤 업 SPF 50+ PA+++","cat":"뷰티","gender":"여성","price":24000,"listPrice":24000,"recruit":10,"applicants":2659,"ratio":266,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50355","applied":false},{"id":"50361","brand":"빅토리아 슈즈","name":"쿵푸 코튼 발레리나 (1080109-BLANCO)","cat":"신발","gender":"여성","price":42900,"listPrice":79000,"recruit":10,"applicants":3266,"ratio":327,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50361","applied":false},{"id":"49746","brand":"곤니치와봉쥬르","name":"엘레강트 캡(에어포스/스모크)","cat":"기타(분류 NONE)","gender":"공용","price":26110,"listPrice":45000,"recruit":10,"applicants":3498,"ratio":350,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49746","applied":false},{"id":"50354","brand":"호피걸","name":"3D 파우더 블러셔 (6종)","cat":"뷰티","gender":"여성","price":15000,"listPrice":15000,"recruit":10,"applicants":3515,"ratio":352,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50354","applied":false},{"id":"50215","brand":"아로셀","name":"[100매] 히알 B5 수딩 스킨팩","cat":"뷰티","gender":"미표기","price":21500,"listPrice":22000,"recruit":15,"applicants":6046,"ratio":403,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50215","applied":false},{"id":"50372","brand":"은율","name":"PDRN 버블 코어 액티브 세럼 100ml","cat":"뷰티","gender":"미표기","price":14900,"listPrice":21900,"recruit":10,"applicants":4048,"ratio":405,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50372","applied":false},{"id":"50371","brand":"루벨리","name":"멜팅 하이드로겔 마스크팩","cat":"뷰티","gender":"미표기","price":28000,"listPrice":28000,"recruit":10,"applicants":4121,"ratio":412,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50371","applied":false},{"id":"50373","brand":"피아네르 키즈","name":"엠보 프린트 기모 반폴라 맨투맨 (블랙)","cat":"키즈","gender":"공용","price":28900,"listPrice":46900,"recruit":5,"applicants":2065,"ratio":413,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50373","applied":false},{"id":"50378","brand":"닥터비타","name":"실리포스+레티놀 프리미엄 비타민A 크림 30ml","cat":"뷰티","gender":"미표기","price":32900,"listPrice":50000,"recruit":10,"applicants":4222,"ratio":422,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50378","applied":false},{"id":"50449","brand":"리 바디웨어","name":"에센셜 소프트 터치 브라 & 팬티 [세트]","cat":"언더웨어","gender":"여성","price":30470,"listPrice":58000,"recruit":15,"applicants":6439,"ratio":429,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50449","applied":false},{"id":"50374","brand":"은율","name":"PDRN 콜라겐 코어 액티브 세럼 34ml","cat":"뷰티","gender":"미표기","price":13800,"listPrice":19800,"recruit":10,"applicants":4304,"ratio":430,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50374","applied":false},{"id":"50377","brand":"팔렛","name":"코튼 베이직 빅백 라이트 그레이","cat":"가방","gender":"여성","price":47200,"listPrice":59000,"recruit":10,"applicants":4352,"ratio":435,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50377","applied":false},{"id":"50403","brand":"멜브","name":"미러 글레이즈 립 시럽","cat":"뷰티","gender":"여성","price":17900,"listPrice":19000,"recruit":10,"applicants":4416,"ratio":442,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50403","applied":false},{"id":"50453","brand":"리 바디웨어","name":"에센셜 모달 브라탑 보이쇼츠 세트_2Colors","cat":"언더웨어","gender":"여성","price":34000,"listPrice":70000,"recruit":10,"applicants":4454,"ratio":445,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50453","applied":false},{"id":"50379","brand":"닥터비타","name":"프리미엄 히알루론산 보습케어 비타민E 크림 30ml","cat":"뷰티","gender":"미표기","price":32900,"listPrice":50000,"recruit":10,"applicants":4460,"ratio":446,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50379","applied":false},{"id":"50375","brand":"은율","name":"나이아신 판테놀 코어 액티브 세럼 32ml","cat":"뷰티","gender":"미표기","price":13800,"listPrice":19800,"recruit":10,"applicants":4542,"ratio":454,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50375","applied":false},{"id":"50435","brand":"리액티파이","name":"오디너리 러닝 방한모자","cat":"스포츠","gender":"공용","price":32460,"listPrice":42000,"recruit":15,"applicants":7104,"ratio":474,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50435","applied":false},{"id":"50092","brand":"이즈룸","name":"무스탕 크로스 슬림핏 롱슬리브 (블랙)","cat":"상의","gender":"여성","price":29640,"listPrice":52000,"recruit":5,"applicants":2636,"ratio":527,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50092","applied":false},{"id":"50389","brand":"네이키드서프클럽","name":"빈티지 퍼 머플러_2colors","cat":"패션잡화","gender":"여성","price":46400,"listPrice":58000,"recruit":5,"applicants":2640,"ratio":528,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50389","applied":false},{"id":"50445","brand":"아이다 코스메틱","name":"판테놀 진정 젤 클렌저 150ml","cat":"뷰티","gender":"미표기","price":33250,"listPrice":35000,"recruit":10,"applicants":5313,"ratio":531,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50445","applied":false},{"id":"50003","brand":"리오므","name":"홀리데이 목걸이 2.0mm_2COLOR","cat":"패션잡화","gender":"공용","price":29000,"listPrice":29000,"recruit":5,"applicants":2842,"ratio":568,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50003","applied":false},{"id":"50348","brand":"고스트리퍼블릭","name":"커브드 절개 벌룬 스웨트팬츠 4Color GLP-655","cat":"하의","gender":"공용","price":26900,"listPrice":49900,"recruit":10,"applicants":5723,"ratio":572,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50348","applied":false},{"id":"50329","brand":"신지모루","name":"아이폰 갤럭시 전기종 호환 맥세이프 실리콘 케이스 M-실리콘 휴대폰 케이스 아이폰 18 프로 맥스 17 16 갤럭시 S26 S25 울트라 플러스","cat":"디지털·라이프","gender":"미표기","price":17210,"listPrice":23900,"recruit":15,"applicants":8964,"ratio":598,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50329","applied":false},{"id":"50425","brand":"숲","name":"울 블렌디드 하프넥 루즈핏 니트(SCBLKG1)","cat":"상의","gender":"여성","price":32900,"listPrice":59000,"recruit":5,"applicants":3039,"ratio":608,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50425","applied":false},{"id":"50368","brand":"아벨리나 꾸뛰르","name":"리본버터플라이 소프트 오버핏 스웨트셔츠 (4COLOR)","cat":"상의","gender":"여성","price":21200,"listPrice":46900,"recruit":5,"applicants":3056,"ratio":611,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50368","applied":false},{"id":"50345","brand":"낫뉴","name":"Pattern Tote Bag Horse","cat":"가방","gender":"공용","price":40600,"listPrice":58000,"recruit":5,"applicants":3256,"ratio":651,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50345","applied":false},{"id":"50393","brand":"마노델아르떼","name":"퍼퓸드 파우치 사쉐(3종 1택)","cat":"디지털·라이프","gender":"미표기","price":19900,"listPrice":19900,"recruit":10,"applicants":6532,"ratio":653,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50393","applied":false},{"id":"49005","brand":"약손명가 헬스케어","name":"약손명가 듀얼 멜팅 클렌징 오일 150ml","cat":"뷰티","gender":"여성","price":26500,"listPrice":43500,"recruit":5,"applicants":3272,"ratio":654,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49005","applied":false},{"id":"50328","brand":"익스트림","name":"듀얼아르기닌 플러스 180정 (3개월분) (+쇼핑백 증정)","cat":"스포츠","gender":"미표기","price":22900,"listPrice":45000,"recruit":10,"applicants":6555,"ratio":656,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50328","applied":false},{"id":"50326","brand":"노트르메소드","name":"Lost in Translation Cap_Brown","cat":"기타(분류 NONE)","gender":"공용","price":36500,"listPrice":43000,"recruit":5,"applicants":3359,"ratio":672,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50326","applied":false},{"id":"50325","brand":"노트르메소드","name":"Culture Methode Cap_Brown","cat":"기타(분류 NONE)","gender":"공용","price":40800,"listPrice":43000,"recruit":5,"applicants":3382,"ratio":676,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50325","applied":false},{"id":"50121","brand":"로우클래식","name":"LOW WASHED BALL CAP_GREEN [LC267HA06GN]","cat":"기타(분류 NONE)","gender":"공용","price":49000,"listPrice":49000,"recruit":5,"applicants":3392,"ratio":678,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50121","applied":false},{"id":"50380","brand":"위글리","name":"결광 바디스크럽 480g 기획세트 (+스파츌라 1종 증정)","cat":"뷰티","gender":"미표기","price":28000,"listPrice":35000,"recruit":10,"applicants":6863,"ratio":686,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50380","applied":false},{"id":"50347","brand":"고스트리퍼블릭","name":"헨리넥 세미크롭 맨투맨 3Color GMT-165","cat":"상의","gender":"공용","price":26900,"listPrice":49900,"recruit":10,"applicants":6918,"ratio":692,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50347","applied":false},{"id":"49004","brand":"약손명가 헬스케어","name":"약손명가 포어 블러링 팩클렌저 120g","cat":"뷰티","gender":"여성","price":26500,"listPrice":43500,"recruit":5,"applicants":3582,"ratio":716,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49004","applied":false},{"id":"49759","brand":"곤니치와봉쥬르","name":"90s 클럽 바이시클 맨투맨(오트밀/스모크)","cat":"상의","gender":"공용","price":41770,"listPrice":72000,"recruit":5,"applicants":3726,"ratio":745,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49759","applied":false},{"id":"50103","brand":"메종마스터","name":"JAY 글래스 안경 (uv차단)","cat":"패션잡화","gender":"공용","price":29000,"listPrice":49000,"recruit":5,"applicants":3724,"ratio":745,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50103","applied":false},{"id":"50351","brand":"토리든","name":"더메이징 뽑아쓰는 데일리 마스크 30매 (3종 택1)+다이브인 수딩크림 2ml 2매 증정","cat":"뷰티","gender":"미표기","price":22300,"listPrice":26000,"recruit":10,"applicants":7555,"ratio":756,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50351","applied":false},{"id":"50093","brand":"이즈룸","name":"크로우 보트넥 롱슬리브 (아이보리)","cat":"상의","gender":"여성","price":35750,"listPrice":55000,"recruit":5,"applicants":3802,"ratio":760,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50093","applied":false},{"id":"50346","brand":"고스트리퍼블릭","name":"코듀로이 하프버튼 세미크롭 맨투맨 3Color GMT-163","cat":"상의","gender":"공용","price":26900,"listPrice":49900,"recruit":10,"applicants":8139,"ratio":814,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50346","applied":false},{"id":"49445","brand":"프루베","name":"PR COTTON CARD CASE - CORDUROY GRAY","cat":"가방","gender":"여성","price":24000,"listPrice":32000,"recruit":5,"applicants":4100,"ratio":820,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49445","applied":false},{"id":"50327","brand":"코소","name":"아트웍 시그니처 CAMO 볼캡 ( 4 COLORS)","cat":"아울렛","gender":"공용","price":16450,"listPrice":47000,"recruit":5,"applicants":4309,"ratio":862,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50327","applied":false},{"id":"50343","brand":"시그니처","name":"원턱 와이드 슬랙스[딥브라운]","cat":"하의","gender":"공용","price":41990,"listPrice":59000,"recruit":5,"applicants":4432,"ratio":886,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50343","applied":false},{"id":"50349","brand":"고스트리퍼블릭","name":"소프트 헨리넥 세미크롭 니트 4Color GKM-168","cat":"상의","gender":"공용","price":23400,"listPrice":42800,"recruit":10,"applicants":8992,"ratio":899,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50349","applied":false},{"id":"50411","brand":"스켈리웩","name":"나일론 플리스 라인 트레이닝 팬츠[블랙]","cat":"하의","gender":"공용","price":34900,"listPrice":49900,"recruit":10,"applicants":9093,"ratio":909,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50411","applied":false},{"id":"49287","brand":"더트","name":"WESTERN PATCH LONG SLEEVE TEE (WHITE)","cat":"상의","gender":"공용","price":33000,"listPrice":55000,"recruit":5,"applicants":4626,"ratio":925,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49287","applied":false},{"id":"49257","brand":"밀리언코르","name":"웨이브 플레어 셔링 부츠컷 데님팬츠 (애쉬블루)","cat":"하의","gender":"여성","price":41400,"listPrice":69000,"recruit":5,"applicants":4678,"ratio":936,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49257","applied":false},{"id":"50344","brand":"슬릭글로우","name":"와플 스트라이프 팬츠[블랙]","cat":"하의","gender":"여성","price":45900,"listPrice":54900,"recruit":5,"applicants":4867,"ratio":973,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50344","applied":false},{"id":"50442","brand":"시아","name":"Signature Logo Beanie (black)","cat":"기타(분류 NONE)","gender":"공용","price":31200,"listPrice":39000,"recruit":5,"applicants":4885,"ratio":977,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50442","applied":false},{"id":"50412","brand":"스켈리웩","name":"에센셜 로고 와이드 플리스 팬츠[블랙]","cat":"하의","gender":"공용","price":29990,"listPrice":54900,"recruit":10,"applicants":9777,"ratio":978,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50412","applied":false},{"id":"50369","brand":"코소","name":"CC 선라이즈 볼캡(4COLORS)","cat":"기타(분류 NONE)","gender":"공용","price":17200,"listPrice":43000,"recruit":5,"applicants":6049,"ratio":1210,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50369","applied":false},{"id":"50365","brand":"누아트 스튜디오","name":"오닉스 트레킹 백팩 10L","cat":"가방","gender":"미표기","price":19900,"listPrice":31900,"recruit":5,"applicants":6095,"ratio":1219,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50365","applied":false},{"id":"50353","brand":"잇더즌매터","name":"Puppy bagcharm (Brown)","cat":"패션잡화","gender":"미표기","price":25200,"listPrice":28000,"recruit":5,"applicants":6169,"ratio":1234,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50353","applied":false},{"id":"50388","brand":"무아모드","name":"커플 잠옷 남녀공용 긴팔 파자마 세트 모음전 20종","cat":"언더웨어","gender":"공용","price":27500,"listPrice":39900,"recruit":10,"applicants":12741,"ratio":1274,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50388","applied":false},{"id":"49119","brand":"폴스부띠끄","name":"CLOSES_8colors","cat":"가방","gender":"여성","price":33540,"listPrice":129000,"recruit":5,"applicants":7121,"ratio":1424,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/49119","applied":true},{"id":"50381","brand":"퍼머넌트 아카이브","name":"[기모] 컴퍼터블 PER 후드티 (브라운)","cat":"상의","gender":"공용","price":44900,"listPrice":75000,"recruit":5,"applicants":7246,"ratio":1449,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50381","applied":false},{"id":"50382","brand":"퍼머넌트 아카이브","name":"[기모] 컴퍼터블 PER 후드티 (멜란지그레이)","cat":"상의","gender":"공용","price":44900,"listPrice":75000,"recruit":5,"applicants":7281,"ratio":1456,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50382","applied":false},{"id":"50383","brand":"퍼머넌트 아카이브","name":"[기모] 컴퍼터블 PER 후드티 (블랙)","cat":"상의","gender":"공용","price":44900,"listPrice":75000,"recruit":5,"applicants":7746,"ratio":1549,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50383","applied":false},{"id":"50476","brand":"이스트코","name":"2217 애슬레틱 투톤 포켓 롱슬리브 티셔츠 네이비","cat":"상의","gender":"공용","price":29980,"listPrice":49900,"recruit":5,"applicants":8128,"ratio":1626,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50476","applied":false},{"id":"50399","brand":"시그니처","name":"[겨울기획]밍크 기모 코듀로이 커브드 밴딩 팬츠[5COLORS]","cat":"하의","gender":"공용","price":29990,"listPrice":41000,"recruit":5,"applicants":10002,"ratio":2000,"close":"2026-11-29","dday":0,"announce":"2026-12-01","url":"https://www.musinsa.com/preuser/events/50399","applied":false},{"id":"50566","brand":"니프니프","name":"하이드레이팅 배리어 에센스 인 토너 180ml","cat":"뷰티","gender":"미표기","price":19600,"listPrice":28000,"recruit":50,"applicants":5943,"ratio":119,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50566","applied":false},{"id":"50479","brand":"디퍼","name":"히알큐브 플러딩 토너 300ml 5EA (+PDRN 세럼 증정)","cat":"뷰티","gender":"미표기","price":48900,"listPrice":135000,"recruit":50,"applicants":6007,"ratio":120,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50479","applied":false},{"id":"50478","brand":"홀리데이비지터","name":"매드캣 장갑","cat":"패션잡화","gender":"여성","price":33250,"listPrice":35000,"recruit":50,"applicants":6142,"ratio":123,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50478","applied":false},{"id":"50564","brand":"니프니프","name":"수딩 캄 마스크 5매 30g","cat":"뷰티","gender":"미표기","price":10500,"listPrice":15000,"recruit":50,"applicants":6307,"ratio":126,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50564","applied":true},{"id":"50534","brand":"하우아","name":"디판테놀 세라마이드 베리어 크림","cat":"뷰티","gender":"미표기","price":18000,"listPrice":24000,"recruit":40,"applicants":5085,"ratio":127,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50534","applied":true},{"id":"50567","brand":"니프니프","name":"수딩 캄 크림 50g","cat":"뷰티","gender":"미표기","price":23100,"listPrice":33000,"recruit":50,"applicants":6334,"ratio":127,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50567","applied":true},{"id":"50533","brand":"하우아","name":"디판테놀 베리어 미스트 토너","cat":"뷰티","gender":"미표기","price":16600,"listPrice":22000,"recruit":40,"applicants":5114,"ratio":128,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50533","applied":false},{"id":"50565","brand":"니프니프","name":"수딩 캄 토너패드 60매","cat":"뷰티","gender":"미표기","price":17430,"listPrice":24900,"recruit":50,"applicants":6571,"ratio":131,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50565","applied":true},{"id":"50480","brand":"르샤트라1802","name":"리바이탈 토닝에센스 비자극 토너 200ml","cat":"뷰티","gender":"미표기","price":13000,"listPrice":20000,"recruit":30,"applicants":4535,"ratio":151,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50480","applied":false},{"id":"50519","brand":"아뜰리에페이","name":"제주브리즈 30ml","cat":"뷰티","gender":"미표기","price":41000,"listPrice":64000,"recruit":50,"applicants":8687,"ratio":174,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50519","applied":false},{"id":"50477","brand":"시티르","name":"데일리 딥 케어 헤어 밀크 비트윈더그린 100ml","cat":"뷰티","gender":"미표기","price":12000,"listPrice":24000,"recruit":20,"applicants":3809,"ratio":190,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50477","applied":false},{"id":"50531","brand":"밀크터치","name":"아티스트 시크릿 프렙 스킨팩 100매 2종 (카밍/포어)","cat":"뷰티","gender":"미표기","price":14900,"listPrice":18000,"recruit":30,"applicants":5990,"ratio":200,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50531","applied":false},{"id":"50494","brand":"시티르","name":"데일리 바디밀크 아쿠아브리즈 50ml (+샤쉐, 바디밤 미니 증정)","cat":"뷰티","gender":"미표기","price":18000,"listPrice":18000,"recruit":15,"applicants":3620,"ratio":241,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50494","applied":false},{"id":"50110","brand":"릴리바이레드","name":"과일청 립 글레이즈","cat":"뷰티","gender":"공용","price":8500,"listPrice":12000,"recruit":30,"applicants":7434,"ratio":248,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50110","applied":true},{"id":"50100","brand":"릴리바이레드","name":"몽글 블러 틴트","cat":"뷰티","gender":"공용","price":10900,"listPrice":14000,"recruit":30,"applicants":7695,"ratio":256,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50100","applied":false},{"id":"49653","brand":"크림소다랩","name":"피스 오브 블랙본 믹스드 팔찌","cat":"패션잡화","gender":"공용","price":14440,"listPrice":19000,"recruit":10,"applicants":3996,"ratio":400,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/49653","applied":false},{"id":"50405","brand":"카인드스텝","name":"매듭풀 판토세라 쫀쫀 모공 크림","cat":"뷰티","gender":"미표기","price":31900,"listPrice":38000,"recruit":10,"applicants":4199,"ratio":420,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50405","applied":false},{"id":"50404","brand":"카인드스텝","name":"매듭풀 말끔 모공 세럼","cat":"뷰티","gender":"미표기","price":27900,"listPrice":34000,"recruit":10,"applicants":4226,"ratio":423,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50404","applied":false},{"id":"50500","brand":"아이엠제이","name":"베이직 아몬드 체인 목걸이","cat":"패션잡화","gender":"공용","price":9980,"listPrice":24000,"recruit":10,"applicants":4397,"ratio":440,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50500","applied":false},{"id":"50551","brand":"시티르","name":"데일리 바디밀크 센츠프리 250ml (+샤쉐, 바디밤 미니 증정)","cat":"뷰티","gender":"미표기","price":39000,"listPrice":39000,"recruit":10,"applicants":4459,"ratio":446,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50551","applied":false},{"id":"50543","brand":"프레민트","name":"오리지널민트 치약 100g","cat":"뷰티","gender":"미표기","price":13500,"listPrice":13500,"recruit":20,"applicants":9120,"ratio":456,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50543","applied":false},{"id":"50544","brand":"프레민트","name":"유자민트 치약 100g","cat":"뷰티","gender":"미표기","price":14000,"listPrice":14000,"recruit":20,"applicants":9277,"ratio":464,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50544","applied":true},{"id":"50539","brand":"프레민트","name":"프리미엄 칫솔","cat":"뷰티","gender":"미표기","price":11400,"listPrice":11400,"recruit":20,"applicants":9749,"ratio":487,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50539","applied":false},{"id":"50406","brand":"카인드스텝","name":"화잘먹 장벽 듀오 (모공세럼 + 모공크림)","cat":"뷰티","gender":"미표기","price":43900,"listPrice":72000,"recruit":10,"applicants":4911,"ratio":491,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50406","applied":false},{"id":"50541","brand":"프레민트","name":"화이트닝민트 미백 치약 80g","cat":"뷰티","gender":"미표기","price":14500,"listPrice":14500,"recruit":20,"applicants":10425,"ratio":521,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50541","applied":false},{"id":"50501","brand":"아이엠제이","name":"베이직 아몬드 체인 팔찌","cat":"패션잡화","gender":"미표기","price":15990,"listPrice":21000,"recruit":10,"applicants":5254,"ratio":525,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50501","applied":false},{"id":"50493","brand":"아나에","name":"TERRE CLUB CAP NAVY","cat":"기타(분류 NONE)","gender":"공용","price":38320,"listPrice":47900,"recruit":5,"applicants":3369,"ratio":674,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50493","applied":false},{"id":"50429","brand":"비지트인뉴욕","name":"퍼 라이닝 패딩 베스트(VCBVEE1)","cat":"아우터","gender":"여성","price":28900,"listPrice":59000,"recruit":5,"applicants":3530,"ratio":706,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50429","applied":false},{"id":"50227","brand":"더스틸룸","name":"#H2668 Natural fur beanie_Brown","cat":"기타(분류 NONE)","gender":"공용","price":40000,"listPrice":40000,"recruit":5,"applicants":3656,"ratio":731,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50227","applied":false},{"id":"50492","brand":"아나에","name":"FORM CAP BLACK","cat":"기타(분류 NONE)","gender":"공용","price":38320,"listPrice":47900,"recruit":5,"applicants":3893,"ratio":779,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50492","applied":false},{"id":"50428","brand":"비지트인뉴욕","name":"울 헨리넥 립트 니트(VCBLKH1)","cat":"상의","gender":"여성","price":44900,"listPrice":69000,"recruit":5,"applicants":3993,"ratio":799,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50428","applied":false},{"id":"50528","brand":"인피덤","name":"3X 덴시티 리프팅 앰플","cat":"뷰티","gender":"미표기","price":45600,"listPrice":48000,"recruit":5,"applicants":4384,"ratio":877,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50528","applied":false},{"id":"50517","brand":"한없이업","name":"엘랑백 (브라운)","cat":"가방","gender":"여성","price":36000,"listPrice":36000,"recruit":5,"applicants":4559,"ratio":912,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50517","applied":false},{"id":"50512","brand":"한없이업","name":"엘랑백 (스톤블랙)","cat":"가방","gender":"여성","price":36000,"listPrice":36000,"recruit":5,"applicants":5126,"ratio":1025,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50512","applied":false},{"id":"50530","brand":"비니크 프로젝트","name":"[블루라이트 차단 안경] MEW C2 DEMI","cat":"패션잡화","gender":"여성","price":45000,"listPrice":56500,"recruit":5,"applicants":5168,"ratio":1034,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50530","applied":false},{"id":"49747","brand":"곤니치와봉쥬르","name":"파리스 롤넥 니트(스모크)","cat":"상의","gender":"공용","price":29110,"listPrice":97000,"recruit":5,"applicants":5245,"ratio":1049,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/49747","applied":false},{"id":"50568","brand":"오드민","name":"Lace Flower Sleeveless Top (charcoal)","cat":"상의","gender":"여성","price":29900,"listPrice":43000,"recruit":5,"applicants":7645,"ratio":1529,"close":"2026-11-30","dday":1,"announce":"2026-12-02","url":"https://www.musinsa.com/preuser/events/50568","applied":false},{"id":"49552","brand":"1989스탠다드","name":"CAT CHEESE 맨투맨 (STMSTD-0279)","cat":"상의","gender":"미표기","price":25880,"listPrice":57500,"recruit":20,"applicants":5714,"ratio":286,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49552","applied":false},{"id":"49551","brand":"1989스탠다드","name":"CROSS 89 후드 (STHSTD-0284)","cat":"상의","gender":"미표기","price":30380,"listPrice":67500,"recruit":20,"applicants":6590,"ratio":330,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49551","applied":false},{"id":"49947","brand":"아씬","name":"아씬 안티 트러블 카밍 크림 55g","cat":"뷰티","gender":"미표기","price":32000,"listPrice":32000,"recruit":10,"applicants":3492,"ratio":349,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49947","applied":true},{"id":"50545","brand":"프레민트","name":"스트롱민트 치약 100g","cat":"뷰티","gender":"미표기","price":14000,"listPrice":14000,"recruit":20,"applicants":7977,"ratio":399,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50545","applied":false},{"id":"50034","brand":"에이지오디","name":"루즈 스트레이트 데님 팬츠 [로우 인디고]","cat":"하의","gender":"공용","price":34300,"listPrice":49000,"recruit":10,"applicants":4164,"ratio":416,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50034","applied":false},{"id":"50455","brand":"몽돌","name":"스트라이프 라운드넥 골지 니트 MDKT162_3 Colors","cat":"상의","gender":"여성","price":33600,"listPrice":48000,"recruit":10,"applicants":4994,"ratio":499,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50455","applied":false},{"id":"49713","brand":"애즈유아","name":"AYA 레터링 로고 볼 캡 그레이","cat":"기타(분류 NONE)","gender":"여성","price":40000,"listPrice":50000,"recruit":5,"applicants":2626,"ratio":525,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49713","applied":false},{"id":"49553","brand":"1989스탠다드","name":"COUNTRY 1989 후드 집업 (STJSTD-0281)","cat":"아우터","gender":"미표기","price":42630,"listPrice":77500,"recruit":10,"applicants":5624,"ratio":562,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49553","applied":false},{"id":"50035","brand":"에이지오디","name":"벨트 루프 리벳 스웨트 팬츠 [블랙]","cat":"하의","gender":"공용","price":34300,"listPrice":49000,"recruit":10,"applicants":5840,"ratio":584,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50035","applied":false},{"id":"49550","brand":"1989스탠다드","name":"HEART CAT 후드 (STHSTD-0280)","cat":"상의","gender":"미표기","price":30380,"listPrice":67500,"recruit":10,"applicants":6199,"ratio":620,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49550","applied":false},{"id":"50036","brand":"에이지오디","name":"벨트 루프 리벳 스웨트 팬츠 [그레이]","cat":"하의","gender":"공용","price":29400,"listPrice":49000,"recruit":10,"applicants":6211,"ratio":621,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50036","applied":false},{"id":"50454","brand":"몽돌","name":"헨리 브이넥 골지 니트 탑 MDKT130_4 Colors","cat":"상의","gender":"여성","price":36000,"listPrice":48000,"recruit":10,"applicants":6932,"ratio":693,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50454","applied":false},{"id":"50408","brand":"일리고","name":"129 아플리케 스터드 볼 캡 카모","cat":"기타(분류 NONE)","gender":"여성","price":38000,"listPrice":46000,"recruit":5,"applicants":3873,"ratio":775,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50408","applied":false},{"id":"49809","brand":"유니버스 가먼트","name":"헤리티지 로고 크롭 맨투맨_BURGUNDY","cat":"상의","gender":"공용","price":44500,"listPrice":89000,"recruit":5,"applicants":4350,"ratio":870,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49809","applied":false},{"id":"50570","brand":"미닉","name":"퍼펙트 콜라드 그린 진정 장벽크림 80ml","cat":"뷰티","gender":"미표기","price":34000,"listPrice":34000,"recruit":5,"applicants":4413,"ratio":883,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50570","applied":true},{"id":"50319","brand":"후드후드","name":"에일리언 컷오프 맨투맨 멜란지그레이","cat":"상의","gender":"공용","price":34000,"listPrice":69000,"recruit":5,"applicants":4473,"ratio":895,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50319","applied":false},{"id":"49810","brand":"유니버스 가먼트","name":"스크립트 로고 크롭 후드티_NAVY","cat":"상의","gender":"공용","price":49000,"listPrice":98000,"recruit":5,"applicants":5237,"ratio":1047,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49810","applied":false},{"id":"49764","brand":"트루릴리젼","name":"WORLD TOUR LONG SLEEVE (SOLID)_WHITE","cat":"상의","gender":"공용","price":49800,"listPrice":89000,"recruit":5,"applicants":5385,"ratio":1077,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/49764","applied":false},{"id":"50436","brand":"스켈리웩","name":"폴라플리스 라인 트레이닝 팬츠[블랙]","cat":"하의","gender":"공용","price":39990,"listPrice":59000,"recruit":5,"applicants":5866,"ratio":1173,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50436","applied":false},{"id":"50466","brand":"리메인세컨드","name":"[기모] 빈티지 캣워싱 와이드 데님 팬츠 [옐로우 워싱]","cat":"하의","gender":"공용","price":32000,"listPrice":64000,"recruit":5,"applicants":5968,"ratio":1194,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50466","applied":false},{"id":"50529","brand":"비니크 프로젝트","name":"SPHERE C1(SUN) BLACK","cat":"패션잡화","gender":"미표기","price":44200,"listPrice":56500,"recruit":5,"applicants":6249,"ratio":1250,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50529","applied":false},{"id":"50537","brand":"오드타입","name":"스너그 블러 틴트 6종","cat":"뷰티","gender":"공용","price":18000,"listPrice":24000,"recruit":5,"applicants":6675,"ratio":1335,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50537","applied":false},{"id":"50465","brand":"리메인세컨드","name":"8W 코듀로이 원턱 와이드 밴딩 팬츠 [4COLOR]","cat":"하의","gender":"공용","price":29800,"listPrice":60000,"recruit":5,"applicants":7147,"ratio":1429,"close":"2026-12-01","dday":2,"announce":"2026-12-03","url":"https://www.musinsa.com/preuser/events/50465","applied":false},{"id":"50391","brand":"오브제그랑스","name":"[2개 선택] 퍼퓸 핸드크림 30ml","cat":"뷰티","gender":"미표기","price":19320,"listPrice":32200,"recruit":10,"applicants":5128,"ratio":513,"close":"2026-12-02","dday":3,"announce":"2026-12-04","url":"https://www.musinsa.com/preuser/events/50391","applied":false},{"id":"50333","brand":"미니덕트","name":"허쉬 초코릿 고속 20W 충전기 케이블 세트","cat":"디지털·라이프","gender":"미표기","price":49800,"listPrice":49800,"recruit":5,"applicants":12766,"ratio":2553,"close":"2026-12-02","dday":3,"announce":"2026-12-04","url":"https://www.musinsa.com/preuser/events/50333","applied":false},{"id":"50593","brand":"룰루피치","name":"룰루피치 워터젤 비데 노워시 언더케어 1개","cat":"뷰티","gender":"미표기","price":19900,"listPrice":19900,"recruit":50,"applicants":2847,"ratio":57,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50593","applied":false},{"id":"49040","brand":"티핏","name":"아트 프라이머 30ml 6colors","cat":"뷰티","gender":"미표기","price":13600,"listPrice":17000,"recruit":50,"applicants":2913,"ratio":58,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49040","applied":false},{"id":"50612","brand":"기어 바이 가쉬","name":"에어버블 올케어 세럼 마스크 MARK5","cat":"뷰티","gender":"미표기","price":41000,"listPrice":41000,"recruit":50,"applicants":2906,"ratio":58,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50612","applied":false},{"id":"49012","brand":"이더앤","name":"에그 슬릭 파운데이션 30ml","cat":"뷰티","gender":"여성","price":32900,"listPrice":36000,"recruit":50,"applicants":2960,"ratio":59,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49012","applied":false},{"id":"49045","brand":"티에임","name":"티에임 클렌징 티슈 20매","cat":"뷰티","gender":"미표기","price":4000,"listPrice":4000,"recruit":50,"applicants":2939,"ratio":59,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49045","applied":false},{"id":"48961","brand":"립힙","name":"매직 커버 트리플 팟 3구 컨실러","cat":"뷰티","gender":"미표기","price":9900,"listPrice":15000,"recruit":50,"applicants":3234,"ratio":65,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48961","applied":false},{"id":"49247","brand":"피쓰리엑스","name":"3D 바쿠치올 콜라겐 퍼밍 액티브-락 크림 마스크","cat":"뷰티","gender":"미표기","price":23900,"listPrice":35000,"recruit":50,"applicants":3302,"ratio":66,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49247","applied":false},{"id":"49248","brand":"피쓰리엑스","name":"3X 마데카소사이드 PDRN 배리어 액티브-락 크림 마스크","cat":"뷰티","gender":"미표기","price":23900,"listPrice":35000,"recruit":50,"applicants":3299,"ratio":66,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49248","applied":false},{"id":"50581","brand":"투쿨포스쿨","name":"아트클래스 매지컬 픽싱 마스카라 (+아이클렌징패드)","cat":"뷰티","gender":"여성","price":9900,"listPrice":15000,"recruit":50,"applicants":3349,"ratio":67,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50581","applied":false},{"id":"49039","brand":"티핏","name":"커버 업 프로 컨실러 15g 7colors","cat":"뷰티","gender":"미표기","price":10400,"listPrice":13000,"recruit":50,"applicants":3392,"ratio":68,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49039","applied":false},{"id":"50584","brand":"퓨어케이","name":"D판테놀 10% 시카 리페어 장벽 크림 80ml","cat":"뷰티","gender":"미표기","price":19470,"listPrice":22900,"recruit":50,"applicants":3459,"ratio":69,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50584","applied":false},{"id":"50579","brand":"코엘프","name":"퍼퓸 핸드 크림 튤립 앳 던","cat":"뷰티","gender":"미표기","price":13500,"listPrice":13500,"recruit":50,"applicants":3701,"ratio":74,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50579","applied":false},{"id":"48945","brand":"뉴니스","name":"하이드라 레이어 크림 65ml","cat":"뷰티","gender":"미표기","price":23800,"listPrice":34000,"recruit":30,"applicants":2311,"ratio":77,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48945","applied":false},{"id":"50577","brand":"홀리데이비지터","name":"투톤 후리스 비니 (4color)","cat":"기타(분류 NONE)","gender":"공용","price":45000,"listPrice":45000,"recruit":30,"applicants":2332,"ratio":78,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50577","applied":false},{"id":"50001","brand":"오드카리브","name":"가든 리페어 헤어 오일 100ml","cat":"뷰티","gender":"미표기","price":16900,"listPrice":19000,"recruit":50,"applicants":4248,"ratio":85,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50001","applied":false},{"id":"48960","brand":"립힙","name":"롱래스팅 벨벳 립틴트/립매트","cat":"뷰티","gender":"여성","price":9900,"listPrice":22000,"recruit":30,"applicants":2578,"ratio":86,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48960","applied":false},{"id":"49047","brand":"티에임","name":"티에임 필링 토너 130ml","cat":"뷰티","gender":"미표기","price":32000,"listPrice":32000,"recruit":30,"applicants":2612,"ratio":87,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49047","applied":false},{"id":"49041","brand":"오이그","name":"제주바위수국 바쿠비타좀 톤업 패드 + 하이드로 마스크 4매","cat":"뷰티","gender":"미표기","price":34300,"listPrice":49000,"recruit":30,"applicants":3020,"ratio":101,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49041","applied":false},{"id":"49036","brand":"티에임","name":"티에임 리프팅 밴드 (4매)","cat":"뷰티","gender":"미표기","price":28000,"listPrice":28000,"recruit":30,"applicants":3246,"ratio":108,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49036","applied":false},{"id":"49044","brand":"키시닝 뷰티","name":"NEW 트래블키트","cat":"뷰티","gender":"미표기","price":18900,"listPrice":27000,"recruit":30,"applicants":3422,"ratio":114,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49044","applied":false},{"id":"50538","brand":"노트르메소드","name":"NM Sunrise Cap_Ivory Grey","cat":"기타(분류 NONE)","gender":"공용","price":40800,"listPrice":43000,"recruit":20,"applicants":2522,"ratio":126,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50538","applied":false},{"id":"48973","brand":"닥터엘시아","name":"래피드 하이포클로로스 애씨드 레스큐 미스트  60ml","cat":"뷰티","gender":"미표기","price":13600,"listPrice":16000,"recruit":20,"applicants":2555,"ratio":128,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48973","applied":false},{"id":"48946","brand":"뉴니스","name":"하이드라 실키 세럼 30ml","cat":"뷰티","gender":"미표기","price":26600,"listPrice":38000,"recruit":20,"applicants":2598,"ratio":130,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48946","applied":false},{"id":"50540","brand":"노트르메소드","name":"Notre Puff Embroidery Cap_Navy","cat":"기타(분류 NONE)","gender":"공용","price":40800,"listPrice":43000,"recruit":20,"applicants":2615,"ratio":131,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50540","applied":false},{"id":"50542","brand":"노트르메소드","name":"Lost in Translation Cap_Navy","cat":"기타(분류 NONE)","gender":"공용","price":40800,"listPrice":43000,"recruit":20,"applicants":2873,"ratio":144,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50542","applied":false},{"id":"49002","brand":"트루스오브뷰티","name":"콜라겐 톡톡샷 클렌징밤 미니 (10개입) + 비타 스노우 토마토 스팟 크림","cat":"뷰티","gender":"미표기","price":26350,"listPrice":31000,"recruit":20,"applicants":2910,"ratio":146,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49002","applied":false},{"id":"49185","brand":"더 리더스 노트","name":"피그 페더 퍼퓸 핸드크림 30ml","cat":"뷰티","gender":"미표기","price":15000,"listPrice":15000,"recruit":30,"applicants":4368,"ratio":146,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49185","applied":false},{"id":"50601","brand":"넬라","name":"하얀눈 광채 발효 톤업크림 50g","cat":"뷰티","gender":"미표기","price":20000,"listPrice":20000,"recruit":20,"applicants":2946,"ratio":147,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50601","applied":false},{"id":"50582","brand":"몬스터리퍼블릭","name":"랜덤픽 오버핏 데일리 맨투맨 3COLOR","cat":"상의","gender":"공용","price":32000,"listPrice":79000,"recruit":20,"applicants":3492,"ratio":175,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50582","applied":false},{"id":"50608","brand":"키에라","name":"블루밍 아이래쉬 세럼 EGF 속눈썹 영양제","cat":"뷰티","gender":"여성","price":49000,"listPrice":49000,"recruit":20,"applicants":3612,"ratio":181,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50608","applied":false},{"id":"48979","brand":"누메","name":"워터 핏 픽서 미스트","cat":"뷰티","gender":"여성","price":20400,"listPrice":24000,"recruit":10,"applicants":1962,"ratio":196,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48979","applied":false},{"id":"50611","brand":"투에이엔","name":"젤리 글로우 하이라이터","cat":"뷰티","gender":"여성","price":12000,"listPrice":16000,"recruit":20,"applicants":4142,"ratio":207,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50611","applied":false},{"id":"48990","brand":"무신사 스탠다드 키즈","name":"[힛탠다드] 플러스 타이즈 [블랙]","cat":"키즈","gender":"공용","price":14890,"listPrice":19900,"recruit":5,"applicants":1101,"ratio":220,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48990","applied":false},{"id":"49199","brand":"더 리더스 노트","name":"원더링 갤러리 퍼퓸 핸드크림 30ml","cat":"뷰티","gender":"미표기","price":9900,"listPrice":15000,"recruit":20,"applicants":4395,"ratio":220,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49199","applied":false},{"id":"49198","brand":"더 리더스 노트","name":"리프레시 퍼퓸 핸드크림 30ml","cat":"뷰티","gender":"미표기","price":15000,"listPrice":15000,"recruit":20,"applicants":4486,"ratio":224,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49198","applied":false},{"id":"48997","brand":"부쉬맨","name":"워터프루프 프로 선크림 50g SPF50+ PA++++","cat":"뷰티","gender":"미표기","price":16500,"listPrice":25000,"recruit":10,"applicants":2307,"ratio":231,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48997","applied":false},{"id":"48998","brand":"부쉬맨","name":"워터프루프 서핑 선스틱 20g SPF50+ PA++++","cat":"뷰티","gender":"미표기","price":18500,"listPrice":25000,"recruit":10,"applicants":2410,"ratio":241,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48998","applied":false},{"id":"50495","brand":"아씬","name":"아씬(ACCINE) 뮤신 이엑스 앰플 세럼 60ml","cat":"뷰티","gender":"미표기","price":20300,"listPrice":29000,"recruit":10,"applicants":2541,"ratio":254,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50495","applied":false},{"id":"48992","brand":"트리셀","name":"[2개] 떡짐X 열보호 리커버리 오일 에센스 (+헤어미스트 20ml)","cat":"뷰티","gender":"미표기","price":24000,"listPrice":36000,"recruit":10,"applicants":2647,"ratio":265,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48992","applied":false},{"id":"48968","brand":"시사오","name":"오 드 퍼퓸 10ml (6종 택1)","cat":"뷰티","gender":"미표기","price":39000,"listPrice":39000,"recruit":10,"applicants":2671,"ratio":267,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48968","applied":false},{"id":"50592","brand":"파우치24","name":"CCC 핑크 저자극 괄사 클렌징 바 80g","cat":"뷰티","gender":"미표기","price":26000,"listPrice":26000,"recruit":10,"applicants":2699,"ratio":270,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50592","applied":false},{"id":"49230","brand":"패션캣","name":"듀이 글램 틴트 4g","cat":"뷰티","gender":"여성","price":15000,"listPrice":17000,"recruit":10,"applicants":3035,"ratio":304,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49230","applied":false},{"id":"48993","brand":"트리셀","name":"포르테 앰플 트리트먼트 200ml(+12mlX2 증정)","cat":"뷰티","gender":"미표기","price":17500,"listPrice":22000,"recruit":10,"applicants":3092,"ratio":309,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48993","applied":false},{"id":"49148","brand":"스터니","name":"SWEET THINK CAP BL","cat":"기타(분류 NONE)","gender":"공용","price":49600,"listPrice":62000,"recruit":5,"applicants":1920,"ratio":384,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49148","applied":false},{"id":"49299","brand":"이와이이알","name":"Basic Logo Ball Cap - Black","cat":"기타(분류 NONE)","gender":"여성","price":45500,"listPrice":52000,"recruit":5,"applicants":2029,"ratio":406,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49299","applied":false},{"id":"50602","brand":"듀어썸","name":"프로 콜라겐 인텐시브 마스크 20매","cat":"뷰티","gender":"미표기","price":24760,"listPrice":45000,"recruit":10,"applicants":4337,"ratio":434,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50602","applied":false},{"id":"50610","brand":"키에라","name":"블루밍 벨벳 핸드 앤 넥 크림 키링 핸드크림 (고리줄 포함)","cat":"뷰티","gender":"미표기","price":29900,"listPrice":29900,"recruit":10,"applicants":4354,"ratio":435,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50610","applied":false},{"id":"49157","brand":"락케이크","name":"Roll Up Beanie - Charcoal","cat":"기타(분류 NONE)","gender":"공용","price":49300,"listPrice":58000,"recruit":5,"applicants":2180,"ratio":436,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49157","applied":false},{"id":"49011","brand":"이더앤","name":"스킨 핏 UV 컨실러 5g (+핑거퍼프 증정)","cat":"뷰티","gender":"여성","price":13800,"listPrice":15000,"recruit":5,"applicants":2288,"ratio":458,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49011","applied":false},{"id":"50609","brand":"키에라","name":"시카토너패드 (60매) +휴대용 용기 증정","cat":"뷰티","gender":"미표기","price":49000,"listPrice":49000,"recruit":10,"applicants":4661,"ratio":466,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50609","applied":false},{"id":"49035","brand":"리엔케이","name":"데일리 스킨 글로우 톤 업 크림 40mL","cat":"뷰티","gender":"미표기","price":12900,"listPrice":30000,"recruit":5,"applicants":2430,"ratio":486,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49035","applied":false},{"id":"49485","brand":"락피쉬웨더웨어","name":"HEART CABLE HAIRBAND & NECK WARMER - 4 colors","cat":"패션잡화","gender":"여성","price":33600,"listPrice":42000,"recruit":5,"applicants":2513,"ratio":503,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49485","applied":false},{"id":"50574","brand":"엘엠알","name":"스트라이프 뷔스티에 레이어드 후드 긴팔 티셔츠 BLACK","cat":"상의","gender":"여성","price":43700,"listPrice":69000,"recruit":5,"applicants":2560,"ratio":512,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50574","applied":false},{"id":"49244","brand":"리브러쉬","name":"과즙 구강 스프레이 15ml (3종 택1)","cat":"뷰티","gender":"미표기","price":12900,"listPrice":15900,"recruit":10,"applicants":5198,"ratio":520,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49244","applied":false},{"id":"49014","brand":"블럽","name":"오버 듀 글로이 틴트","cat":"뷰티","gender":"공용","price":16200,"listPrice":18000,"recruit":5,"applicants":2702,"ratio":540,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49014","applied":false},{"id":"50595","brand":"올라레스트","name":"코듀로이 볼캡 (네이비)","cat":"기타(분류 NONE)","gender":"미표기","price":27300,"listPrice":39000,"recruit":5,"applicants":2734,"ratio":547,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50595","applied":false},{"id":"49038","brand":"브이앤에이 뷰티","name":"안티옥시던트래디언스미스트_100mL","cat":"뷰티","gender":"미표기","price":31000,"listPrice":31000,"recruit":5,"applicants":2746,"ratio":549,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49038","applied":false},{"id":"49043","brand":"브이앤에이 뷰티","name":"V&A뷰티 안티옥시던트 하이드로겔 캡슐 마스크 38g 4매입","cat":"뷰티","gender":"미표기","price":19900,"listPrice":32000,"recruit":5,"applicants":2774,"ratio":555,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49043","applied":false},{"id":"50615","brand":"럼브","name":"럼브 퍼퓨밍 바디 리추얼 세트","cat":"뷰티","gender":"미표기","price":32760,"listPrice":52000,"recruit":10,"applicants":5704,"ratio":570,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50615","applied":false},{"id":"48953","brand":"위글랜","name":"진생리페어 속광 앰플","cat":"뷰티","gender":"미표기","price":31200,"listPrice":39000,"recruit":5,"applicants":2851,"ratio":570,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48953","applied":false},{"id":"48994","brand":"트리셀","name":"[두피안티에이징] 스칼프 PDRN 앰플","cat":"뷰티","gender":"미표기","price":24000,"listPrice":28000,"recruit":5,"applicants":2936,"ratio":587,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/48994","applied":false},{"id":"50598","brand":"디스펑트","name":"LOVE HURTS VINTAGE PIGMENT SWEATSHIRT(CHARCOAL)","cat":"상의","gender":"여성","price":45000,"listPrice":75000,"recruit":5,"applicants":3101,"ratio":620,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50598","applied":false},{"id":"49086","brand":"에이제트티케이","name":"루미너스 립젤로","cat":"뷰티","gender":"미표기","price":13900,"listPrice":13900,"recruit":5,"applicants":3109,"ratio":622,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49086","applied":false},{"id":"50575","brand":"엘엠알","name":"숄더 버튼 모크넥 니트 긴팔 티셔츠 BEIGE","cat":"상의","gender":"여성","price":37400,"listPrice":49000,"recruit":5,"applicants":3141,"ratio":628,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50575","applied":false},{"id":"49024","brand":"블럽","name":"멜팅 샤이 치크","cat":"뷰티","gender":"여성","price":16800,"listPrice":21000,"recruit":5,"applicants":3144,"ratio":629,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49024","applied":false},{"id":"49699","brand":"챔브로스","name":"논페이드 와이드 데님팬츠[Light Indigo]","cat":"하의","gender":"공용","price":36500,"listPrice":69000,"recruit":5,"applicants":3384,"ratio":677,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49699","applied":false},{"id":"49702","brand":"챔브로스","name":"커브드 배럴 코튼 데님팬츠[블랙]","cat":"하의","gender":"공용","price":28400,"listPrice":55000,"recruit":5,"applicants":4360,"ratio":872,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49702","applied":false},{"id":"49284","brand":"더트","name":"OUR DAILY LONG SLEEVE TEE (WHITE)","cat":"상의","gender":"공용","price":33000,"listPrice":55000,"recruit":5,"applicants":4370,"ratio":874,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49284","applied":false},{"id":"49113","brand":"더그린랩","name":"스타 백팩 [블랙]","cat":"가방","gender":"공용","price":45500,"listPrice":65000,"recruit":5,"applicants":4444,"ratio":889,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49113","applied":false},{"id":"50259","brand":"무신사 스탠다드 홈 & 프로덕트","name":"에어케어 공간탈취제 360g [제로] 2팩","cat":"디지털·라이프","gender":"미표기","price":22990,"listPrice":25900,"recruit":5,"applicants":5224,"ratio":1045,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50259","applied":false},{"id":"50616","brand":"이스트코","name":"2217 애슬레틱 투톤 포켓 롱슬리브 티셔츠 버건디","cat":"상의","gender":"공용","price":29980,"listPrice":49900,"recruit":5,"applicants":5563,"ratio":1113,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/50616","applied":false},{"id":"49008","brand":"오아","name":"[증정] 오마컬 프리볼트 봉고데기 36mm&40mm 웨이브 고데기 아이롱 + 땡땡이 스크런치 증정","cat":"뷰티","gender":"공용","price":47380,"listPrice":61900,"recruit":5,"applicants":6763,"ratio":1353,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49008","applied":false},{"id":"49007","brand":"오아","name":"크리미 물결 고데기 웨이브 히피펌 웨이브 볼륨 헤어 물결펌 고대기 36mm 프리볼트 온도조절","cat":"뷰티","gender":"미표기","price":42900,"listPrice":42900,"recruit":5,"applicants":6816,"ratio":1363,"close":"2026-12-03","dday":4,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49007","applied":false},{"id":"49010","brand":"오드타입","name":"[이브이Pick] 오 블러 크림 블러시 5종","cat":"뷰티","gender":"공용","price":14000,"listPrice":20000,"recruit":10,"applicants":3734,"ratio":373,"close":"2026-12-04","dday":5,"announce":"2026-12-07","url":"https://www.musinsa.com/preuser/events/49010","applied":false}],"naver":[{"brand":"닥터올가","name":"AFA 베리어 플루이드 150ml","recruit":10,"applicants":2423,"ratio":242,"close":"2026-12-01","announce":"2026-12-02","atime":"10:00","url":"https://shopping.naver.com/window/beauty/store/100437134/news/5003156601","link":"공지","dday":2},{"brand":"후르디아","name":"레티날 360도 볼륨샷 텐션 마스크 1매","recruit":50,"applicants":2181,"ratio":44,"close":"2026-11-30","announce":"2026-12-03","atime":"09:00","url":"https://shopping.naver.com/window/beauty/store/100271339/news/5003156130","link":"공지","dday":1},{"brand":"닥터시드","name":"페퍼민트 앤 레몬 비건 스크럽 샴푸","recruit":100,"applicants":1376,"ratio":14,"close":"2026-11-30","announce":"2026-12-03","atime":"18:00","url":"https://shopping.naver.com/window/beauty/store/100095742?tab=contents","link":"스토어","dday":1},{"brand":"과일나라","name":"때 싹 때필링 500ml","recruit":100,"applicants":2281,"ratio":23,"close":"2026-12-01","announce":"2026-12-07","atime":"17:00","url":"https://shopping.naver.com/window/beauty/store/1100173948?tab=contents","link":"스토어","dday":2},{"brand":"아누아","name":"나이아신아마이드 트라넥사믹애씨드 다크스팟 세럼 마스크 10매입","recruit":100,"applicants":31,"ratio":0.31,"close":"2026-12-02","announce":"2026-12-04","atime":"15:00","url":"https://brand.naver.com/anuahair","link":"스토어","dday":3}],"stats":{"total":211,"today":75,"new":9,"applied":10,"appliedAll":14,"recruitSum":3400,"applicantSum":990303,"avgRatio":534}};
+  var M = DATA.musinsa, N = DATA.naver, S = DATA.stats;
+  var AP = {"todayClose":{"date":"2026-11-29","count":75,"items":[{"id":"50440","brand":"파이코어","name":"[3종 샤쉐 1매 증정] 파이코어 디퍼런씨 선프로텍터 40ml SPF50+/PA++++","price":24100,"recruit":50,"applicants":4307,"ratio":86,"close":"2026-11-29","url":"https://www.musinsa.com/preuser/events/50440"},{"id":"50376","brand":"디오크라","name":"바이올렛 리얼 스크럽 클렌징젤 100ml","price":9900,"recruit":50,"applicants":4320,"ratio":86,"close":"2026-11-29","url":"https://www.musinsa.com/preuser/events/50376"},{"id":"50438","brand":"파이코어","name":"[3종 샤쉐 1매 증정] 파이코어 디퍼런씨 수딩크림 블루바이옴 리페어 80ml","price":32500,"recruit":50,"applicants":5509,"ratio":110,"close":"2026-11-29","url":"https://www.musinsa.com/preuser/events/50438"},{"id":"50439","brand":"파이코어","name":"[3종 샤쉐 1매 증정] 파이코어 디퍼런씨 포어세럼 1989 스피큐-샷 50ml","price":36200,"recruit":50,"applicants":5562,"ratio":111,"close":"2026-11-29","url":"https://www.musinsa.com/preuser/events/50439"},{"id":"50233","brand":"아로셀","name":"톤업 퍼펙트 선 50ml(+수딩마스크 1매 증정)","price":15470,"recruit":50,"applicants":5579,"ratio":112,"close":"2026-11-29","url":"https://www.musinsa.com/preuser/events/50233"},{"id":"50416","brand":"디오딧","name":"301 수분 크림","price":28080,"recruit":50,"applicants":5817,"ratio":116,"close":"2026-11-29","url":"https://www.musinsa.com/preuser/events/50416"}]},"tomorrowClose":{"date":"2026-11-30","count":37,"items":[{"id":"50566","brand":"니프니프","name":"하이드레이팅 배리어 에센스 인 토너 180ml","price":19600,"recruit":50,"applicants":5943,"ratio":119,"close":"2026-11-30","url":"https://www.musinsa.com/preuser/events/50566"},{"id":"50479","brand":"디퍼","name":"히알큐브 플러딩 토너 300ml 5EA (+PDRN 세럼 증정)","price":48900,"recruit":50,"applicants":6007,"ratio":120,"close":"2026-11-30","url":"https://www.musinsa.com/preuser/events/50479"},{"id":"50478","brand":"홀리데이비지터","name":"매드캣 장갑","price":33250,"recruit":50,"applicants":6142,"ratio":123,"close":"2026-11-30","url":"https://www.musinsa.com/preuser/events/50478"},{"id":"50564","brand":"니프니프","name":"수딩 캄 마스크 5매 30g","price":10500,"recruit":50,"applicants":6307,"ratio":126,"close":"2026-11-30","url":"https://www.musinsa.com/preuser/events/50564"},{"id":"50534","brand":"하우아","name":"디판테놀 세라마이드 베리어 크림","price":18000,"recruit":40,"applicants":5085,"ratio":127,"close":"2026-11-30","url":"https://www.musinsa.com/preuser/events/50534"},{"id":"50567","brand":"니프니프","name":"수딩 캄 크림 50g","price":23100,"recruit":50,"applicants":6334,"ratio":127,"close":"2026-11-30","url":"https://www.musinsa.com/preuser/events/50567"}]},"musinsaApplied":{"asOf":"2026-11-29 16:41","total":14,"waiting":14,"won":0,"lost":0,"tomorrow":{"date":"2026-11-30","items":["셀레베 글로우 캐비어 PDRN 크림","리베르 오 드 퍼퓸 클라우드 사이 30ml","닥터엘시아 PDRN 리쥬 5000 크림","비비와이비 바리아 리버서블 숄더백(블랙)"]}},"naverApplied":{"asOf":"2026-11-28 19:20","total":19,"waiting":6,"won":1,"lost":12,"wonItems":["닥터시드 페퍼민트&레몬 비건 스크럽 샴푸 (경품 신청 완료)"],"waitingItems":[{"name":"닥터올가 베리어 플루이드","announce":"2026-12-02 10:00"}]}};
+  var NEW_MIN = 50600;
+  var BASE = DATA.baseDate;
+
+  function nf(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function won(n) { return nf(n) + "원"; }
+  function md(iso) { var p = iso.split("-"); return (+p[1]) + "/" + p[2]; }
+  function wd(iso) { return DATA.wd[iso] || ""; }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function ddLabel(d) { return "D-" + d; }
+  function isNew(x) { return Number(x.id) >= NEW_MIN; }
+  function imgOf(x) { return "assets/p/" + x.id + ".jpg"; }
+  function byRatio(a, b) { return a.ratio - b.ratio; }
+
+
+  /* ── 내일 발표 (11/30) ── */
+  (function () {
+    var t = AP.musinsaApplied.tomorrow;
+    var metaMap = {
+      "셀레베 글로우 캐비어 PDRN 크림": "10명 · 신청 4,213명 · 421배",
+      "리베르 오 드 퍼퓸 클라우드 사이 30ml": "10명 · 신청 1,234명 · 123배",
+      "닥터엘시아 PDRN 리쥬 5000 크림": "10명 · 신청 3,112명 · 311배",
+      "비비와이비 바리아 리버서블 숄더백(블랙)": "5명 · 신청 2,890명 · 578배"
+    };
+    var TOP3 = ["리베르 오 드 퍼퓸 클라우드 사이 30ml", "닥터엘시아 PDRN 리쥬 5000 크림", "비비와이비 바리아 리버서블 숄더백(블랙)"];
+    document.getElementById("tomorrowAnnounce").innerHTML = t.items.filter(function (n) {
+      return TOP3.indexOf(n) >= 0;
+    }).map(function (rawNm) {
+      var meta = metaMap[rawNm] || "무신사 · 신청 완료";
+      return '<div class="row"><span class="dot"></span><span class="body">' +
+        '<span class="t"><span class="tag a">발표 대기</span>' + esc(rawNm) + '</span>' +
+        '<span class="s">' + esc(meta) + '</span></span>' +
+        '<span class="when">' + md(t.date) + '</span></div>';
+    }).join("");
+  })();
+
+  /* ── 오피스 타임라인 ── */
+  (function () {
+    var items = [
+      { date: "11/30 (월)", on: true, title: "무신사 4건 발표", desc: "셀레베 · 리베르 · 닥터엘시아 · 비비와이비" },
+      { date: "12/01 (화)", on: false, title: "무신사 2건 발표", desc: "디오크라 바이올렛 클렌징젤 · 폴스부띠끄 CLOSES" },
+      { date: "12/02 (수)", on: false, title: "9건 발표", desc: "무신사 6건 + 네이버 3건 (닥터올가 · 닥터펩티 2종)" },
+      { date: "12/03 (목)", on: false, title: "4건 발표", desc: "무신사 2건 + 네이버 2건 (후르디아 · 닥터시드)" },
+      { date: "12/07 (월)", on: false, title: "네이버 1건 발표", desc: "과일나라 17:00" }
+    ];
+    document.getElementById("tlOffice").innerHTML = items.map(function (x) {
+      return '<div class="tl-item' + (x.on ? " on" : "") + '">' +
+        '<span class="d">' + esc(x.date) + '</span><span class="line"></span>' +
+        '<span class="c">' + esc(x.title) + '<span>' + esc(x.desc) + '</span></span></div>';
+    }).join("");
+  })();
+
+  /* ── 마감 임박 (경쟁 낮은 순 6건) ── */
+  function closeItem(x) {
+    if (x.dday === undefined && x.close) {
+      x.dday = x.close === BASE ? 0 : Math.round((new Date(x.close + "T00:00:00+09:00").getTime() - new Date(BASE + "T00:00:00+09:00").getTime()) / 86400000);
+    }
+    var tagCls = x.dday === 0 ? "p" : "a";
+    var tagText = ddLabel(x.dday);
+    return '<div class="item">' +
+      '<span class="thumb"><img src="' + esc(imgOf(x)) + '" alt="" loading="lazy" width="54" height="65"></span>' +
+      '<span class="bod">' +
+        '<span class="br">' + esc(x.brand) + '</span>' +
+        '<a class="nm" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' +
+        '<span class="mt"><span class="pr">' + won(x.price) + '</span><span class="sepc">·</span>' +
+          '<span>' + md(x.close) + ' 마감</span><span class="sepc">·</span>' +
+          '<span>' + x.recruit + '명 모집</span><span class="sepc">·</span>' +
+          '<span>' + nf(x.applicants) + '명 신청</span></span>' +
+      '</span>' +
+      '<span class="rt">' +
+        '<span class="ratio">' + x.ratio + '<small>배</small></span>' +
+        '<span class="tag ' + tagCls + '" style="margin:4px 0 0">' + tagText + '</span>' +
+      '</span>' +
+    '</div>';
+  }
+  function renderClose(id, set) {
+    var list = set.items.slice().sort(byRatio).slice(0, 6);
+    document.getElementById(id).innerHTML = list.map(closeItem).join("");
+  }
+  renderClose("closeToday", AP.todayClose);
+  renderClose("closeTomorrow", AP.tomorrowClose);
+
+  /* ── 네이버 카드 ── */
+  function naverRatio(x) {
+    var r = x.applicants / x.recruit;
+    return r < 10 ? (Math.round(r * 10) / 10).toFixed(1) : String(Math.round(r));
+  }
+  document.getElementById("naverCards").innerHTML = N.slice().sort(function (a, b) {
+    if (a.close !== b.close) return a.close < b.close ? -1 : 1;
+    return a.ratio - b.ratio;
+  }).map(function (x) {
+    var thin = x.applicants < x.recruit;
+    return '<div class="pcard">' +
+      '<span class="ph empty">사진<br>없음</span>' +
+      '<span class="bd"><span class="bt">' +
+        (x.dday === 0 ? '<span class="tag p">오늘 마감</span>' : '<span class="tag a">' + ddLabel(x.dday) + '</span>') +
+        (thin ? '<span class="tag g">정원 미달</span>' : "") +
+        '<span class="bk">' + esc(x.brand) + '</span></span>' +
+      '<a class="nm" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' +
+      '<span class="meta">' +
+        '<div><b>' + x.recruit + '명</b><span>모집</span></div>' +
+        '<div><b>' + nf(x.applicants) + '명</b><span>신청</span></div>' +
+        '<div><b>' + naverRatio(x) + '배</b><span>경쟁</span></div>' +
+      '</span>' +
+      '<span class="lm"><span>' + md(x.close) + " (" + wd(x.close) + ") 마감</span><span>" +
+        md(x.announce) + " " + x.atime + " 발표</span></span>" +
+      '</span></div>';
+  }).join("");
+
+  /* ── 네이버 발표 타임라인 ── */
+  (function () {
+    var sorted = N.slice().sort(function (a, b) {
+      if (a.announce !== b.announce) return a.announce < b.announce ? -1 : 1;
+      return a.atime < b.atime ? -1 : 1;
+    });
+    document.getElementById("tlNaver").innerHTML = sorted.map(function (x, i) {
+      return '<div class="tl-item' + (i === 0 ? " on" : "") + '"><span class="d">' +
+        md(x.announce) + " " + x.atime + '</span><span class="line"></span>' +
+        '<span class="c">' + esc(x.brand) +
+        '<span>' + esc(x.name) + " · " + md(x.close) + " 마감분</span></span></div>";
+    }).join("");
+  })();
+
+  /* ── 무신사 목록 ── */
+  var state = { sort: "close", q: "", quick: "all" };
+
+  function setQuick(v) {
+    state.quick = v;
+    Array.prototype.forEach.call(document.querySelectorAll("#quick button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-q") === v ? "true" : "false");
+    });
+  }
+
+  function itemHtml(x) {
+    return '<div class="item">' +
+      '<span class="thumb"><img src="' + esc(imgOf(x)) + '" alt="" loading="lazy" width="54" height="65"></span>' +
+      '<span class="bod">' +
+        '<span class="br">' + esc(x.brand) +
+          (isNew(x) ? '<span class="tag k">NEW</span>' : "") +
+          (x.applied ? '<span class="tag g">신청함</span>' : "") +
+        '</span>' +
+        '<a class="nm" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' +
+        '<span class="mt"><span class="pr">' + won(x.price) + '</span><span class="sepc">·</span>' +
+          '<span>' + x.recruit + '명</span><span class="sepc">·</span>' +
+          '<span>' + nf(x.applicants) + '명 지원</span></span>' +
+      '</span>' +
+      '<span class="rt"><span class="dd' + (x.dday === 0 ? " now" : "") + '"><b>' +
+        ddLabel(x.dday) + '</b><em>' + md(x.close) + '</em></span>' +
+        '<span class="ratio">' + x.ratio + '<small>배</small></span></span>' +
+    '</div>';
+  }
+
+  function filtered() {
+    var out = M.slice();
+    if (state.quick === "today") out = out.filter(function (x) { return x.dday === 0; });
+    else if (state.quick === "tomorrow") out = out.filter(function (x) { return x.dday === 1; });
+    else if (state.quick === "new") out = out.filter(isNew);
+    else if (state.quick === "applied") out = out.filter(function (x) { return x.applied; });
+    else if (state.quick === "beauty") out = out.filter(function (x) {
+      return x.cat === "뷰티" || x.cat === "언더웨어";
+    });
+    else if (state.quick === "fashion") out = out.filter(function (x) {
+      return ["상의","하의","가방","패션잡화","아우터","신발","스포츠",
+        "기타(분류 NONE)","아울렛"].indexOf(x.cat) >= 0;
+    });
+    if (state.q) {
+      var q = state.q.toLowerCase();
+      out = out.filter(function (x) {
+        return (x.brand + " " + x.name + " " + x.cat).toLowerCase().indexOf(q) >= 0;
+      });
+    }
+    if (state.sort === "close") {
+      out.sort(function (a, b) {
+        if (a.close !== b.close) return a.close < b.close ? -1 : 1;
+        return a.ratio - b.ratio;
+      });
+    } else if (state.sort === "new") {
+      out.sort(function (a, b) { return Number(b.id) - Number(a.id); });
+    } else if (state.sort === "ratio") {
+      out.sort(byRatio);
+    } else {
+      out.sort(function (a, b) { return a.price - b.price; });
+    }
+    return out;
+  }
+
+  var PAGE = 30;
+  var shownCount = 0;
+  var current = [];
+  var listRendered = false;
+
+  function groupCounts(list) {
+    var m = {};
+    list.forEach(function (x) { m[x.close] = (m[x.close] || 0) + 1; });
+    return m;
+  }
+
+  function paint() {
+    var host = document.getElementById("listBody");
+    var more = document.getElementById("loadMore");
+    if (!current.length) {
+      host.innerHTML = '<div class="empty">조건에 맞는 체험단이 없어요<br>필터를 하나 풀어 보세요</div>';
+      if (more) more.hidden = true;
+      return;
+    }
+    var slice = current.slice(0, shownCount);
+    var html;
+    if (state.sort === "close") {
+      var counts = groupCounts(current);
+      var baseMs = new Date(BASE + "T00:00:00+09:00").getTime();
+      html = "";
+      var cur = null, buf = [];
+      var flush = function () {
+        if (cur === null) return;
+        var d = Math.round((new Date(cur + "T00:00:00+09:00").getTime() - baseMs) / 86400000);
+        html += '<div class="group-head"><span class="gd">' + md(cur) + " (" + wd(cur) +
+          ')<em>' + ddLabel(d) + '</em></span><span class="ln"></span>' +
+          '<span class="gc">' + counts[cur] + '건</span></div>' + buf.join("");
+      };
+      slice.forEach(function (x) {
+        if (x.close !== cur) { flush(); cur = x.close; buf = []; }
+        buf.push(itemHtml(x));
+      });
+      flush();
+    } else {
+      html = slice.map(itemHtml).join("");
+    }
+    host.innerHTML = html;
+    if (more) {
+      var rest = current.length - shownCount;
+      more.hidden = rest <= 0;
+      document.getElementById("loadMoreCount").textContent = rest > 0 ? rest + "건 남음" : "";
+    }
+  }
+
+  function renderList() {
+    current = filtered();
+    document.getElementById("listCount").textContent = nf(current.length);
+    var labels = {
+      close: "마감 임박순 · 날짜로 묶음",
+      "new": "신규 등록순 · 마감일 표시",
+      ratio: "경쟁 낮은 순 · 마감일 표시",
+      price: "가격 낮은 순 · 마감일 표시"
+    };
+    document.getElementById("listSortLabel").textContent = labels[state.sort];
+    shownCount = PAGE;
+    listRendered = true;
+    paint();
+  }
+
+  document.getElementById("q").addEventListener("input", function (e) {
+    state.q = e.target.value.trim();
+    renderList();
+  });
+
+  function setSort(v) {
+    state.sort = v;
+    Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (o) {
+      o.setAttribute("aria-pressed", o.getAttribute("data-sort") === v ? "true" : "false");
+    });
+    renderList();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
+    b.addEventListener("click", function () { setSort(b.getAttribute("data-sort")); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#quick button"), function (b) {
+    b.addEventListener("click", function () {
+      setQuick(b.getAttribute("data-q"));
+      renderList();
+    });
+  });
+
+  /* ── 탭 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panes = Array.prototype.slice.call(document.querySelectorAll(".pane"));
+  function showTab(key, keepScroll) {
+    var matched = false;
+    panes.forEach(function (p) {
+      var on = p.id === "pane-" + key;
+      p.classList.toggle("active", on);
+      if (on) matched = true;
+    });
+    if (!matched) return;
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-tab") === key ? "true" : "false");
+    });
+    if (keepScroll) return;
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    catch (err) { window.scrollTo(0, 0); }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { showTab(t.getAttribute("data-tab")); });
+    t.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(t), n;
+      if (e.key === "ArrowRight") { e.preventDefault(); n = tabs[(i + 1) % tabs.length]; n.focus(); n.click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); n = tabs[(i - 1 + tabs.length) % tabs.length]; n.focus(); n.click(); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (el) {
+    el.addEventListener("click", function () { showTab(el.getAttribute("data-goto")); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-more]"), function (b) {
+    b.addEventListener("click", function () {
+      setQuick(b.getAttribute("data-more"));
+      setSort("ratio");
+      showTab("musinsa", true);
+      var card = document.getElementById("listCard");
+      if (card && !card.open) card.open = true;
+      var go = function () { card.scrollIntoView({ block: "start" }); };
+      try { requestAnimationFrame(function () { requestAnimationFrame(go); }); }
+      catch (err) { go(); }
+    });
+  });
+
+  /* ── 전체 목록: 펼칠 때 처음 그리기 + 30건씩 더 보기 ── */
+  var listCard = document.getElementById("listCard");
+  var listInner = document.getElementById("listInner");
+  var loadMoreBtn = document.getElementById("loadMore");
+  if (listCard && listInner) {
+    listCard.addEventListener("toggle", function () {
+      if (listCard.open) {
+        listInner.hidden = false;
+        if (!listRendered) renderList();
+      } else {
+        listInner.hidden = true;
+      }
+    });
+  }
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", function () {
+      shownCount += PAGE;
+      paint();
+    });
+  }
+})();
+</script>
+</body>
+</html>
