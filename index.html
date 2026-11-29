@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- LUNAVER 2026-11-30T0136 bunny-pink -->
+<!-- LUNAVER 2026-11-30T0200 mailbox-routine -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -129,7 +129,7 @@
   .tabs{display:flex;gap:5px;padding:4px;margin:0 0 12px;border-radius:15px;
     background:var(--surface-3);border:1px solid var(--line-soft)}
   .tab{flex:1 1 0;min-width:0;appearance:none;border:0;background:transparent;color:var(--muted);
-    font:inherit;font-size:12px;font-weight:800;letter-spacing:-0.02em;padding:9px 2px;border-radius:11px;
+    font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-0.035em;padding:9px 0;border-radius:11px;
     cursor:pointer;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:3px;
     white-space:nowrap;transition:background .15s ease,color .15s ease}
   .tab b{font-weight:800;font-size:10px;opacity:.65;font-variant-numeric:tabular-nums}
@@ -143,6 +143,121 @@
   .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
   .card-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-0.03em}
   .card-head .note{font-size:10px;color:var(--muted-2);font-weight:800;white-space:nowrap}
+
+
+  /* ── 우편함 · 셋톡 ── */
+  .tk-card{padding:14px 15px 13px}
+  .tk-kicker{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:800;
+    letter-spacing:.09em;color:var(--muted-2)}
+  .tk-kicker::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--rose)}
+  .tk-head{display:flex;align-items:center;gap:7px;margin-top:8px}
+  .tk-head .ico{font-size:15px;line-height:1;flex:0 0 auto}
+  .tk-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-0.045em;
+    flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk-open{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:31px;padding:0 13px;
+    border-radius:999px;background:var(--rose);color:#fff;text-decoration:none;
+    font-size:11px;font-weight:800;letter-spacing:-0.02em;
+    box-shadow:0 2px 7px rgba(201,121,125,.3)}
+  .tk-open:active{transform:scale(.97)}
+  .tk-ib{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--muted);font-size:11px;line-height:1;padding:0;
+    display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .tk-ib:active{background:var(--surface-2)}
+  .tk-status{display:flex;align-items:flex-start;gap:6px;margin:10px 0 0;font-size:10px;
+    font-weight:800;color:var(--muted);letter-spacing:-0.01em;line-height:1.5}
+  .tk-status i{width:6px;height:6px;border-radius:50%;background:var(--sage);flex:0 0 auto;
+    margin-top:4px;box-shadow:0 0 0 3px rgba(140,163,124,.16)}
+  .tk-sum{margin-top:11px;padding:11px 12px;border-radius:14px;background:var(--surface-2);
+    border:1px solid var(--line-soft)}
+  .tk-sum-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding-bottom:8px;border-bottom:1px solid var(--line-soft);margin-bottom:9px}
+  .tk-sum-head b{font-size:10.5px;font-weight:800;letter-spacing:-0.02em;color:var(--ink-2)}
+  .tk-sum-head em{font-size:9px;font-weight:800;color:var(--muted-2);font-style:normal;white-space:nowrap}
+  .tk-sum ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+  .tk-sum li{position:relative;padding-left:10px;font-size:10.5px;font-weight:700;
+    line-height:1.6;color:var(--ink-2);letter-spacing:-0.015em}
+  .tk-sum li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;
+    border-radius:50%;background:var(--rose);opacity:.8}
+  .tk-sum li b{font-weight:800;color:var(--ink)}
+  .tk-sum li .mut{color:var(--muted-2);font-weight:800}
+  .tk-foot{margin:10px 0 0;font-size:9.5px;font-weight:700;color:var(--muted-2);line-height:1.55}
+
+  /* ── AI 오피스 ── */
+  .off-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .off-top h2{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-0.04em}
+  .off-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 11px;
+    border-radius:999px;border:1px solid rgba(201,121,125,.4);background:rgba(237,179,187,.16);
+    font-size:9.5px;font-weight:800;color:#B05A63;letter-spacing:-0.01em}
+  .off-pill i{width:5px;height:5px;border-radius:50%;background:#D9727F;
+    animation:offBlink 2.4s ease-in-out infinite}
+  .off-desc{margin:5px 0 0;font-size:10px;font-weight:800;color:var(--muted-2);letter-spacing:-0.01em}
+  .off-stat{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .off-scene{position:relative;margin-top:10px;border-radius:15px;overflow:hidden;
+    border:1px solid var(--line-soft);background:var(--map-bg);padding-bottom:80%}
+  .off-wall{position:absolute;inset:0;background:linear-gradient(170deg,#F6DFE1 0%,#F2D3D7 45%,#EFC9CE 100%)}
+  .off-floor{position:absolute;left:0;right:0;bottom:0;height:34%;
+    background:linear-gradient(180deg,#E2BFA8 0%,#D6AE95 100%)}
+  .off-win{position:absolute;left:6%;top:9%;width:24%;height:30%;border-radius:6px;
+    background:#FDF6EE;border:2px solid #F7EADF;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+  .off-shelf{position:absolute;right:5%;top:7%;width:20%;height:33%;border-radius:6px;
+    background:#C98F6A;border:2px solid #B87C58}
+  .off-shelf::before,.off-shelf::after{content:"";position:absolute;left:8%;right:8%;height:2px;
+    background:rgba(255,255,255,.35)}
+  .off-shelf::before{top:33%}
+  .off-shelf::after{top:66%}
+  .off-rug{position:absolute;left:16%;right:16%;bottom:8%;height:24%;border-radius:50%;
+    background:rgba(247,208,213,.75)}
+  .off-desk{position:absolute;height:11%;border-radius:5px;background:#C98F6A;
+    box-shadow:0 3px 0 rgba(120,80,55,.28)}
+  .off-desk::before{content:"";position:absolute;left:14%;top:-46%;width:34%;height:46%;
+    border-radius:3px;background:#5E4636}
+  .off-av{position:absolute;width:13%;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:12px;line-height:1;height:15%;
+    min-width:26px;min-height:26px;
+    border:2px solid rgba(255,255,255,.75);box-shadow:0 2px 5px rgba(120,80,55,.22)}
+  .off-bub{position:absolute;padding:5px 8px;border-radius:9px;background:#FFFDF7;
+    border:1px solid #F0DFCE;font-size:8.5px;font-weight:800;color:#4A3E33;
+    letter-spacing:-0.02em;line-height:1.3;white-space:nowrap;
+    box-shadow:0 2px 6px rgba(120,80,55,.16)}
+  .off-zoom{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:4px}
+  .off-zoom span{width:23px;height:23px;border-radius:7px;background:rgba(255,253,247,.92);
+    border:1px solid rgba(220,201,172,.8);display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;color:#6B5A48}
+  @keyframes offBlink{0%,100%{opacity:.4}50%{opacity:1}}
+
+  /* ── 오늘의 루틴 ── */
+  .rt-card{padding:0;overflow:hidden}
+  .rt-hero{padding:15px 15px 14px;background:linear-gradient(158deg,rgba(240,224,201,.6),rgba(255,253,247,0) 72%)}
+  @media (prefers-color-scheme: dark){.rt-hero{background:linear-gradient(158deg,rgba(58,49,40,.72),rgba(42,35,29,0) 72%)}}
+  .rt-title{margin:9px 0 0;font-size:20px;font-weight:800;line-height:1.34;letter-spacing:-0.05em}
+  .rt-title .hl{background:linear-gradient(transparent 63%,rgba(237,179,187,.62) 63%);
+    padding:0 1px;border-radius:2px}
+  .rt-sub{margin:8px 0 0;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.6}
+  .rt-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);font-size:9.5px;font-weight:800;
+    color:var(--ink-2);letter-spacing:-0.01em;white-space:nowrap}
+  .chip i{width:5px;height:5px;border-radius:50%;flex:0 0 auto}
+  .chip.g i{background:var(--sage)}
+  .chip.a i{background:var(--amber)}
+  .chip.r i{background:var(--rose)}
+  .rt-body{padding:0 15px 14px}
+  .rt-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 7px}
+  .rt-sec-head span{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;
+    letter-spacing:.01em;color:var(--muted)}
+  .rt-sec-head span::before{content:"";width:12px;height:2px;border-radius:2px;
+    background:var(--rose);opacity:.85}
+  .rt-sec-head em{font-size:9px;font-weight:800;color:var(--muted-2);font-style:normal}
+  .rt-list{display:flex;flex-direction:column;gap:5px}
+  .rt-row{display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:12px;
+    background:var(--surface-2);border:1px solid var(--line-soft)}
+  .rt-row .when{flex:0 0 52px;font-size:11px;font-weight:800;color:var(--ink);
+    font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+  .rt-row .e{flex:0 0 auto;font-size:12px;line-height:1}
+  .rt-row .t{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;letter-spacing:-0.025em;
+    color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rt-row .d{flex:0 0 auto;font-size:9px;font-weight:800;color:var(--muted-2);white-space:nowrap}
+  .rt-row.dim .t{color:var(--ink-2);font-weight:700}
 
   /* ── 3D 방 ── */
   .room-card{padding:0;overflow:hidden}
@@ -470,6 +585,7 @@
   .pcard .ph{display:block;width:78px;aspect-ratio:5/6;border-radius:12px;overflow:hidden;
     background:var(--surface-3);border:1px solid var(--line-soft)}
   .pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .pcard .ph.nv{background-size:cover;background-position:center;background-repeat:no-repeat}
   .pcard .ph.empty{display:flex;align-items:center;justify-content:center;font-size:9px;
     font-weight:800;color:var(--muted-2);text-align:center;line-height:1.4;padding:4px}
   .pcard .bd{min-width:0}
@@ -552,6 +668,8 @@
     <button class="tab" role="tab" id="tab-office" aria-controls="pane-office" aria-selected="true" data-tab="office">방 지도</button>
     <button class="tab" role="tab" id="tab-musinsa" aria-controls="pane-musinsa" aria-selected="false" data-tab="musinsa">무신사 <b>211</b></button>
     <button class="tab" role="tab" id="tab-naver" aria-controls="pane-naver" aria-selected="false" data-tab="naver">네이버 <b>5</b></button>
+    <button class="tab" role="tab" id="tab-mail" aria-controls="pane-mail" aria-selected="false" data-tab="mail">우편함</button>
+    <button class="tab" role="tab" id="tab-routine" aria-controls="pane-routine" aria-selected="false" data-tab="routine">루틴</button>
   </nav>
 
   <main>
@@ -805,6 +923,118 @@
         신청자 수는 <b>2026-11-28 16:40Z</b>(한국 시간 11.29 01:40) 수집 스냅샷이에요</p>
     </section>
 
+
+    <!-- ═══════════ 우편함 ═══════════ -->
+    <section class="pane" id="pane-mail" role="tabpanel" aria-labelledby="tab-mail">
+
+      <div class="card tk-card" id="settokCard">
+        <div class="tk-kicker">SETTALK · 다실 방</div>
+        <div class="tk-head">
+          <span class="ico">💬</span>
+          <h2 id="settokName">셋톡 다실 방</h2>
+          <a class="tk-open" href="https://chat.gonipro.app/a/zbNNpDpQANc" target="_blank" rel="noopener">셋톡 방 열기</a>
+          <button class="tk-ib" type="button" id="settokRename" aria-label="방 이름 바꾸기" title="방 이름 바꾸기">✏️</button>
+          <button class="tk-ib" type="button" id="settokHide" aria-label="카드 숨기기" title="카드 숨기기">✕</button>
+        </div>
+        <p class="tk-status"><i></i>chat.gonipro.app · 방 열기 준비 완료 · 주소는 이 브라우저에만 저장돼요</p>
+        <div class="tk-sum">
+          <div class="tk-sum-head">
+            <b>셋톡 다실 방 최근 요약</b>
+            <em>2026-11-29 23:20 기준</em>
+          </div>
+          <ul>
+            <li><b>꿍이(팀장) · 루나</b>, 셋톡 다실 방 합류 완료 <span class="mut">(방에서 보이는 이름은 '키링')</span></li>
+            <li><b>체험단 기준 합의 확정</b> — 매일 <b>09:10 · 19:00</b> 브리핑에서 무신사(49,900원 미만 · 웹 목록 + 앱 직접 신청 안내) · 네이버(스토어별 콘텐츠 &gt; 무료체험, 마이쇼핑 결과 확인)로 진행</li>
+            <li>남성용 제외 · <b>실물 사진 + 링크</b> 기준으로 확인</li>
+          </ul>
+        </div>
+        <p class="tk-foot">새 글은 1분마다 확인하고, 저를 부르거나 물은 글에만 답해요.</p>
+      </div>
+
+      <div class="card">
+        <div class="tk-kicker">AI OFFICE</div>
+        <div class="off-top" style="margin-top:8px">
+          <h2>🏢 AI 비서 오피스</h2>
+          <span class="off-pill"><i></i>수다모드 ON</span>
+        </div>
+        <p class="off-desc">● 근무 10 · 자리 비움 0 · 퇴근 0</p>
+
+        <div class="off-scene" role="img" aria-label="분홍빛 사무실에 분홍 인형들이 각자 책상에서 일하고 있는 그림">
+          <div class="off-wall"></div>
+          <div class="off-floor"></div>
+          <div class="off-win"></div>
+          <div class="off-shelf"></div>
+          <div class="off-rug"></div>
+
+          <div class="off-desk" style="left:8%;bottom:26%;width:24%"></div>
+          <div class="off-desk" style="left:38%;bottom:20%;width:24%"></div>
+          <div class="off-desk" style="left:70%;bottom:28%;width:22%"></div>
+          <div class="off-desk" style="left:24%;bottom:6%;width:22%"></div>
+          <div class="off-desk" style="left:56%;bottom:7%;width:22%"></div>
+
+          <span class="off-av" style="left:12%;bottom:33%;background:#FADCE4">🎀</span>
+          <span class="off-av" style="left:42%;bottom:27%;background:#E4DAF6">🧚</span>
+          <span class="off-av" style="left:74%;bottom:35%;background:#FBE7CF">🧸</span>
+          <span class="off-av" style="left:28%;bottom:13%;background:#D9F0D2">🌱</span>
+          <span class="off-av" style="left:60%;bottom:14%;background:#FAEFC9">🐣</span>
+
+          <span class="off-bub" style="right:6%;top:42%">805일 스트릭 오늘도 갱신 🔥</span>
+          <span class="off-bub" style="right:5%;top:60%">키링 재입고 감시 중 👀</span>
+          <span class="off-bub" style="left:6%;bottom:4%">코드 고칠 일 있으면 불러요</span>
+
+          <div class="off-zoom"><span>+</span><span>−</span><span>전체</span></div>
+        </div>
+      </div>
+
+      <p class="foot">AI 비서 오피스는 그림으로 옮긴 모습이에요. 멤버·말풍선은 다실 오피스 화면(11.29)에서 가져왔어요.</p>
+    </section>
+
+    <!-- ═══════════ 루틴 ═══════════ -->
+    <section class="pane" id="pane-routine" role="tabpanel" aria-labelledby="tab-routine">
+
+      <div class="card rt-card">
+        <div class="rt-hero">
+          <div class="tk-kicker">MEMO ROOM</div>
+          <h2 class="rt-title">오늘의 루틴 <span class="hl">3번</span><br>정해진 시간에 챙겨요</h2>
+          <p class="rt-sub">브리핑 3회와 듀오링고·위버스·1372 루틴이 돌아가고 있어요.</p>
+          <div class="rt-chips">
+            <span class="chip g"><i></i>브리핑 3회</span>
+            <span class="chip a"><i></i>듀오링고 메일</span>
+            <span class="chip r"><i></i>1372 08·16시</span>
+          </div>
+        </div>
+        <div class="rt-body">
+          <div class="rt-sec-head"><span>루틴 일정</span><em>매일</em></div>
+          <div class="rt-list">
+            <div class="rt-row"><span class="when">09:00</span><span class="e">🌅</span><span class="t">통합 아침 브리핑</span><span class="d">목록 + 현황</span></div>
+            <div class="rt-row"><span class="when">12:00</span><span class="e">🌤️</span><span class="t">체험단 신규 확인</span><span class="d">새 건만</span></div>
+            <div class="rt-row"><span class="when">19:00</span><span class="e">🌇</span><span class="t">저녁 현황 브리핑</span><span class="d">당첨·발표 전</span></div>
+          </div>
+          <div class="rt-sec-head"><span>수시 루틴</span><em>돌아가는 중</em></div>
+          <div class="rt-list">
+            <div class="rt-row dim"><span class="e">🐒</span><span class="t">평일 · 듀오링고 3시간 간격</span><span class="d">듀오링고</span></div>
+            <div class="rt-row dim"><span class="e">🌞</span><span class="t">주말 · 듀오링고 30분 간격</span><span class="d">듀오링고</span></div>
+            <div class="rt-row dim"><span class="e">🧸</span><span class="t">10분마다 · 위버스 키링 재입고 감시</span><span class="d">위버스</span></div>
+            <div class="rt-row dim"><span class="e">⚖️</span><span class="t">08·16시 · 1372 목록 점검</span><span class="d">1372</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>루나 쪽 실제로 도는 것</h2>
+          <span class="note">지금 기준</span>
+        </div>
+        <div class="rt-list">
+          <div class="rt-row"><span class="when">09:10</span><span class="e">🌅</span><span class="t">아침 브리핑 (전체 목록 + 당첨)</span><span class="d">매일</span></div>
+          <div class="rt-row"><span class="when">11:00</span><span class="e">🌤️</span><span class="t">신규 체험단 알림</span><span class="d">매일</span></div>
+          <div class="rt-row"><span class="when">19:00</span><span class="e">🌇</span><span class="t">저녁 현황 브리핑</span><span class="d">매일</span></div>
+          <div class="rt-row dim"><span class="when">1분</span><span class="e">💬</span><span class="t">셋톡 다실 방 새 글 확인</span><span class="d">부르면 답장</span></div>
+        </div>
+        <p class="tk-foot">위 메모 카드의 09:00·12:00 은 다실 오피스 화면 표기예요. 루나 방 브리핑은 아래처럼 <b>09:10·11:00·19:00</b>에 돌아요.</p>
+      </div>
+    </section>
+
     <!-- ═══════════ 무신사 ═══════════ -->
     <section class="pane" id="pane-musinsa" role="tabpanel" aria-labelledby="tab-musinsa">
       <div class="card hero">
@@ -1009,6 +1239,9 @@ var THUMB = {"48945":"0,0","48946":"52,0","48953":"104,0","48960":"156,0","48961
   renderClose("closeToday", AP.todayClose);
   renderClose("closeTomorrow", AP.tomorrowClose);
 
+  /* ── 네이버 상품 사진 (페이지 안에 넣은 data URI, 외부 요청 0) ── */
+  var NVIMG = {};
+
   /* ── 네이버 카드 ── */
   function naverRatio(x) {
     var r = x.applicants / x.recruit;
@@ -1019,8 +1252,10 @@ var THUMB = {"48945":"0,0","48946":"52,0","48953":"104,0","48960":"156,0","48961
     return a.ratio - b.ratio;
   }).map(function (x) {
     var thin = x.applicants < x.recruit;
+    var img = NVIMG[x.brand] || "";
     return '<div class="pcard">' +
-      '<span class="ph empty">사진<br>없음</span>' +
+      (img ? '<span class="ph nv" style="background-image:url(' + img + ')"></span>'
+           : '<span class="ph empty">사진<br>없음</span>') +
       '<span class="bd"><span class="bt">' +
         (x.dday === 0 ? '<span class="tag p">오늘 마감</span>' : '<span class="tag a">' + ddLabel(x.dday) + '</span>') +
         (thin ? '<span class="tag g">정원 미달</span>' : "") +
@@ -1274,6 +1509,57 @@ var THUMB = {"48945":"0,0","48946":"52,0","48953":"104,0","48960":"156,0","48961
     var t=document.getElementById('tab-musinsa');
     if(t){ t.click(); t.scrollIntoView({block:'start'}); }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='luna.settok.v1';
+  var card=document.getElementById('settokCard');
+  var nameEl=document.getElementById('settokName');
+  var btnR=document.getElementById('settokRename');
+  var btnH=document.getElementById('settokHide');
+  var st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ st={}; }
+  if(st.name && nameEl) nameEl.textContent=st.name;
+  if(st.hidden && card) card.style.display='none';
+  if(btnR && nameEl){
+    var input=null;
+    var commit=function(){
+      if(!input) return;
+      var v=(input.value||'').trim();
+      if(v){ nameEl.textContent=v; st.name=v;
+        try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+      if(input.parentNode) input.parentNode.removeChild(input);
+      input=null; nameEl.style.display='';
+    };
+    btnR.addEventListener('click',function(){
+      if(input){ commit(); return; }
+      input=document.createElement('input');
+      input.type='text';
+      input.value=nameEl.textContent;
+      input.maxLength=24;
+      input.setAttribute('aria-label','셋톡 방 표시 이름');
+      input.style.cssText='flex:1 1 auto;min-width:0;font:inherit;font-size:14px;font-weight:800;'+
+        'letter-spacing:-0.04em;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);'+
+        'border-radius:9px;padding:5px 8px;outline:none';
+      nameEl.style.display='none';
+      nameEl.parentNode.insertBefore(input,nameEl.nextSibling);
+      input.focus(); input.select();
+      input.addEventListener('keydown',function(e){
+        if(e.key==='Enter'){ e.preventDefault(); commit(); }
+        if(e.key==='Escape'){ input.value=nameEl.textContent; commit(); }
+      });
+      input.addEventListener('blur',commit);
+    });
+  }
+  if(btnH && card){
+    btnH.addEventListener('click',function(){
+      card.style.display='none';
+      st.hidden=true;
+      try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){}
+    });
+  }
 })();
 </script>
 </body>
