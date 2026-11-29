@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- LUNAVER 2026-11-30T0136 bunny-pink -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -240,16 +241,20 @@
   .roomart .rm-leaf2{fill:#87AC86}
   .roomart .rm-lamp{fill:#EDB3BB}
   .roomart .rm-clock{fill:#FFFDF6}
-  /* 루나 캐릭터 */
-  .roomart .lu-skin{fill:#F6D6C0}
-  .roomart .lu-hair{fill:#4A3A33}
-  .roomart .lu-top{fill:#E7A9B4}
+  /* 루나 (분홍 키링 인형) */
+  .roomart .lu-bunny{fill:#F9A9C2}
+  .roomart .lu-earIn{fill:#FBCBD9}
+  .roomart .lu-glass{fill:none;stroke:#F05A8E;stroke-width:1.5;stroke-linejoin:round}
+  .roomart .lu-blush{fill:#F98FB0;opacity:.55}
+  .roomart .lu-skin{fill:#F9A9C2}
+  .roomart .lu-hair{fill:#F05A8E}
+  .roomart .lu-top{fill:#F9A9C2}
   .roomart .lu-arm{fill:#F6D6C0}
   .roomart .lu-paper{fill:#FFFDF6;stroke:#D9C6AC;stroke-width:.6}
   .roomart .lu-line{stroke:#C9B49B;stroke-width:.5;stroke-linecap:round}
-  .roomart .lu-hand{fill:#F6D6C0}
-  .roomart .lu-armStroke{fill:none;stroke:#F6D6C0;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
-  .roomart .lu-eye{fill:#4A3A33}
+  .roomart .lu-hand{fill:#F9A9C2}
+  .roomart .lu-armStroke{fill:none;stroke:#F9A9C2;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+  .roomart .lu-eye{fill:#2B2024}
   .roomart .lu-mouth{fill:none;stroke:#C08878;stroke-width:.75;stroke-linecap:round}
   .roomart .lu-cupHandle{fill:none;stroke:#D8C3AB;stroke-width:1.1}
   .roomart .lu-cup{fill:#F3E4D2}
@@ -261,9 +266,9 @@
   .roomart .lu-kbline{stroke:#C4AC8A;stroke-width:.45}
   .roomart .lu-steam{stroke:#C9B49B;stroke-width:1.1;stroke-linecap:round;opacity:.6}
   .roomart .lu-dot{fill:#B99BA2}
-  .roomart .lu-headwrap{transform:rotate(5deg);transform-origin:190px 221px}
-  .roomart .lu-head{animation:luHead 3.4s ease-in-out infinite;transform-origin:190px 214px}
-  .roomart .lu-arm-far{animation:luType 1.05s ease-in-out infinite;transform-origin:196.6px 226.4px}
+  .roomart .lu-headwrap{transform:rotate(3deg);transform-origin:190px 240px}
+  .roomart .lu-head{animation:luHead 3.4s ease-in-out infinite;transform-origin:190px 236px}
+  .roomart .lu-arm-far{animation:luType 1.05s ease-in-out infinite;transform-origin:196.6px 236px}
   .roomart .lu-steam{animation:luSteam 2.6s ease-in-out infinite}
   .roomart .lu-dot1{animation:luDot 1.5s ease-in-out infinite}
   .roomart .lu-dot2{animation:luDot 1.5s ease-in-out .25s infinite}
@@ -628,39 +633,44 @@
 </g>
 <ellipse class="rm-leaf" cx="98" cy="235" rx="8" ry="5"/>
 <ellipse class="rm-leaf" cx="101" cy="238" rx="7" ry="4"/>
-<!-- 루나 (일하는 중) -->
+<!-- 루나 (분홍 키링 인형이 일하는 중) -->
 <g class="lu">
-<ellipse class="rm-shadow" cx="188" cy="250" rx="12" ry="4"/>
+<ellipse class="rm-shadow" cx="196" cy="252" rx="12" ry="3.6"/>
 <g class="lu-laptop">
 <polygon class="lu-lid" points="196,216 218,226 218,209 196,199"/>
 <polygon class="lu-glare" points="198.6,214.6 215.4,222.4 215.4,211.6 198.6,203.8"/>
 <polygon class="lu-base" points="196,216 218,226 211,232 189,222"/>
 <polygon class="lu-keys" points="197.6,217.6 214.2,225.2 209.4,229.2 192.8,221.6"/>
 </g>
-<path class="lu-top" d="M182.6,224 Q190,221 197.4,224 L198.4,247 Q190,249.9 181.6,247 Z"/>
-<path class="lu-armStroke lu-arm-far" d="M196.6,226.4 Q202.4,228.4 207.4,227.4"/>
-<circle class="lu-hand" cx="208" cy="227.2" r="1.7"/>
-<path class="lu-armStroke" d="M184.4,226.4 Q190,230 196.6,229.6"/>
-<circle class="lu-hand" cx="197.2" cy="229.6" r="1.65"/>
 <g class="lu-headwrap"><g class="lu-head">
-<circle class="lu-hair" cx="190" cy="212.4" r="8"/>
-<ellipse class="lu-skin" cx="190" cy="215" rx="5.7" ry="6.3"/>
-<path class="lu-hair" d="M184.3,214.8 A5.7,6.3 0 0 1 195.7,214.8 Q195.7,209.2 190,208.2 Q184.3,209.2 184.3,214.8 Z"/>
-<circle class="lu-hair" cx="190" cy="204.2" r="3.5"/>
-<circle class="lu-eye" cx="188.1" cy="216.4" r=".82"/>
-<circle class="lu-eye" cx="191.9" cy="216.4" r=".82"/>
-<path class="lu-mouth" d="M188.8,218.7 q1.4,1.1 2.8,0"/>
+<ellipse class="lu-bunny" cx="187.6" cy="221.4" rx="2.4" ry="7.7" transform="rotate(-11 187.6 223.6)"/>
+<ellipse class="lu-earIn" cx="187.7" cy="221.8" rx="1.05" ry="5" transform="rotate(-11 187.7 223.8)"/>
+<ellipse class="lu-bunny" cx="192.8" cy="221.4" rx="2.4" ry="7.7" transform="rotate(11 192.8 223.6)"/>
+<ellipse class="lu-earIn" cx="192.7" cy="221.8" rx="1.05" ry="5" transform="rotate(11 192.7 223.8)"/>
+<circle class="lu-bunny" cx="190.2" cy="233.4" r="8.9"/>
+<ellipse class="lu-bunny" cx="182.4" cy="239.6" rx="3.5" ry="3"/>
+<ellipse class="lu-bunny" cx="198" cy="239.6" rx="3.5" ry="3"/>
+<ellipse class="lu-blush" cx="184.8" cy="237.2" rx="1.9" ry="1.15"/>
+<ellipse class="lu-blush" cx="195.6" cy="237.2" rx="1.9" ry="1.15"/>
+<circle class="lu-glass" cx="187.1" cy="234" r="2.85"/>
+<circle class="lu-glass" cx="193.3" cy="234" r="2.85"/>
+<path class="lu-glass" d="M189.95,233.7 L190.45,233.7"/>
+<path class="lu-glass" d="M184.25,233.3 L182.1,232.7"/>
+<path class="lu-glass" d="M196.15,233.3 L198.3,232.7"/>
+<circle class="lu-eye" cx="187.2" cy="234.3" r=".92"/>
+<circle class="lu-eye" cx="193.2" cy="234.3" r=".92"/>
 </g></g>
-</g>
-<g class="lu-cupg">
+<path class="lu-armStroke lu-arm-far" d="M196.6,236 Q200.4,233.6 202.4,230.6"/>
+<ellipse class="lu-bunny lu-arm-far" cx="202.4" cy="230.6" rx="1.8" ry="1.5"/>
+</g><g class="lu-cupg">
 <polygon class="lu-cup" points="241,214 246.4,216.4 246,220.6 240.6,218.2"/>
 <path class="lu-cupHandle" d="M246.4,215.6 q2.2,1.3 1.5,2.9"/>
 <path class="lu-steam" d="M242,210.8 q1.4,-1.8 0,-3.6"/>
 </g>
 <g class="lu-think">
-<circle class="lu-dot lu-dot1" cx="174" cy="198" r="1.3"/>
-<circle class="lu-dot lu-dot2" cx="178.2" cy="194" r="1.6"/>
-<circle class="lu-dot lu-dot3" cx="183" cy="190" r="1.9"/>
+<circle class="lu-dot lu-dot1" cx="174" cy="200" r="1.3"/>
+<circle class="lu-dot lu-dot2" cx="178.2" cy="196" r="1.6"/>
+<circle class="lu-dot lu-dot3" cx="183" cy="192" r="1.9"/>
 </g>
 </svg>
           <span class="lamp-glow" aria-hidden="true"></span>
