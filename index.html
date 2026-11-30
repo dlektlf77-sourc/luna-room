@@ -971,77 +971,6 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
   /* 3D 방: 이전 lu 규칙 잔재 무력화 */
   .roomart .lu-headwrap{transform:none;transform-origin:50% 92%;transform-box:fill-box}
 
-  /* ── 새 1점 원근 방: 다크 모드 ── */
-  @media (prefers-color-scheme: dark){
-    .roomart .rm-ceil{fill:#2E2620}
-    .roomart .rm-back{fill:#3A3027}
-    .roomart .rm-wallL{fill:#332A22}
-    .roomart .rm-wallR{fill:#2C241C}
-    .roomart .rm-floor{fill:#4A3B2C}
-    .roomart .rm-wallLine{stroke:#453A2F;opacity:.9}
-    .roomart .rm-plank{stroke:#5C4A38;opacity:.55}
-    .roomart .rm-mold{fill:#4E4237}
-    .roomart .rm-base{fill:#3F3227}
-    .roomart .rm-baseSide{fill:#382C22}
-    .roomart .rm-frame,.roomart .rm-frame-near{fill:#4E4237;stroke:#6E5D49}
-    .roomart .rm-glass{fill:#38505A}
-    .roomart .rm-glass2{fill:#43606B}
-    .roomart .rm-mull{stroke:#4E4237}
-    .roomart .rm-curtain{fill:#6A4548}
-    .roomart .rm-rod{fill:#6E5D49}
-    .roomart .rm-string{stroke:#6E5D49}
-    .roomart .rm-wood-near{fill:#7A5C3C}
-    .roomart .rm-wood-top{fill:#8A6A48}
-    .roomart .rm-wood-side{fill:#6A4F33}
-    .roomart .rm-leg-near{fill:#513C27}
-    .roomart .rm-leg-top{fill:#5E462C}
-    .roomart .rm-leg-side{fill:#463320}
-    .roomart .rm-cab-near{fill:#63492F}
-    .roomart .rm-cab-top{fill:#7C5E3E}
-    .roomart .rm-cab-side{fill:#57402A}
-    .roomart .rm-mon-near{fill:#3E474C}
-    .roomart .rm-mon-top{fill:#5A5148}
-    .roomart .rm-mon-side{fill:#4E463D}
-    .roomart .rm-lamp-near{fill:#9A5F66}
-    .roomart .rm-lamp-top{fill:#A86E75}
-    .roomart .rm-lamp-side{fill:#8A5258}
-    .roomart .rm-lampShade{fill:#6A4F33}
-    .roomart .rm-rod2{stroke:#6E5D49}
-    .roomart .rm-cup-near{fill:#6E5D49}
-    .roomart .rm-cup-top{fill:#7C6B55}
-    .roomart .rm-cup-side{fill:#5E4F3E}
-    .roomart .rm-chair-near{fill:#7A5C3C}
-    .roomart .rm-chair-top{fill:#8A6A48}
-    .roomart .rm-chair-side{fill:#63492F}
-    .roomart .rm-pot-near{fill:#8A5E55}
-    .roomart .rm-pot-top{fill:#96685E}
-    .roomart .rm-pot-side{fill:#7A5148}
-    .roomart .rm-bookA-near{fill:#8E5560}
-    .roomart .rm-bookB-near{fill:#5E7859}
-    .roomart .rm-bookC-near{fill:#8E6C3E}
-    .roomart .rm-bookD-near{fill:#6E6A85}
-    .roomart .rm-artA,.roomart .rm-artA-near{fill:#8E5560}
-    .roomart .rm-artB,.roomart .rm-artB-near{fill:#4E5A78}
-    .roomart .rm-rug{fill:#5A3F42}
-    .roomart .rm-rug2{fill:#66494C}
-    .roomart .rm-leaf2{fill:#456343}
-    .roomart .rm-shadow{fill:#120E0A;opacity:.4}
-    .roomart .rm-clock{fill:#4A3F34}
-    .roomart .rm-hand{stroke:#C8A778}
-    .roomart .rm-slipper{fill:#8A5F66}
-    .roomart .rm-catBody{fill:#B08B63}
-    .roomart .rm-catLimb{stroke:#A5815B}
-    .roomart .rm-catTail{stroke:#B08B63}
-    .roomart .rm-catNose{fill:#B07078}
-    .roomart .lu-lap-near{fill:#6E5D49}
-    .roomart .lu-lap-top{fill:#7C6B55}
-    .roomart .lu-lap-side{fill:#5E4F3E}
-    .roomart .lu-lapbase{fill:#6E5D49}
-    .roomart .lu-lapkey{fill:#8A7B65}
-    .roomart .lu-lapscreen{fill:#4E463D;stroke:#6E5D49}
-  }
-
-  /* ── 새 1점 원근 방(CSS는 이 블록이 마지막이라 위 규칙을 덮는다) ── */
 
 
 
@@ -1188,6 +1117,80 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 .roomart .rm-bookA-near{fill:#DC949D}
 
 .room-state i{display:inline-block}
+
+  /* ── 새 1점 원근 방: 여백은 카드 바탕색 ── */
+  .room-stage{background:var(--map-bg)}
+  /* ── 새 1점 원근 방: 다크 모드 ── */
+  @media (prefers-color-scheme: dark){
+    .room-stage{background:#2A231C}
+    .roomart .rm-ceil{fill:#2E2620}
+    .roomart .rm-back{fill:#3A3027}
+    .roomart .rm-wallL{fill:#332A22}
+    .roomart .rm-wallR{fill:#2C241C}
+    .roomart .rm-floor{fill:#4A3B2C}
+    .roomart .rm-wallLine{stroke:#453A2F;opacity:.9}
+    .roomart .rm-plank{stroke:#5C4A38;opacity:.55}
+    .roomart .rm-mold{fill:#4E4237}
+    .roomart .rm-base{fill:#3F3227}
+    .roomart .rm-baseSide{fill:#382C22}
+    .roomart .rm-frame,.roomart .rm-frame-near{fill:#4E4237;stroke:#6E5D49}
+    .roomart .rm-glass{fill:#38505A}
+    .roomart .rm-glass2{fill:#43606B}
+    .roomart .rm-mull{stroke:#4E4237}
+    .roomart .rm-curtain{fill:#6A4548}
+    .roomart .rm-rod{fill:#6E5D49}
+    .roomart .rm-string{stroke:#6E5D49}
+    .roomart .rm-wood-near{fill:#7A5C3C}
+    .roomart .rm-wood-top{fill:#8A6A48}
+    .roomart .rm-wood-side{fill:#6A4F33}
+    .roomart .rm-leg-near{fill:#513C27}
+    .roomart .rm-leg-top{fill:#5E462C}
+    .roomart .rm-leg-side{fill:#463320}
+    .roomart .rm-cab-near{fill:#63492F}
+    .roomart .rm-cab-top{fill:#7C5E3E}
+    .roomart .rm-cab-side{fill:#57402A}
+    .roomart .rm-mon-near{fill:#3E474C}
+    .roomart .rm-mon-top{fill:#5A5148}
+    .roomart .rm-mon-side{fill:#4E463D}
+    .roomart .rm-lamp-near{fill:#9A5F66}
+    .roomart .rm-lamp-top{fill:#A86E75}
+    .roomart .rm-lamp-side{fill:#8A5258}
+    .roomart .rm-lampShade{fill:#6A4F33}
+    .roomart .rm-rod2{stroke:#6E5D49}
+    .roomart .rm-cup-near{fill:#6E5D49}
+    .roomart .rm-cup-top{fill:#7C6B55}
+    .roomart .rm-cup-side{fill:#5E4F3E}
+    .roomart .rm-chair-near{fill:#7A5C3C}
+    .roomart .rm-chair-top{fill:#8A6A48}
+    .roomart .rm-chair-side{fill:#63492F}
+    .roomart .rm-pot-near{fill:#8A5E55}
+    .roomart .rm-pot-top{fill:#96685E}
+    .roomart .rm-pot-side{fill:#7A5148}
+    .roomart .rm-bookA-near{fill:#8E5560}
+    .roomart .rm-bookB-near{fill:#5E7859}
+    .roomart .rm-bookC-near{fill:#8E6C3E}
+    .roomart .rm-bookD-near{fill:#6E6A85}
+    .roomart .rm-artA,.roomart .rm-artA-near{fill:#8E5560}
+    .roomart .rm-artB,.roomart .rm-artB-near{fill:#4E5A78}
+    .roomart .rm-rug{fill:#5A3F42}
+    .roomart .rm-rug2{fill:#66494C}
+    .roomart .rm-leaf2{fill:#456343}
+    .roomart .rm-shadow{fill:#120E0A;opacity:.4}
+    .roomart .rm-clock{fill:#4A3F34}
+    .roomart .rm-hand{stroke:#C8A778}
+    .roomart .rm-slipper{fill:#8A5F66}
+    .roomart .rm-catBody{fill:#B08B63}
+    .roomart .rm-catLimb{stroke:#A5815B}
+    .roomart .rm-catTail{stroke:#B08B63}
+    .roomart .rm-catNose{fill:#B07078}
+    .roomart .lu-lap-near{fill:#6E5D49}
+    .roomart .lu-lap-top{fill:#7C6B55}
+    .roomart .lu-lap-side{fill:#5E4F3E}
+    .roomart .lu-lapbase{fill:#6E5D49}
+    .roomart .lu-lapkey{fill:#8A7B65}
+    .roomart .lu-lapscreen{fill:#4E463D;stroke:#6E5D49}
+  }
+
 
 </style>
 </head>
