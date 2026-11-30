@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- LUNAVER 2026-11-30T2012 roomstate-toggle chatmode usage freetime cat lamp decor -->
+<!-- LUNAVER 2026-11-30T2026 3droom catwalk -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -761,6 +761,215 @@
     *{transition:none !important;animation:none !important}
     .pin{transform:translate(-50%,-100%)}
   }
+
+body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
+.stage{padding:4px}
+.roomart .rm-ceil{fill:#FBF3E6}
+.roomart .rm-ceilLine{stroke:#EADCC6;stroke-width:.7}
+.roomart .rm-wallL{fill:#F1E5D2}
+.roomart .rm-wallR{fill:#E2D0B5}
+.roomart .rm-wallLine{stroke:#E6D7BF;stroke-width:.6;opacity:.85}
+.roomart .rm-base{fill:#E8D4B5}
+.roomart .rm-floor{fill:#D8BB91}
+.roomart .rm-plank{stroke:#C4A277;stroke-width:.7;opacity:.45}
+.roomart .rm-rug{fill:#EFD3D2}
+.roomart .rm-rug2{fill:#F7E4E2}
+.roomart .rm-frame{fill:#FBF4E6;stroke:#C9AE8B;stroke-width:1.1}
+.roomart .rm-glass{fill:#CFE4EA;animation:winLight 5s ease-in-out infinite}
+.roomart .rm-glass2{fill:#E7F1F2}
+.roomart .rm-mull{stroke:#FBF4E6;stroke-width:2}
+.roomart .rm-curtain{fill:#F3CFCF;opacity:.92}
+.roomart .rm-curtainRod{fill:#C9AE8B}
+.roomart .rm-shadow{fill:#B99B72;opacity:.18}
+.roomart .rm-wood{fill:#EACFA6}
+.roomart .rm-woodSide{fill:#DCC099}
+.roomart .rm-woodFront{fill:#D3B58C}
+.roomart .rm-leg{fill:#C4A67C}
+.roomart .rm-cabTop{fill:#EED9B4;stroke:#C4A277;stroke-width:.7}
+.roomart .rm-cabFront{fill:#D3B489;stroke:#BFA075;stroke-width:.7}
+.roomart .rm-cabSide{fill:#C0A47C;stroke:#BFA075;stroke-width:.7}
+.roomart .rm-knob{fill:#A98A63}
+.roomart .rm-bookA{fill:#DC949D}
+.roomart .rm-bookB{fill:#A9C2A4}
+.roomart .rm-bookC{fill:#E6B873}
+.roomart .rm-bookD{fill:#C9C3DE}
+.roomart .rm-chair{fill:#E6CCA6}
+.roomart .rm-chairBack{fill:#D3B68D}
+.roomart .rm-pot{fill:#D9A08F}
+.roomart .rm-potTop{fill:#E7B7A8}
+.roomart .rm-leaf{fill:#93B891}
+.roomart .rm-leaf2{fill:#87AC86}
+.roomart .rm-lamp{fill:#EDB3BB}
+.roomart .rm-clock{fill:#FFFDF6;animation:winLight 7s ease-in-out infinite}
+.roomart .rm-hand{stroke:#A98A63;stroke-width:1.6;stroke-linecap:round}
+.roomart .rm-hand.h{animation:clockTick 60s linear infinite;transform-box:view-box;transform-origin:313px 153px}
+.roomart .rm-string{fill:none;stroke:#B99B72;stroke-width:.55;opacity:.75}
+.roomart .rm-bulb{fill:#FFE9B8;stroke:#E2BE7C;stroke-width:.4}
+.roomart .rm-bulb.b1{animation:bulbGlow 3.4s ease-in-out infinite}
+.roomart .rm-bulb.b2{animation:bulbGlow 3.4s ease-in-out .5s infinite}
+.roomart .rm-bulb.b3{animation:bulbGlow 3.4s ease-in-out 1s infinite}
+.roomart .rm-bulb.b4{animation:bulbGlow 3.4s ease-in-out 1.5s infinite}
+.roomart .rm-cal{fill:#FFFDF6}
+.roomart .rm-calLine{stroke:#C9AE8B;stroke-width:.5}
+.roomart .rm-calDot{fill:#D9A0A8}
+.roomart .rm-slipper{fill:#F0BFC6}
+.roomart .rm-stand{stroke:#B99B72;stroke-width:1.6;stroke-linecap:round}
+.roomart .rm-lampShade{fill:#D8BC93}
+.roomart .rm-plant{animation:leafSway 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
+.roomart .rm-plant2{animation:leafSway 5.4s ease-in-out .7s infinite;transform-box:fill-box;transform-origin:50% 92%}
+@keyframes winLight{0%,100%{opacity:1}50%{opacity:.86}}
+@keyframes leafSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes clockTick{to{transform:rotate(360deg)}}
+@keyframes bulbGlow{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ── 고양이 ── */
+.roomart .rm-catBody{fill:#E8C7A2}
+.roomart .rm-catEye{fill:#4A3A2E}
+.roomart .rm-catNose{fill:#D98E96}
+.roomart .rm-catShadow{fill:#B99B72;opacity:.2}
+.roomart .rm-catLimb{stroke:#E0BC96;stroke-width:2.2;stroke-linecap:round;fill:none}
+.roomart .rm-catTail{fill:none;stroke:#E8C7A2;stroke-width:2.6;stroke-linecap:round;animation:catTailWag 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
+.roomart .rm-catWalk{animation:catWalk 26s ease-in-out infinite}
+.roomart .rm-catFlip{animation:catFlip 30s steps(1,end) infinite}
+.roomart .rm-catG{animation:catBob .46s ease-in-out infinite}
+.roomart .rm-catHead{animation:catHead 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:40% 80%}
+.roomart .rm-catLimb.l1{animation:catStep .46s ease-in-out infinite}
+.roomart .rm-catLimb.l2{animation:catStep .46s ease-in-out -.11s infinite}
+.roomart .rm-catLimb.l3{animation:catStep .46s ease-in-out -.23s infinite}
+.roomart .rm-catLimb.l4{animation:catStep .46s ease-in-out -.34s infinite}
+@keyframes catStep{0%,100%{transform:translateX(0)}50%{transform:translateX(2.4px)}}
+@keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.7px)}}
+@keyframes catHead{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+@keyframes catTailWag{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+@keyframes catWalk{
+  0%,5%{transform:translate(212px,306px)}
+  36%{transform:translate(300px,318px)}
+  45%,57%{transform:translate(300px,318px)}
+  92%{transform:translate(216px,309px)}
+  100%{transform:translate(212px,306px)}
+}
+@keyframes catFlip{
+  0%,44.9%{transform:scaleX(1)}
+  45%,99.9%{transform:scaleX(-1)}
+  100%{transform:scaleX(1)}
+}
+
+/* ── 루나 ── */
+.roomart .lu-bunny{fill:#F9A9C2}
+.roomart .lu-earIn{fill:#FBCBD9}
+.roomart .lu-glass{fill:none;stroke:#F05A8E;stroke-width:1.5;stroke-linejoin:round}
+.roomart .lu-blush{fill:#F98FB0;opacity:.55}
+.roomart .lu-eye{fill:#2B2024}
+.roomart .lu-armStroke{fill:none;stroke:#F9A9C2;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+.roomart .lu-cup{fill:#F3E4D2}
+.roomart .lu-cupHandle{fill:none;stroke:#D8C3AB;stroke-width:1.1}
+.roomart .lu-lid{fill:#D9CDB6;stroke:#BCA484;stroke-width:.5}
+.roomart .lu-glare{fill:#F7F2E6}
+.roomart .lu-base{fill:#E4D8C2;stroke:#BCA484;stroke-width:.5}
+.roomart .lu-keys{fill:#CFC0A6;animation:luKey .64s ease-in-out infinite}
+.roomart .lu-steam{stroke:#C9B49B;stroke-width:1.1;stroke-linecap:round;opacity:.6;animation:luSteam 2s ease-in-out infinite}
+.roomart .lu-steam2{animation:luSteam 2s ease-in-out .8s infinite}
+.roomart .lu-dot{fill:#B99BA2}
+.roomart .lu-dot1{animation:luDot 1.3s ease-in-out infinite}
+.roomart .lu-dot2{animation:luDot 1.3s ease-in-out .22s infinite}
+.roomart .lu-dot3{animation:luDot 1.3s ease-in-out .44s infinite}
+.roomart .lu-headwrap{transform-box:fill-box;transform-origin:50% 92%}
+.roomart .lu-body{animation:luBreathe 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.roomart .lu-head{animation:luHead 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
+.roomart .lu-arm-far{animation:luType .72s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 0%}
+.roomart .lu-arm-near{animation:luType2 .72s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 0%}
+.roomart .lu-caret{animation:luCaret .82s steps(1,end) infinite}
+.roomart .lu-music,.roomart .lu-free{opacity:0;transition:opacity .35s ease}
+.roomart.lu-sleep .lu-music,.roomart.lu-sleep .lu-free{opacity:1}
+.roomart .lu-free rect{fill:#FBE3EA;stroke:#F3B6C8;stroke-width:.6}
+.roomart .lu-free text{fill:#C4577C}
+.roomart.lu-sleep .lu-free{animation:freeBob 3.6s ease-in-out infinite}
+.roomart.lu-sleep .lu-note{fill:#C79AB0}
+.roomart.lu-sleep .lu-note path{stroke:#C79AB0;stroke-width:.9;stroke-linecap:round}
+.roomart.lu-sleep .lu-note.n1{animation:luNote 3s ease-in-out infinite}
+.roomart.lu-sleep .lu-note.n2{animation:luNote 3s ease-in-out 1.5s infinite}
+.roomart.lu-sleep .lu-note.n3{animation:luNote 3s ease-in-out .75s infinite}
+.roomart.lu-sleep .lu-lid{fill:#8C837A;stroke:#6E665E}
+.roomart.lu-sleep .lu-glare{fill:#9A928A;opacity:.55}
+.roomart.lu-sleep .lu-keys{opacity:.3;animation:none}
+.roomart.lu-sleep .lu-caret{opacity:0;animation:none}
+.roomart.lu-sleep .lu-steam{animation:none;opacity:0}
+.roomart.lu-sleep .lu-arm-far,.roomart.lu-sleep .lu-arm-near{animation:none}
+.roomart.lu-sleep .lu-head{animation:luDoze 4.2s ease-in-out infinite}
+.roomart.lu-sleep .lu-body{animation:luBreatheSlow 4.2s ease-in-out infinite}
+.roomart .lu-zzz{opacity:0;transition:opacity .3s ease}
+.roomart.lu-sleep .lu-zzz{opacity:1}
+.roomart.lu-sleep .lu-zzz text{animation:luZzz 3.2s ease-in-out infinite}
+.roomart.lu-sleep .lu-zzz text:nth-child(2){animation-delay:.45s}
+.roomart.lu-sleep .lu-zzz text:nth-child(3){animation-delay:.9s}
+@keyframes luZzz{0%{opacity:0;transform:translateY(3px)}30%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes luDoze{0%,100%{transform:translateY(0) rotate(3.2deg)}50%{transform:translateY(-2.2px) rotate(5deg)}}
+@keyframes luBreatheSlow{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,.94)}}
+@keyframes freeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+@keyframes luNote{0%{opacity:0;transform:translate(0,2px)}25%{opacity:.95}75%{opacity:.5}100%{opacity:0;transform:translate(3px,-9px)}}
+@keyframes luBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.965)}}
+@keyframes luHead{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3.6px) rotate(-2.4deg)}}
+@keyframes luType{0%,100%{transform:rotate(0deg)}24%{transform:rotate(-12deg)}54%{transform:rotate(5deg)}78%{transform:rotate(-5deg)}}
+@keyframes luType2{0%,100%{transform:rotate(0deg)}30%{transform:rotate(11deg)}62%{transform:rotate(-6deg)}84%{transform:rotate(4deg)}}
+@keyframes luSteam{0%{opacity:0;transform:translateY(2.5px)}35%{opacity:.72}70%{opacity:.4}100%{opacity:0;transform:translateY(-9px)}}
+@keyframes luDot{0%,100%{opacity:.14;transform:translateY(0)}50%{opacity:1;transform:translateY(-3.2px)}}
+@keyframes luKey{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes luCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+  /* ── 3D 방 다크모드 ── */
+  @media (prefers-color-scheme: dark){
+    .roomart .rm-ceil{fill:#2E2620}
+    .roomart .rm-ceilLine{stroke:#3D3229}
+    .roomart .rm-wallL{fill:#3A3027}
+    .roomart .rm-wallR{fill:#332A22}
+    .roomart .rm-wallLine{stroke:#453A2F;opacity:.8}
+    .roomart .rm-base{fill:#4A3B2C}
+    .roomart .rm-floor{fill:#4A3B2C}
+    .roomart .rm-plank{stroke:#5C4A38;opacity:.6}
+    .roomart .rm-rug{fill:#5A3F42}
+    .roomart .rm-rug2{fill:#66494C}
+    .roomart .rm-frame{fill:#4E4237;stroke:#6E5D49}
+    .roomart .rm-glass{fill:#38505A}
+    .roomart .rm-glass2{fill:#43606B}
+    .roomart .rm-mull{stroke:#4E4237}
+    .roomart .rm-curtain{fill:#6A4548}
+    .roomart .rm-curtainRod{fill:#6E5D49}
+    .roomart .rm-shadow{fill:#120E0A;opacity:.4}
+    .roomart .rm-wood{fill:#7A5C3C}
+    .roomart .rm-woodSide{fill:#6A4F33}
+    .roomart .rm-woodFront{fill:#5E462C}
+    .roomart .rm-leg{fill:#513C27}
+    .roomart .rm-cabTop{fill:#7C5E3E;stroke:#8E6E4C}
+    .roomart .rm-cabFront{fill:#63492F;stroke:#7C5E3E}
+    .roomart .rm-cabSide{fill:#57402A;stroke:#7C5E3E}
+    .roomart .rm-knob{fill:#C8A778}
+    .roomart .rm-bookA{fill:#8E5560}
+    .roomart .rm-bookB{fill:#5E7859}
+    .roomart .rm-bookC{fill:#8E6C3E}
+    .roomart .rm-bookD{fill:#6E6A85}
+    .roomart .rm-chair{fill:#7A5C3C}
+    .roomart .rm-chairBack{fill:#63492F}
+    .roomart .rm-pot{fill:#8A5E55}
+    .roomart .rm-potTop{fill:#9A6E63}
+    .roomart .rm-leaf{fill:#4E6E4C}
+    .roomart .rm-leaf2{fill:#456343}
+    .roomart .rm-lamp{fill:#9A5F66}
+    .roomart .rm-clock{fill:#4A3F34}
+    .roomart .rm-hand{stroke:#C8A778}
+    .roomart .rm-cal{fill:#4E4237}
+    .roomart .rm-calLine{stroke:#6E5D49}
+    .roomart .rm-calDot{fill:#A8747C}
+    .roomart .rm-catBody{fill:#B08B63}
+    .roomart .rm-catLimb{stroke:#A5815B}
+    .roomart .rm-catTail{stroke:#B08B63}
+    .roomart .rm-catNose{fill:#B07078}
+    .roomart .rm-slipper{fill:#8A5F66}
+    .roomart .rm-stand{stroke:#6E5D49}
+    .roomart .rm-lampShade{fill:#6A4F33}
+  }
+
+  /* 3D 방: 이전 lu 규칙 잔재 무력화 */
+  .roomart .lu-headwrap{transform:none;transform-origin:50% 92%;transform-box:fill-box}
 </style>
 </head>
 <body>
@@ -803,198 +1012,225 @@
           <button class="room-state" type="button" id="roomState" aria-pressed="false" title="눌러서 일하는 중 / 쉬는 중 바꾸기"><i></i><span id="roomStateTxt">일하는 중</span></button>
         </div>
         <div class="room-stage" id="roomStage">
-<svg class="roomart" id="roomArt" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="40 60 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나무 바닥, 창문, 책상과 수납장, 화분이 있는 아늑한 방 일러스트">
-<!-- 바닥 -->
-<polygon class="rm-floor" points="200,196 354,273 200,350 46,273"/>
-<line class="rm-seam" x1="151" y1="222" x2="305" y2="299"/>
-<line class="rm-seam" x1="102" y1="248" x2="256" y2="325"/>
-<line class="rm-seam" x1="249" y1="248" x2="95" y2="325"/>
-<polygon class="rm-rug" points="196,246 262,279 200,310 134,277"/>
-<!-- 벽 -->
-<polygon class="rm-wallL" points="200,196 46,273 46,141 200,64"/>
-<polygon class="rm-wallR" points="200,196 354,273 354,141 200,64"/>
-<polygon class="rm-frame" points="200,64 46,141 46,145 200,68"/>
-<polygon class="rm-frame" points="200,64 354,141 354,145 200,68"/>
-<!-- 창문 (왼쪽 벽) -->
-<polygon class="rm-frame" points="164,169 100,201 100,141 164,110"/>
-<polygon class="rm-glass" points="159,167 105,194 105,144 159,117"/>
-<polygon class="rm-glass2" points="159,167 105,194 105,170 159,143"/>
-<line class="rm-mull" x1="159" y1="143" x2="105" y2="170"/>
-<line class="rm-mull" x1="132" y1="181" x2="132" y2="130"/>
-<!-- 액자 · 시계 (오른쪽 벽) -->
-<polygon class="rm-frame" points="252,166 292,186 292,150 252,130"/>
-<polygon class="rm-bookA" points="256,164 288,180 288,152 256,136"/>
-<circle class="rm-frame" cx="313" cy="153" r="15"/>
-<circle class="rm-clock" cx="313" cy="153" r="12"/>
-<line class="rm-hand" x1="313" y1="153" x2="313" y2="146"/>
-<line class="rm-hand h" x1="313" y1="153" x2="318" y2="155"/>
-<!-- 왼쪽 벽 작은 액자 -->
-<polygon class="rm-frame" points="89.1,196 67.6,206.8 67.6,183 89.1,172.2"/>
-<polygon class="rm-bookB" points="86,194.6 70.6,202.3 70.6,186.2 86,178.5"/>
-<!-- 오른쪽 벽 선반 -->
-<polygon class="rm-wood" points="264.7,199.3 307.8,220.9 310,219.6 266.9,198"/>
-<polygon class="rm-woodSide" points="264.7,199.3 307.8,220.9 307.8,225 264.7,203.4"/>
-<!-- 선반 위 소품 -->
-<polygon class="rm-pot" points="279,199 286,202.5 285,207 278,203.5"/>
-<ellipse class="rm-leaf2" cx="282" cy="196.5" rx="5" ry="2.8"/>
-<ellipse class="rm-leaf" cx="285.6" cy="194.6" rx="3.4" ry="2"/>
-<polygon class="rm-bookA" points="294,205.6 300.4,208.8 300.4,213.2 294,210"/>
-<polygon class="rm-bookC" points="300.4,208.8 305.6,211.4 305.6,215.6 300.4,213"/>
-<polygon class="rm-bookD" points="288,205.6 292,207.6 292,211.8 288,209.8"/>
-<!-- 창 커튼 -->
-<polygon class="rm-curtain" points="166,107.6 98,141.6 98,136 166,102"/>
-<polygon class="rm-curtain" points="98,142 105,138.6 105,193.6 98,197"/>
-<polygon class="rm-curtain" points="166,107.6 173,104.2 173,159.2 166,162.6"/>
-<!-- 전구 줄 (왼쪽 벽) -->
-<path class="rm-string" d="M200,64 Q184.6,72.4 169.2,84.1 Q153.8,95.4 138.4,99.6 Q123,107.6 107.6,115 Q92.2,122.2 76.8,130.3 Q61.4,135.6 46,141"/>
-<circle class="rm-bulb b1" cx="169.2" cy="85.6" r="1.5"/>
-<circle class="rm-bulb b2" cx="138.4" cy="101.1" r="1.5"/>
-<circle class="rm-bulb b3" cx="107.6" cy="116.5" r="1.5"/>
-<circle class="rm-bulb b4" cx="76.8" cy="131.8" r="1.5"/>
-<!-- 전구 줄 (오른쪽 벽) -->
-<path class="rm-string" d="M200,64 Q215.4,72.4 230.8,84.1 Q246.2,95.4 261.6,99.6 Q277,107.6 292.4,115 Q307.8,122.2 323.2,130.3 Q338.6,135.6 354,141"/>
-<circle class="rm-bulb b1" cx="230.8" cy="85.6" r="1.5"/>
-<circle class="rm-bulb b2" cx="261.6" cy="101.1" r="1.5"/>
-<circle class="rm-bulb b3" cx="292.4" cy="116.5" r="1.5"/>
-<circle class="rm-bulb b4" cx="323.2" cy="131.8" r="1.5"/>
-<!-- 바닥 그림자 -->
-<ellipse class="rm-shadow" cx="233" cy="230" rx="50" ry="26"/>
-<ellipse class="rm-shadow" cx="104" cy="260" rx="32" ry="17"/>
-<!-- 책상 -->
-<polygon class="rm-woodFront" points="190,193 245,221 245,238 190,211"/>
-<polygon class="rm-woodSide" points="245,221 277,205 277,222 245,238"/>
-<polygon class="rm-wood" points="222,177 277,205 245,221 190,193"/>
-<polygon class="rm-leg" points="196,215 200,217 200,250 196,248"/>
-<polygon class="rm-leg" points="248,241 252,243 252,276 248,274"/>
-<!-- 모니터 -->
-<polygon class="rm-woodFront" points="232,185 240,189 240,196 232,192"/>
-<polygon class="rm-woodSide" points="236,171 250,178 250,190 236,183"/>
-<polygon class="rm-glass lu-mon" points="238,174 248,179 248,187 238,182"/>
-<!-- 스탠드 -->
-<polygon class="rm-lamp" points="216,174 224,178 222,184 214,180"/>
-<polygon class="rm-leg" points="218,180 220,181 221,196 219,195"/>
-<!-- 의자 -->
-<polygon class="rm-chairBack" points="196,214 212,222 212,238 196,230"/>
-<polygon class="rm-chair" points="184,234 216,250 202,257 170,241"/>
-<polygon class="rm-chairBack" points="170,241 202,257 202,261 170,245"/>
-<polygon class="rm-leg" points="176,246 180,248 180,264 176,262"/>
-<polygon class="rm-leg" points="198,257 202,259 202,275 198,273"/>
-<!-- 수납장 -->
-<polygon class="rm-cabFront" points="66,241 97,256 97,279 66,263"/>
-<polygon class="rm-cabSide" points="142,234 97,256 97,279 142,256"/>
-<polygon class="rm-cabTop" points="111,218 142,234 97,256 66,241"/>
-<circle class="rm-knob" cx="74" cy="250" r="1.8"/>
-<circle class="rm-knob" cx="89" cy="258" r="1.8"/>
-<!-- 수납장 위 책 -->
-<polygon class="rm-bookA" points="108,208 112,210 100,216 96,214"/>
-<polygon class="rm-bookA" points="100,216 112,210 112,222 100,228"/>
-<polygon class="rm-bookB" points="110,215 113,217 103,222 100,220"/>
-<polygon class="rm-bookB" points="100,220 113,217 113,229 100,232"/>
-<polygon class="rm-bookC" points="116,211 120,213 109,218 105,216"/>
-<polygon class="rm-bookC" points="105,216 120,213 120,225 105,228"/>
-<!-- 바닥 책더미 -->
-<polygon class="rm-bookA" points="160,292 176,300 176,304 160,296"/>
-<polygon class="rm-bookC" points="159,296 175,304 175,308 159,300"/>
-<polygon class="rm-bookB" points="161,300 174,306.5 174,310 161,303.5"/>
-<!-- 슬리퍼 -->
-<ellipse class="rm-slipper" cx="222" cy="309" rx="6.4" ry="3.4"/>
-<ellipse class="rm-slipper" cx="232" cy="313" rx="6.4" ry="3.4"/>
-<!-- 오른쪽 키 큰 화분 -->
-<g class="rm-plant2">
-<polygon class="rm-pot" points="313,268 330,276.5 328,289 312,280.5"/>
-<ellipse class="rm-leaf2" cx="318" cy="262" rx="12" ry="6.4"/>
-<ellipse class="rm-leaf2" cx="327" cy="255" rx="10" ry="5.6"/>
-<ellipse class="rm-leaf" cx="310" cy="255" rx="8.5" ry="4.8"/>
-</g>
-<!-- 왼쪽 스탠드 -->
-<line class="rm-stand" x1="166" y1="288" x2="166" y2="262"/>
-<polygon class="rm-lamp" points="158,262 174,262 170,250 162,250"/>
-<ellipse class="rm-lampShade" cx="166" cy="288" rx="9" ry="3"/>
-<!-- 벽 달력 (왼쪽 벽) -->
-<polygon class="rm-frame" points="52,224 80,238 80,215 52,201"/>
-<polygon class="rm-cal" points="55,223 77,234 77,218 55,207"/>
-<line class="rm-calLine" x1="55" y1="211.4" x2="77" y2="222.4"/>
-<line class="rm-calLine" x1="62.4" y1="215" x2="62.4" y2="218.2"/>
-<line class="rm-calLine" x1="69.7" y1="218.6" x2="69.7" y2="221.8"/>
-<!-- 화분 -->
+<svg class="roomart" id="roomArt" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="원근감 있는 방 안에서 고양이가 걸어 다니고 루나가 노트북으로 일하는 그림">
+<polygon class="rm-ceil" points="0.0,110.0 180.0,40.0 360.0,110.0"/>
+<line class="rm-ceilLine" x1="154.3" y1="50.0" x2="205.7" y2="50.0"/>
+<line class="rm-ceilLine" x1="128.6" y1="60.0" x2="231.4" y2="60.0"/>
+<line class="rm-ceilLine" x1="102.9" y1="70.0" x2="257.1" y2="70.0"/>
+<line class="rm-ceilLine" x1="77.1" y1="80.0" x2="282.9" y2="80.0"/>
+<line class="rm-ceilLine" x1="51.4" y1="90.0" x2="308.6" y2="90.0"/>
+<line class="rm-ceilLine" x1="25.7" y1="100.0" x2="334.3" y2="100.0"/>
+<polygon class="rm-wallL" points="180.0,40.0 0.0,110.0 0.0,270.0 180.0,196.0"/>
+<polygon class="rm-wallR" points="180.0,40.0 360.0,110.0 360.0,270.0 180.0,196.0"/>
+<line class="rm-wallLine" x1="140.4" y1="212.3" x2="140.4" y2="55.4"/>
+<line class="rm-wallLine" x1="97.2" y1="230.0" x2="97.2" y2="72.2"/>
+<line class="rm-wallLine" x1="54.0" y1="247.8" x2="54.0" y2="89.0"/>
+<line class="rm-wallLine" x1="219.6" y1="212.3" x2="219.6" y2="55.4"/>
+<line class="rm-wallLine" x1="262.8" y1="230.0" x2="262.8" y2="72.2"/>
+<line class="rm-wallLine" x1="306.0" y1="247.8" x2="306.0" y2="89.0"/>
+<polygon class="rm-base" points="180.0,196.0 0.0,270.0 0.0,278.0 180.0,203.0"/>
+<polygon class="rm-base" points="180.0,196.0 360.0,270.0 360.0,278.0 180.0,203.0"/>
+<polygon class="rm-floor" points="0.0,278.0 180.0,203.0 360.0,278.0 360.0,336.0 0.0,336.0"/>
+<line class="rm-plank" x1="40.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="80.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="120.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="160.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="200.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="240.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="280.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="320.0" y1="336.0" x2="180.0" y2="203.0"/>
+<line class="rm-plank" x1="0.0" y1="287.7" x2="180.0" y2="225.2"/>
+<line class="rm-plank" x1="180.0" y1="225.2" x2="360.0" y2="287.7"/>
+<line class="rm-plank" x1="0.0" y1="297.3" x2="180.0" y2="247.3"/>
+<line class="rm-plank" x1="180.0" y1="247.3" x2="360.0" y2="297.3"/>
+<line class="rm-plank" x1="0.0" y1="307.0" x2="180.0" y2="269.5"/>
+<line class="rm-plank" x1="180.0" y1="269.5" x2="360.0" y2="307.0"/>
+<line class="rm-plank" x1="0.0" y1="316.7" x2="180.0" y2="291.7"/>
+<line class="rm-plank" x1="180.0" y1="291.7" x2="360.0" y2="316.7"/>
+<line class="rm-plank" x1="0.0" y1="326.3" x2="180.0" y2="313.8"/>
+<line class="rm-plank" x1="180.0" y1="313.8" x2="360.0" y2="326.3"/>
+<polygon class="rm-rug" points="104.0,278.0 180.0,297.0 148.0,318.0 72.0,299.0"/>
+<polygon class="rm-rug2" points="112.0,281.0 172.0,297.0 148.0,311.0 88.0,295.0"/>
+<polygon class="rm-frame" points="151.2,138.9 68.4,172.1 68.4,105.6 151.2,73.1"/>
+<polygon class="rm-glass" points="145.8,136.4 73.8,165.2 73.8,108.2 145.8,79.9"/>
+<polygon class="rm-glass2" points="145.8,136.4 73.8,165.2 109.8,116.1 145.8,101.9"/>
+<line class="rm-mull" x1="145.8" y1="108.2" x2="73.8" y2="136.7" stroke-width="2"/>
+<line class="rm-mull" x1="109.8" y1="150.8" x2="109.8" y2="94.1" stroke-width="2"/>
+<polygon class="rm-curtain" points="163.8,137.0 151.2,142.1 151.2,70.0 163.8,65.1"/>
+<polygon class="rm-curtain" points="68.4,175.3 55.8,180.4 55.8,107.4 68.4,102.4"/>
+<polygon class="rm-curtainRod" points="163.8,67.4 55.8,109.7 55.8,105.0 163.8,62.7"/>
+<polygon class="rm-frame" points="230.4,138.2 277.2,156.9 277.2,111.0 230.4,92.6"/>
+<polygon class="rm-bookA" points="235.8,135.6 271.8,150.0 271.8,113.6 235.8,99.4"/>
+<polygon class="rm-frame" points="291.6,153.1 324.0,166.0 324.0,135.8 291.6,123.0"/>
+<polygon class="rm-bookD" points="296.1,151.0 319.5,160.3 319.5,138.0 296.1,128.8"/>
+<ellipse class="rm-frame" cx="342.0" cy="152.5" rx="13.0" ry="13.0"/>
+<ellipse class="rm-clock" cx="342.0" cy="152.5" rx="10.6" ry="10.6"/>
+<line class="rm-hand" x1="342.0" y1="152.5" x2="342.0" y2="146.9"/>
+<line class="rm-hand h" x1="342.0" y1="152.5" x2="346.6" y2="154.1"/>
+<polygon class="rm-wood" points="216.0,155.9 291.6,186.4 300.6,199.4 225.0,168.9"/>
+<polygon class="rm-woodSide" points="225.0,168.9 300.6,199.4 300.6,203.4 225.0,172.9"/>
+<polygon class="rm-bookA" points="228.6,148.4 236.7,151.7 236.7,146.1 228.6,142.8"/>
+<polygon class="rm-bookC" points="239.4,152.8 247.5,156.0 247.5,150.4 239.4,147.2"/>
+<polygon class="rm-bookB" points="250.2,157.1 258.3,160.4 258.3,154.8 250.2,151.5"/>
+<polygon class="rm-pot" points="269.6,165.5 277.6,167.5 276.6,171.5 268.6,169.5"/>
+<ellipse class="rm-leaf2" cx="272.6" cy="162.5" rx="6.0" ry="3.2"/>
+<ellipse class="rm-leaf" cx="276.6" cy="160.9" rx="4.0" ry="2.2"/>
+<path class="rm-string" d="M180,40 Q158,58 136,68 Q114,80 92,90 Q70,102 48,112 Q26,122 0,136"/>
+<circle class="rm-bulb b1" cx="151.2" cy="68.9" r="1.6"/>
+<circle class="rm-bulb b2" cx="118.8" cy="81.5" r="1.6"/>
+<circle class="rm-bulb b3" cx="86.4" cy="94.2" r="1.6"/>
+<circle class="rm-bulb b4" cx="54.0" cy="106.9" r="1.6"/>
+<path class="rm-string" d="M180,40 Q202,58 224,68 Q246,80 268,90 Q290,102 312,112 Q334,122 360,136"/>
+<circle class="rm-bulb b1" cx="208.8" cy="68.9" r="1.6"/>
+<circle class="rm-bulb b2" cx="241.2" cy="81.5" r="1.6"/>
+<circle class="rm-bulb b3" cx="273.6" cy="94.2" r="1.6"/>
+<circle class="rm-bulb b4" cx="306.0" cy="106.9" r="1.6"/>
+<ellipse class="rm-shadow" cx="238.0" cy="252.0" rx="44.0" ry="14.0"/>
+<ellipse class="rm-shadow" cx="146.0" cy="282.0" rx="30.0" ry="10.0"/>
+<polygon class="rm-leg" points="210.0,232.0 215.0,233.3 215.0,256.0 210.0,254.7"/>
+<polygon class="rm-leg" points="258.0,244.0 263.0,245.3 263.0,268.0 258.0,266.7"/>
+<polygon class="rm-leg" points="220.0,252.0 225.0,253.3 225.0,278.0 220.0,276.7"/>
+<polygon class="rm-leg" points="268.0,264.0 273.0,265.3 273.0,290.0 268.0,288.7"/>
+<polygon class="rm-wood" points="206.0,226.0 256.0,238.0 266.0,258.0 216.0,246.0"/>
+<polygon class="rm-woodFront" points="216.0,246.0 266.0,258.0 266.0,264.0 216.0,252.0"/>
+<polygon class="rm-woodSide" points="256.0,238.0 266.0,258.0 266.0,264.0 256.0,244.0"/>
+<polygon class="rm-frame" points="234.0,216.0 254.0,220.5 254.0,232.0 234.0,227.5"/>
+<polygon class="rm-glass" points="236.0,218.0 252.0,221.5 252.0,230.0 236.0,226.5"/>
+<polygon class="rm-woodSide" points="240.0,232.0 249.0,234.0 247.0,237.6 238.0,235.6"/>
+<polygon class="rm-lamp" points="228.0,214.0 243.0,217.6 240.0,224.0 225.0,220.4"/>
+<line class="rm-stand" x1="234" y1="223" x2="235" y2="232"/>
+<ellipse class="rm-lampShade" cx="235.0" cy="232.0" rx="5.4" ry="2.1"/>
+<polygon class="rm-pot" points="256.0,228.0 262.0,229.5 261.6,235.0 255.6,233.5"/>
+<path class="rm-stand" d="M262,229.6 q2.6,1 1.8,3.2"/>
+<polygon class="rm-bookC" points="212.0,224.0 226.0,227.4 226.0,231.0 212.0,227.6"/>
+<polygon class="rm-bookB" points="212.0,227.8 226.0,231.2 226.0,234.4 212.0,231.0"/>
+<polygon class="rm-frame" points="145.8,194.4 120.6,204.7 120.6,177.9 145.8,167.7"/>
+<polygon class="rm-cal" points="143.1,193.1 123.3,201.2 123.3,179.2 143.1,171.2"/>
+<line class="rm-calLine" x1="143.1" y1="186.1" x2="123.3" y2="194.1"/>
+<line class="rm-calLine" x1="143.1" y1="179.8" x2="123.3" y2="187.9"/>
+<line class="rm-calLine" x1="143.1" y1="174.3" x2="123.3" y2="182.4"/>
+<circle class="rm-calDot" cx="139.5" cy="191.5" r=".9"/>
+<circle class="rm-calDot" cx="133.6" cy="193.9" r=".9"/>
+<circle class="rm-calDot" cx="127.6" cy="196.3" r=".9"/>
+<circle class="rm-calDot" cx="139.5" cy="185.2" r=".9"/>
+<circle class="rm-calDot" cx="133.6" cy="187.6" r=".9"/>
+<circle class="rm-calDot" cx="127.6" cy="190.0" r=".9"/>
+<circle class="rm-calDot" cx="139.5" cy="178.9" r=".9"/>
+<circle class="rm-calDot" cx="133.6" cy="181.3" r=".9"/>
+<circle class="rm-calDot" cx="127.6" cy="183.7" r=".9"/>
+<circle class="rm-calDot" cx="139.5" cy="173.4" r=".9"/>
+<circle class="rm-calDot" cx="133.6" cy="175.8" r=".9"/>
+<circle class="rm-calDot" cx="127.6" cy="178.2" r=".9"/>
+<polygon class="rm-cabTop" points="36.0,256.0 104.0,256.0 112.0,258.0 44.0,258.0"/>
+<polygon class="rm-cabFront" points="44.0,258.0 112.0,258.0 112.0,292.0 44.0,292.0"/>
+<polygon class="rm-cabSide" points="112.0,258.0 104.0,256.0 104.0,286.0 112.0,292.0"/>
+<polygon class="rm-bookA" points="51.0,289.0 59.2,289.0 59.2,267.0 51.0,267.0"/>
+<polygon class="rm-bookB" points="61.4,289.0 69.6,289.0 69.6,267.0 61.4,267.0"/>
+<polygon class="rm-bookC" points="71.8,289.0 80.0,289.0 80.0,267.0 71.8,267.0"/>
+<polygon class="rm-bookD" points="82.2,289.0 90.4,289.0 90.4,267.0 82.2,267.0"/>
+<polygon class="rm-bookA" points="92.6,289.0 100.8,289.0 100.8,267.0 92.6,267.0"/>
+<polygon class="rm-bookB" points="103.0,289.0 111.2,289.0 111.2,267.0 103.0,267.0"/>
+<polygon class="rm-pot" points="74.0,240.0 90.0,240.0 88.0,254.0 76.0,254.0"/>
+<ellipse class="rm-leaf2" cx="82.0" cy="235.0" rx="11.0" ry="5.0"/>
+<ellipse class="rm-leaf2" cx="75.0" cy="239.0" rx="7.6" ry="3.6"/>
+<ellipse class="rm-leaf" cx="89.0" cy="238.0" rx="7.0" ry="3.4"/>
+<polygon class="rm-chair" points="198.0,258.0 222.0,264.0 216.0,272.0 192.0,266.0"/>
+<polygon class="rm-chairBack" points="216.0,272.0 222.0,264.0 222.0,270.0 216.0,278.0"/>
+<polygon class="rm-leg" points="196.0,268.0 200.0,269.0 200.0,284.0 196.0,283.0"/>
+<polygon class="rm-leg" points="214.0,274.0 218.0,275.0 218.0,290.0 214.0,289.0"/>
+<polygon class="rm-pot" points="66.0,318.0 82.0,322.0 80.0,334.0 64.0,330.0"/>
 <g class="rm-plant">
-<polygon class="rm-pot" points="196,314 208,320 207,331 197,326"/>
-<ellipse class="rm-leaf2" cx="202" cy="305" rx="17" ry="9"/>
-<ellipse class="rm-leaf2" cx="195" cy="311" rx="13" ry="7"/>
-<ellipse class="rm-leaf2" cx="209" cy="305" rx="12" ry="7"/>
+<ellipse class="rm-leaf2" cx="74.0" cy="312.0" rx="13.0" ry="6.2"/>
+<ellipse class="rm-leaf2" cx="66.0" cy="316.0" rx="8.8" ry="4.2"/>
+<ellipse class="rm-leaf" cx="82.0" cy="315.0" rx="7.8" ry="4.0"/>
 </g>
-<ellipse class="rm-leaf" cx="98" cy="235" rx="8" ry="5"/>
-<!-- 바닥 고양이 -->
-<g class="rm-cat">
-<ellipse class="rm-shadow" cx="134" cy="315" rx="13" ry="4"/>
-<ellipse class="rm-catBody" cx="130" cy="308" rx="11.5" ry="6.6"/>
-<circle class="rm-catBody" cx="141" cy="302" r="5.6"/>
-<polygon class="rm-catBody" points="137.2,298.6 137.9,293.4 140.9,296.6"/>
-<polygon class="rm-catBody" points="143.6,297.8 146.8,294.4 146.2,299.4"/>
-<circle class="rm-catEye" cx="139.6" cy="302" r=".72"/>
-<circle class="rm-catEye" cx="143.2" cy="302" r=".72"/>
-<path class="rm-catTail" d="M119,309 q-8,-1.6 -8.6,-7.4"/>
+<polygon class="rm-pot" points="304.0,262.0 326.0,267.0 324.0,284.0 302.0,279.0"/>
+<polygon class="rm-potTop" points="304.0,262.0 326.0,267.0 326.0,271.0 304.0,266.0"/>
+<g class="rm-plant2">
+<ellipse class="rm-leaf2" cx="310.0" cy="256.0" rx="13.0" ry="6.0"/>
+<ellipse class="rm-leaf2" cx="322.0" cy="251.0" rx="11.0" ry="5.2"/>
+<ellipse class="rm-leaf" cx="304.0" cy="248.0" rx="9.0" ry="4.6"/>
 </g>
-<ellipse class="rm-leaf" cx="101" cy="238" rx="7" ry="4"/>
-<!-- 루나 (분홍 키링 인형이 일하는 중) -->
-<g class="lu">
-<ellipse class="rm-shadow" cx="196" cy="252" rx="12" ry="3.6"/>
+<polygon class="rm-bookA" points="178.0,296.0 196.0,300.4 196.0,304.0 178.0,299.6"/>
+<polygon class="rm-bookC" points="178.0,300.6 196.0,304.8 196.0,308.0 178.0,303.8"/>
+<ellipse class="rm-slipper" cx="252.0" cy="314.0" rx="7.6" ry="3.2"/>
+<ellipse class="rm-slipper" cx="263.0" cy="317.0" rx="7.6" ry="3.2"/>
+<g class="rm-catWalk"><g class="rm-catFlip"><g class="rm-catG" transform="scale(.74)">
+<ellipse class="rm-catShadow" cx="0.0" cy="1.0" rx="13.0" ry="3.6"/>
+<g class="rm-catLegs">
+<path class="rm-catLimb l1" d="M-8,-5 L-9,0.6"/>
+<path class="rm-catLimb l2" d="M-3,-4 L-3,1.4"/>
+<path class="rm-catLimb l3" d="M4,-4 L5,1.4"/>
+<path class="rm-catLimb l4" d="M8,-5 L9,0.6"/>
+</g>
+<path class="rm-catTail" d="M-12,-9 q-9,-2.6 -8.4,-11"/>
+<ellipse class="rm-catBody" cx="0.0" cy="-8.0" rx="13.0" ry="7.4"/>
+<g class="rm-catHead">
+<ellipse class="rm-catBody" cx="11.6" cy="-13.4" rx="6.6" ry="6.2"/>
+<path class="rm-catBody" d="M6.4,-18.4 l0.8,-5.6 3.4,3.2z"/>
+<path class="rm-catBody" d="M14.4,-18.8 l3.4,-4 0.4,5.4z"/>
+<circle class="rm-catEye" cx="9.6" cy="-14" r="0.9"/>
+<circle class="rm-catEye" cx="14" cy="-14" r="0.9"/>
+<path class="rm-catNose" d="M12.1,-11.8 l1.1,0.5 -1.1,0.5z"/>
+</g></g></g></g>
+<g class="lu" transform="translate(118.0,306.0) scale(1.32)">
+<ellipse class="rm-shadow" cx="0.0" cy="6.0" rx="13.0" ry="3.6"/>
 <g class="lu-laptop">
-<polygon class="lu-lid" points="196,216 218,226 218,209 196,199"/>
-<polygon class="lu-glare" points="198.6,214.6 215.4,222.4 215.4,211.6 198.6,203.8"/>
-<polygon class="lu-base" points="196,216 218,226 211,232 189,222"/>
-<polygon class="lu-keys" points="197.6,217.6 214.2,225.2 209.4,229.2 192.8,221.6"/>
-<rect class="lu-caret" x="204.2" y="211.4" width="1.1" height="3" transform="rotate(24 205 213)" fill="#F05A8E"/>
+<polygon class="lu-lid" points="-9,2 9,7 9,-9 -9,-14"/>
+<polygon class="lu-glare" points="-6.6,0.4 6.6,5.4 6.6,-6.4 -6.6,-11.4"/>
+<polygon class="lu-base" points="-9,2 9,7 3,12 -15,7"/>
+<polygon class="lu-keys" points="-7.6,3.4 6.6,8.4 2.6,11.4 -11.6,6.4"/>
+<rect class="lu-caret" x="-1.6" y="-6.2" width="1.2" height="3.2" transform="rotate(24 -1 -4.6)" fill="#F05A8E"/>
 </g>
 <g class="lu-headwrap"><g class="lu-head">
-<ellipse class="lu-bunny" cx="187.6" cy="221.4" rx="2.4" ry="7.7" transform="rotate(-11 187.6 223.6)"/>
-<ellipse class="lu-earIn" cx="187.7" cy="221.8" rx="1.05" ry="5" transform="rotate(-11 187.7 223.8)"/>
-<ellipse class="lu-bunny" cx="192.8" cy="221.4" rx="2.4" ry="7.7" transform="rotate(11 192.8 223.6)"/>
-<ellipse class="lu-earIn" cx="192.7" cy="221.8" rx="1.05" ry="5" transform="rotate(11 192.7 223.8)"/>
-<g class="lu-body"><circle class="lu-bunny" cx="190.2" cy="233.4" r="8.9"/>
-<ellipse class="lu-bunny" cx="182.4" cy="239.6" rx="3.5" ry="3"/>
-<ellipse class="lu-bunny" cx="198" cy="239.6" rx="3.5" ry="3"/></g>
-<ellipse class="lu-blush" cx="184.8" cy="237.2" rx="1.9" ry="1.15"/>
-<ellipse class="lu-blush" cx="195.6" cy="237.2" rx="1.9" ry="1.15"/>
-<circle class="lu-glass" cx="187.1" cy="234" r="2.85"/>
-<circle class="lu-glass" cx="193.3" cy="234" r="2.85"/>
-<path class="lu-glass" d="M189.95,233.7 L190.45,233.7"/>
-<path class="lu-glass" d="M184.25,233.3 L182.1,232.7"/>
-<path class="lu-glass" d="M196.15,233.3 L198.3,232.7"/>
-<circle class="lu-eye" cx="187.2" cy="234.3" r=".92"/>
-<circle class="lu-eye" cx="193.2" cy="234.3" r=".92"/>
+<ellipse class="lu-bunny" cx="-3.4" cy="-21.6" rx="2.6" ry="8.4" transform="rotate(-12 -3.4 -19.2)"/>
+<ellipse class="lu-earIn" cx="-3.3" cy="-21.2" rx="1.15" ry="5.4" transform="rotate(-12 -3.3 -19)"/>
+<ellipse class="lu-bunny" cx="3.4" cy="-21.6" rx="2.6" ry="8.4" transform="rotate(12 3.4 -19.2)"/>
+<ellipse class="lu-earIn" cx="3.3" cy="-21.2" rx="1.15" ry="5.4" transform="rotate(12 3.3 -19)"/>
+<g class="lu-body"><circle class="lu-bunny" cx="0" cy="-8.6" r="9.8"/>
+<ellipse class="lu-bunny" cx="-8.6" cy="-2.4" rx="3.8" ry="3.2"/>
+<ellipse class="lu-bunny" cx="8.6" cy="-2.4" rx="3.8" ry="3.2"/></g>
+<ellipse class="lu-blush" cx="-5.8" cy="-4.4" rx="2.1" ry="1.25"/>
+<ellipse class="lu-blush" cx="5.8" cy="-4.4" rx="2.1" ry="1.25"/>
+<circle class="lu-glass" cx="-3.4" cy="-8.2" r="3.1"/>
+<circle class="lu-glass" cx="3.4" cy="-8.2" r="3.1"/>
+<path class="lu-glass" d="M-0.3,-8.6 L0.3,-8.6"/>
+<path class="lu-glass" d="M-6.5,-9 L-8.8,-9.6"/>
+<path class="lu-glass" d="M6.5,-9 L8.8,-9.6"/>
+<circle class="lu-eye" cx="-3.3" cy="-7.9" r="1"/>
+<circle class="lu-eye" cx="3.3" cy="-7.9" r="1"/>
 </g></g>
-<path class="lu-armStroke lu-arm-far" d="M196.6,236 Q200.4,233.6 202.4,230.6"/>
-<ellipse class="lu-bunny lu-arm-far" cx="202.4" cy="230.6" rx="1.8" ry="1.5"/>
-<path class="lu-armStroke lu-arm-near" d="M183.4,236 Q179.6,233.4 177.6,230.4"/>
-<ellipse class="lu-bunny lu-arm-near" cx="177.6" cy="230.4" rx="1.8" ry="1.5"/>
-</g><g class="lu-cupg">
-<polygon class="lu-cup" points="241,214 246.4,216.4 246,220.6 240.6,218.2"/>
-<path class="lu-cupHandle" d="M246.4,215.6 q2.2,1.3 1.5,2.9"/>
-<path class="lu-steam" d="M242,210.8 q1.4,-1.8 0,-3.6"/>
-<path class="lu-steam lu-steam2" d="M244.4,211.4 q1.2,-1.6 0,-3.2"/>
-</g>
-<g class="lu-music">
-<g class="lu-note n1"><ellipse cx="250" cy="204" rx="2.4" ry="1.9" transform="rotate(-18 250 204)"/><path d="M252.2,204 L252.2,194.6"/></g>
-<g class="lu-note n2"><ellipse cx="258" cy="196" rx="2" ry="1.6" transform="rotate(-18 258 196)"/><path d="M259.8,196 L259.8,188.4"/></g>
-<g class="lu-note n3"><ellipse cx="243" cy="212" rx="1.7" ry="1.4" transform="rotate(-18 243 212)"/><path d="M244.6,212 L244.6,205.4"/></g>
-</g>
-<g class="lu-free">
-<rect x="140" y="252" width="40" height="12.4" rx="6.2"/>
-<text x="160" y="260.7" text-anchor="middle" font-size="7" font-weight="800" font-family="system-ui,sans-serif">자유시간 ♪</text>
+<path class="lu-armStroke lu-arm-far" d="M6.6,-6 Q11,-3.4 13.4,-0.6"/>
+<ellipse class="lu-bunny lu-arm-far" cx="13.4" cy="-0.6" rx="2" ry="1.6"/>
+<path class="lu-armStroke lu-arm-near" d="M-6.6,-6 Q-11,-3.4 -13.4,-0.6"/>
+<ellipse class="lu-bunny lu-arm-near" cx="-13.4" cy="-0.6" rx="2" ry="1.6"/>
+<g class="lu-cupg">
+<polygon class="lu-cup" points="17,-8 23,-5.4 22.6,-0.6 16.6,-3.2"/>
+<path class="lu-cupHandle" d="M23,-5.8 q2.4,1.4 1.6,3.2"/>
+<path class="lu-steam" d="M18.4,-11.4 q1.5,-2 0,-4"/>
+<path class="lu-steam lu-steam2" d="M21,-10.8 q1.3,-1.8 0,-3.6"/>
 </g>
 <g class="lu-think">
-<circle class="lu-dot lu-dot1" cx="174" cy="200" r="1.3"/>
-<circle class="lu-dot lu-dot2" cx="178.2" cy="196" r="1.6"/>
-<circle class="lu-dot lu-dot3" cx="183" cy="192" r="1.9"/>
+<circle class="lu-dot lu-dot1" cx="-15" cy="-22" r="1.4"/>
+<circle class="lu-dot lu-dot2" cx="-19.4" cy="-26" r="1.7"/>
+<circle class="lu-dot lu-dot3" cx="-24.4" cy="-30" r="2"/>
 </g>
 <g class="lu-zzz">
-<text x="173" y="212" font-size="6" font-weight="700" fill="#B98A93" font-family="system-ui,sans-serif">z</text>
-<text x="167.5" y="205" font-size="7.5" font-weight="700" fill="#B98A93" font-family="system-ui,sans-serif">z</text>
-<text x="160.5" y="196.5" font-size="9" font-weight="700" fill="#B98A93" font-family="system-ui,sans-serif">z</text>
+<text x="-2" y="-40" font-size="7" font-weight="800" fill="#8E5A67" font-family="system-ui,sans-serif">z</text>
+<text x="4" y="-49" font-size="8.6" font-weight="800" fill="#8E5A67" font-family="system-ui,sans-serif">z</text>
+<text x="11" y="-59" font-size="10.4" font-weight="800" fill="#8E5A67" font-family="system-ui,sans-serif">z</text>
+</g>
+<g class="lu-music">
+<g class="lu-note n1"><ellipse cx="24" cy="-16" rx="2.4" ry="1.9" transform="rotate(-18 24 -16)"/><path d="M26.2,-16 L26.2,-26"/></g>
+<g class="lu-note n2"><ellipse cx="32" cy="-24" rx="2" ry="1.6" transform="rotate(-18 32 -24)"/><path d="M33.8,-24 L33.8,-32"/></g>
+<g class="lu-note n3"><ellipse cx="18" cy="-8" rx="1.7" ry="1.4" transform="rotate(-18 18 -8)"/><path d="M19.6,-8 L19.6,-15"/></g>
+</g>
+<g class="lu-free">
+<rect x="-22" y="16" width="44" height="13.4" rx="6.7"/>
+<text x="0" y="25.4" text-anchor="middle" font-size="7.4" font-weight="800" font-family="system-ui,sans-serif">자유시간 ♪</text>
+</g>
 </g>
 </svg>
-          <span class="lamp-glow" aria-hidden="true"></span>
           <button class="pin m" style="left:60.5%;top:45.8%" data-goto="musinsa" aria-label="무신사 방 열기">
             <span class="pt"><i></i>무신사</span>
             <span class="ps">책상 · 모집 136</span>
