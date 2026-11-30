@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- LUNAVER 2026-11-30T2055 onepoint-true3d room -->
+<!-- LUNAVER 2026-11-30T2125 deskwork desk-luna -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -1191,6 +1191,17 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
     .roomart .lu-lapscreen{fill:#4E463D;stroke:#6E5D49}
   }
 
+  /* ── 일하는 중 / 쉬는 중: 루나 자리 ── */
+  .roomart .lu-work,.roomart .lu-rest{transition:opacity .35s ease}
+  .roomart .lu-rest{opacity:0}
+  .roomart .lu-rest *{animation-play-state:paused}
+  .roomart.lu-sleep .lu-work{opacity:0}
+  .roomart.lu-sleep .lu-work *{animation-play-state:paused}
+  .roomart.lu-sleep .lu-rest{opacity:1}
+  .roomart .rm-mon-near{fill:#4C6070}
+  .roomart.lu-sleep .rm-mon-near{fill:#7A7268}
+  .roomart.lu-sleep .lu-rest *{animation-play-state:running}
+
 
 </style>
 </head>
@@ -1382,8 +1393,8 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 <polygon class="rm-mon-near" points="245.5,217.2 251.1,217.2 251.1,213.5 245.5,213.5"/>
 <polygon class="rm-mon-top" points="245.5,213.5 251.1,213.5 249.4,212.1 243.9,212.1"/>
 <polygon class="rm-mon-side" points="245.5,217.2 243.9,215.7 243.9,212.1 245.5,213.5"/>
-<g class="lu" transform="translate(170.6,281.4) scale(1.7393)">
-<ellipse class="rm-shadow" cx="0" cy="8.4" rx="17" ry="4"/>
+<g class="lu lu-rest" transform="translate(170.6,281.4) scale(1.7393)">
+<ellipse class="rm-shadow" cx="0" cy="8.4" rx="12" ry="2.6"/>
 <g class="lu-headwrap"><g class="lu-head">
 <ellipse class="lu-bunny" cx="-3.4" cy="-21.6" rx="2.6" ry="8.4" transform="rotate(-12 -3.4 -19.2)"/>
 <ellipse class="lu-earIn" cx="-3.3" cy="-21.2" rx="1.15" ry="5.4" transform="rotate(-12 -3.3 -19)"/>
@@ -1440,6 +1451,61 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 <polygon class="rm-mon-near" points="227.4,218.0 271.0,218.0 271.0,191.4 227.4,191.4"/>
 <polygon class="rm-mon-top" points="227.4,191.4 271.0,191.4 268.7,190.6 226.2,190.6"/>
 <polygon class="rm-mon-side" points="227.4,218.0 226.2,216.5 226.2,190.6 227.4,191.4"/>
+<g class="lu lu-work" transform="translate(248.3,191.0) scale(1.3294)">
+<ellipse class="rm-shadow" cx="0" cy="8.4" rx="12" ry="2.6"/>
+<g class="lu-headwrap"><g class="lu-head">
+<ellipse class="lu-bunny" cx="-3.4" cy="-21.6" rx="2.6" ry="8.4" transform="rotate(-12 -3.4 -19.2)"/>
+<ellipse class="lu-earIn" cx="-3.3" cy="-21.2" rx="1.15" ry="5.4" transform="rotate(-12 -3.3 -19)"/>
+<ellipse class="lu-bunny" cx="3.4" cy="-21.6" rx="2.6" ry="8.4" transform="rotate(12 3.4 -19.2)"/>
+<ellipse class="lu-earIn" cx="3.3" cy="-21.2" rx="1.15" ry="5.4" transform="rotate(12 3.3 -19)"/>
+<g class="lu-body"><circle class="lu-bunny" cx="0" cy="-8.6" r="9.8"/>
+<ellipse class="lu-bunny" cx="-8.6" cy="-2.4" rx="3.8" ry="3.2"/>
+<ellipse class="lu-bunny" cx="8.6" cy="-2.4" rx="3.8" ry="3.2"/></g>
+<ellipse class="lu-blush" cx="-5.8" cy="-4.4" rx="2.1" ry="1.25"/>
+<ellipse class="lu-blush" cx="5.8" cy="-4.4" rx="2.1" ry="1.25"/>
+<circle class="lu-glass" cx="-3.4" cy="-8.2" r="3.1"/>
+<circle class="lu-glass" cx="3.4" cy="-8.2" r="3.1"/>
+<path class="lu-glass" d="M-0.3,-8.6 L0.3,-8.6"/>
+<path class="lu-glass" d="M-6.5,-9 L-8.8,-9.6"/>
+<path class="lu-glass" d="M6.5,-9 L8.8,-9.6"/>
+<circle class="lu-eye" cx="-3.3" cy="-7.9" r="1"/>
+<circle class="lu-eye" cx="3.3" cy="-7.9" r="1"/>
+</g></g>
+<g class="lu-laptop">
+<rect class="lu-lapbase" x="-8.6" y="2.6" width="17.2" height="6.2" rx="1.2"/>
+<rect class="lu-lapscreen" x="-7.6" y="-1.6" width="15.2" height="4.2" rx=".9"/>
+<rect class="lu-lapkey" x="-6" y="4.6" width="12" height="2.8" rx=".7"/>
+</g>
+<path class="lu-armStroke lu-arm-far" d="M7.4,-5.2 Q9.4,-2.2 7.4,2.2"/>
+<ellipse class="lu-bunny lu-arm-far" cx="7.2" cy="2.8" rx="1.8" ry="1.4"/>
+<path class="lu-armStroke lu-arm-near" d="M-7.4,-5.2 Q-9.4,-2.2 -7.4,2.2"/>
+<ellipse class="lu-bunny lu-arm-near" cx="-7.2" cy="2.8" rx="1.8" ry="1.4"/>
+<g class="lu-cupg">
+<polygon class="lu-cup" points="12.6,-.4 17.4,2.2 16.8,5.4 12,3"/>
+<path class="lu-cupHandle" d="M17.4,.6 q2.2,1.3 1,3.3"/>
+<path class="lu-steam" d="M14.2,-3.2 q1.3,-1.8 0,-3.5"/>
+<path class="lu-steam lu-steam2" d="M16.4,-2.4 q1.1,-1.5 0,-3"/>
+</g>
+<g class="lu-think">
+<circle class="lu-dot lu-dot1" cx="-15" cy="-22" r="1.4"/>
+<circle class="lu-dot lu-dot2" cx="-19.4" cy="-26" r="1.7"/>
+<circle class="lu-dot lu-dot3" cx="-24.4" cy="-30" r="2"/>
+</g>
+<g class="lu-zzz">
+<text x="-2" y="-40" font-size="7" font-weight="800" fill="#8E5A67" font-family="system-ui,sans-serif">z</text>
+<text x="4" y="-49" font-size="8.6" font-weight="800" fill="#8E5A67" font-family="system-ui,sans-serif">z</text>
+<text x="11" y="-59" font-size="10.4" font-weight="800" fill="#8E5A67" font-family="system-ui,sans-serif">z</text>
+</g>
+<g class="lu-music">
+<g class="lu-note n1"><ellipse cx="24" cy="-16" rx="2.4" ry="1.9" transform="rotate(-18 24 -16)"/><path d="M26.2,-16 L26.2,-26"/></g>
+<g class="lu-note n2"><ellipse cx="32" cy="-24" rx="2" ry="1.6" transform="rotate(-18 32 -24)"/><path d="M33.8,-24 L33.8,-32"/></g>
+<g class="lu-note n3"><ellipse cx="18" cy="-8" rx="1.7" ry="1.4" transform="rotate(-18 18 -8)"/><path d="M19.6,-8 L19.6,-15"/></g>
+</g>
+<g class="lu-free">
+<rect x="-16" y="-38" width="32" height="9.8" rx="4.9"/>
+<text x="0" y="-31.2" text-anchor="middle" font-size="5.4" font-weight="800" font-family="system-ui,sans-serif">자유시간 ♪</text>
+</g>
+</g>
 <polygon class="rm-lamp-near" points="208.7,218.5 220.2,218.5 220.2,215.6 208.7,215.6"/>
 <polygon class="rm-lamp-top" points="208.7,215.6 220.2,215.6 218.2,212.8 207.3,212.8"/>
 <polygon class="rm-lamp-side" points="208.7,218.5 207.3,215.5 207.3,212.8 208.7,215.6"/>
@@ -1469,11 +1535,11 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 <polygon class="rm-bookD-near" points="69.2,290.3 78.5,290.3 78.5,267.6 69.2,267.6"/>
 <polygon class="rm-bookA-near" points="82.1,290.3 91.3,290.3 91.3,264.0 82.1,264.0"/>
 </svg>
-          <button class="pin m" style="left:77.5%;top:50%" data-goto="musinsa" aria-label="무신사 방 열기">
+          <button class="pin m" style="left:83%;top:36%" data-goto="musinsa" aria-label="무신사 방 열기">
             <span class="pt"><i></i>무신사</span>
             <span class="ps">책상 · 모집 136</span>
           </button>
-          <button class="pin n" style="left:15%;top:66%" data-goto="naver" aria-label="네이버 방 열기">
+          <button class="pin n" style="left:16%;top:69%" data-goto="naver" aria-label="네이버 방 열기">
             <span class="pt"><i></i>네이버</span>
             <span class="ps">수납장 · 모집 19</span>
           </button>
