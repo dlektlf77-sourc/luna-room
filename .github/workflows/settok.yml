@@ -1,0 +1,38 @@
+name: settok sync
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: settok-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch settalk messages
+        run: python3 build/settok_json.py
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          git config user.name "luna-bot"
+          git config user.email "luna-bot@users.noreply.github.com"
+          if git diff --quiet -- data/settok.json; then
+            echo "no change"
+            exit 0
+          fi
+          git add data/settok.json
+          git commit -m "settok refresh"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash || true
+            sleep 5
+          done
+          exit 1
