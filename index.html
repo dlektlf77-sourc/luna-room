@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- LUNAVER 2026-11-30T2026 3droom catwalk -->
+<!-- LUNAVER 2026-11-30T2055 onepoint-true3d room -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -970,6 +970,225 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 
   /* 3D 방: 이전 lu 규칙 잔재 무력화 */
   .roomart .lu-headwrap{transform:none;transform-origin:50% 92%;transform-box:fill-box}
+
+  /* ── 새 1점 원근 방: 다크 모드 ── */
+  @media (prefers-color-scheme: dark){
+    .roomart .rm-ceil{fill:#2E2620}
+    .roomart .rm-back{fill:#3A3027}
+    .roomart .rm-wallL{fill:#332A22}
+    .roomart .rm-wallR{fill:#2C241C}
+    .roomart .rm-floor{fill:#4A3B2C}
+    .roomart .rm-wallLine{stroke:#453A2F;opacity:.9}
+    .roomart .rm-plank{stroke:#5C4A38;opacity:.55}
+    .roomart .rm-mold{fill:#4E4237}
+    .roomart .rm-base{fill:#3F3227}
+    .roomart .rm-baseSide{fill:#382C22}
+    .roomart .rm-frame,.roomart .rm-frame-near{fill:#4E4237;stroke:#6E5D49}
+    .roomart .rm-glass{fill:#38505A}
+    .roomart .rm-glass2{fill:#43606B}
+    .roomart .rm-mull{stroke:#4E4237}
+    .roomart .rm-curtain{fill:#6A4548}
+    .roomart .rm-rod{fill:#6E5D49}
+    .roomart .rm-string{stroke:#6E5D49}
+    .roomart .rm-wood-near{fill:#7A5C3C}
+    .roomart .rm-wood-top{fill:#8A6A48}
+    .roomart .rm-wood-side{fill:#6A4F33}
+    .roomart .rm-leg-near{fill:#513C27}
+    .roomart .rm-leg-top{fill:#5E462C}
+    .roomart .rm-leg-side{fill:#463320}
+    .roomart .rm-cab-near{fill:#63492F}
+    .roomart .rm-cab-top{fill:#7C5E3E}
+    .roomart .rm-cab-side{fill:#57402A}
+    .roomart .rm-mon-near{fill:#3E474C}
+    .roomart .rm-mon-top{fill:#5A5148}
+    .roomart .rm-mon-side{fill:#4E463D}
+    .roomart .rm-lamp-near{fill:#9A5F66}
+    .roomart .rm-lamp-top{fill:#A86E75}
+    .roomart .rm-lamp-side{fill:#8A5258}
+    .roomart .rm-lampShade{fill:#6A4F33}
+    .roomart .rm-rod2{stroke:#6E5D49}
+    .roomart .rm-cup-near{fill:#6E5D49}
+    .roomart .rm-cup-top{fill:#7C6B55}
+    .roomart .rm-cup-side{fill:#5E4F3E}
+    .roomart .rm-chair-near{fill:#7A5C3C}
+    .roomart .rm-chair-top{fill:#8A6A48}
+    .roomart .rm-chair-side{fill:#63492F}
+    .roomart .rm-pot-near{fill:#8A5E55}
+    .roomart .rm-pot-top{fill:#96685E}
+    .roomart .rm-pot-side{fill:#7A5148}
+    .roomart .rm-bookA-near{fill:#8E5560}
+    .roomart .rm-bookB-near{fill:#5E7859}
+    .roomart .rm-bookC-near{fill:#8E6C3E}
+    .roomart .rm-bookD-near{fill:#6E6A85}
+    .roomart .rm-artA,.roomart .rm-artA-near{fill:#8E5560}
+    .roomart .rm-artB,.roomart .rm-artB-near{fill:#4E5A78}
+    .roomart .rm-rug{fill:#5A3F42}
+    .roomart .rm-rug2{fill:#66494C}
+    .roomart .rm-leaf2{fill:#456343}
+    .roomart .rm-shadow{fill:#120E0A;opacity:.4}
+    .roomart .rm-clock{fill:#4A3F34}
+    .roomart .rm-hand{stroke:#C8A778}
+    .roomart .rm-slipper{fill:#8A5F66}
+    .roomart .rm-catBody{fill:#B08B63}
+    .roomart .rm-catLimb{stroke:#A5815B}
+    .roomart .rm-catTail{stroke:#B08B63}
+    .roomart .rm-catNose{fill:#B07078}
+    .roomart .lu-lap-near{fill:#6E5D49}
+    .roomart .lu-lap-top{fill:#7C6B55}
+    .roomart .lu-lap-side{fill:#5E4F3E}
+    .roomart .lu-lapbase{fill:#6E5D49}
+    .roomart .lu-lapkey{fill:#8A7B65}
+    .roomart .lu-lapscreen{fill:#4E463D;stroke:#6E5D49}
+  }
+
+  /* ── 새 1점 원근 방(CSS는 이 블록이 마지막이라 위 규칙을 덮는다) ── */
+
+
+
+.room-stage{position:relative;background:#F4EBDB}
+.room-stage svg{display:block;width:100%;height:auto}
+.roomart .rm-ceil{fill:#FBF2E2}
+.roomart .rm-back{fill:#F0E4D0}
+.roomart .rm-wallL{fill:#EBDCC2}
+.roomart .rm-wallR{fill:#E4D2B4}
+.roomart .rm-floor{fill:#D9BC93}
+.roomart .rm-wallLine{stroke:#D6C1A0;stroke-width:.9;opacity:.75}
+.roomart .rm-plank{stroke:#C6A67B;stroke-width:.65;opacity:.45}
+.roomart .rm-mold{fill:#FBF4E6}
+.roomart .rm-base{fill:#E3CDA9}
+.roomart .rm-baseSide{fill:#D6BD97}
+.roomart .rm-frame{fill:#FBF4E6;stroke:#CBAF8C;stroke-width:1.1}
+.roomart .rm-framew-near{fill:#FBF4E6;stroke:#CBAF8C;stroke-width:1.1}
+.roomart .rm-glass-near{fill:#CFE4EA}
+.roomart .rm-glass2-near{fill:#E9F3F4}
+.roomart .rm-mull{stroke:#FBF4E6;stroke-width:3}
+.roomart .rm-curtain-near{fill:#F3CFCF;opacity:.93}
+.roomart .rm-rod-near{fill:#B99B72}
+.roomart .rm-string{fill:none;stroke:#B99B72;stroke-width:.55;opacity:.7}
+.roomart .rm-bulb{fill:#FFE9B8;stroke:#E2BE7C;stroke-width:.4}
+.roomart .rm-bulb.b1{animation:bulbGlow 3.4s ease-in-out infinite}
+.roomart .rm-bulb.b2{animation:bulbGlow 3.4s ease-in-out .5s infinite}
+.roomart .rm-bulb.b3{animation:bulbGlow 3.4s ease-in-out 1s infinite}
+.roomart .rm-bulb.b4{animation:bulbGlow 3.4s ease-in-out 1.5s infinite}
+@keyframes bulbGlow{0%,100%{opacity:.5}50%{opacity:1}}
+/* 상자: near(카메라쪽 면) / top(윗면) / side(옆면) */
+.roomart .rm-wood-near{fill:#E8CCA2}.roomart .rm-wood-top{fill:#F3DDBB}.roomart .rm-wood-side{fill:#DCC099}
+.roomart .rm-leg-near{fill:#C9AB81}.roomart .rm-leg-top{fill:#D6B992}.roomart .rm-leg-side{fill:#BC9E75}
+.roomart .rm-cab-near{fill:#D8BC93}.roomart .rm-cab-top{fill:#ECD6B0}.roomart .rm-cab-side{fill:#CBB089}
+.roomart .rm-mon-near{fill:#7E8C93;stroke:#A9A093;stroke-width:.6}.roomart .rm-mon-top{fill:#CFC7B8}.roomart .rm-mon-side{fill:#BDB4A5}
+.roomart .rm-lamp-near{fill:#EDB3BB}.roomart .rm-lamp-top{fill:#F5C8CF}.roomart .rm-lamp-side{fill:#DDA0A9}
+.roomart .rm-lampShade{fill:#E7C69C}
+.roomart .rm-rod2{stroke:#B99B72;stroke-width:1.6;stroke-linecap:round}
+.roomart .rm-cup-near{fill:#F3E4D2}.roomart .rm-cup-top{fill:#F9EFE1}.roomart .rm-cup-side{fill:#E4D3BE}
+.roomart .rm-chair-near{fill:#E6CCA6}.roomart .rm-chair-top{fill:#F0DBBA}.roomart .rm-chair-side{fill:#D3B68D}
+.roomart .rm-pot-near{fill:#D9A08F}.roomart .rm-pot-top{fill:#E3AF9E}.roomart .rm-pot-side{fill:#C99281}
+.roomart .rm-bookA-near{fill:#DC949D}.roomart .rm-bookA-top{fill:#E8ACB4}.roomart .rm-bookA-side{fill:#C9838C}
+.roomart .rm-bookB-near{fill:#A9C2A4}.roomart .rm-bookB-top{fill:#BBD1B6}.roomart .rm-bookB-side{fill:#94AE8F}
+.roomart .rm-bookC-near{fill:#E6B873}.roomart .rm-bookC-top{fill:#EFC98A}.roomart .rm-bookC-side{fill:#D0A463}
+.roomart .rm-bookD-near{fill:#C9C3DE}.roomart .rm-bookD-top{fill:#D8D3E8}.roomart .rm-bookD-side{fill:#B3ACC9}
+.roomart .rm-artA-near{fill:#E9A6AE}.roomart .rm-artB-near{fill:#C2CBE2}
+.roomart .rm-rug{fill:#EFD3D2}.roomart .rm-rug2{fill:#F8E4E3}
+.roomart .rm-leaf2{fill:#88AD87}
+.roomart .rm-sway{animation:leafSway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes leafSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.roomart .rm-clock{fill:#FFFDF6}
+.roomart .rm-hand{stroke:#8E7A5E;stroke-width:1.2;stroke-linecap:round}
+.roomart .rm-hand.h{animation:clockTick 60s linear infinite}
+@keyframes clockTick{to{transform:rotate(360deg)}}
+.roomart .rm-shadow{fill:#B99B72;opacity:.2}
+.roomart .rm-slipper{fill:#F0BFC6}
+/* 루나 */
+.roomart .lu-bunny{fill:#F9A9C2}
+.roomart .lu-earIn{fill:#FBCBD9}
+.roomart .lu-glass{fill:none;stroke:#F05A8E;stroke-width:1.5;stroke-linejoin:round}
+.roomart .lu-blush{fill:#F98FB0;opacity:.55}
+.roomart .lu-eye{fill:#2B2024}
+.roomart .lu-armStroke{fill:none;stroke:#F9A9C2;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+.roomart .lu-cup{fill:#F3E4D2}
+.roomart .lu-cupHandle{fill:none;stroke:#D8C3AB;stroke-width:1.1}
+.roomart .lu-steam{stroke:#C9B49B;stroke-width:1.1;stroke-linecap:round;opacity:.6;animation:luSteam 2s ease-in-out infinite}
+.roomart .lu-steam2{animation:luSteam 2s ease-in-out .8s infinite}
+@keyframes luSteam{0%{opacity:0;transform:translateY(2px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-7px)}}
+.roomart .lu-dot{fill:#B99BA2}
+.roomart .lu-dot1{animation:luDot 1.3s ease-in-out infinite}
+.roomart .lu-dot2{animation:luDot 1.3s ease-in-out .22s infinite}
+.roomart .lu-dot3{animation:luDot 1.3s ease-in-out .44s infinite}
+@keyframes luDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.roomart .lu-headwrap{transform-box:fill-box;transform-origin:50% 92%}
+.roomart .lu-body{animation:luBreathe 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes luBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.96)}}
+.roomart .lu-head{animation:luHead 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
+@keyframes luHead{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3.6px) rotate(2.4deg)}}
+.roomart .lu-arm-far{animation:luType .72s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 0%}
+.roomart .lu-arm-near{animation:luType2 .72s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 0%}
+@keyframes luType{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg)}}
+@keyframes luType2{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg)}}
+.roomart .lu-lid{fill:#D9CDB6;stroke:#BCA484;stroke-width:.5}
+.roomart .lu-glare{fill:#F7F2E6}
+.roomart .lu-keypad{fill:#E7DCC8}
+.roomart .lu-screen{fill:#F6E7EC}
+.roomart .lu-lapbase{fill:#E8DCC6}
+.roomart .lu-lapscreen{fill:#E0D3BC;stroke:#C6B79C;stroke-width:.4}
+.roomart .lu-lapkey{fill:#F3EADB}
+.roomart.lu-sleep .lu-lapscreen{fill:#9A928A}
+.roomart .lu-lap-near{fill:#E4D8C2}.roomart .lu-lap-top{fill:#EFE5D2}.roomart .lu-lap-side{fill:#D2C5AC}
+.roomart .lu-music,.roomart .lu-free,.roomart .lu-zzz{opacity:0;transition:opacity .35s ease}
+.roomart.lu-sleep .lu-music,.roomart.lu-sleep .lu-free,.roomart.lu-sleep .lu-zzz{opacity:1}
+.roomart .lu-free rect{fill:#FBE3EA;stroke:#F3B6C8;stroke-width:.6}
+.roomart .lu-free text{fill:#C4577C}
+.roomart.lu-sleep .lu-free{animation:freeBob 3.6s ease-in-out infinite}
+@keyframes freeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+.roomart.lu-sleep .lu-note{fill:#C79AB0}
+.roomart.lu-sleep .lu-note path{stroke:#C79AB0;stroke-width:.9;stroke-linecap:round}
+.roomart.lu-sleep .lu-note.n1{animation:luNote 3s ease-in-out infinite}
+.roomart.lu-sleep .lu-note.n2{animation:luNote 3s ease-in-out 1.5s infinite}
+.roomart.lu-sleep .lu-note.n3{animation:luNote 3s ease-in-out .75s infinite}
+@keyframes luNote{0%{opacity:0;transform:translate(0,2px)}25%{opacity:.95}75%{opacity:.5}100%{opacity:0;transform:translate(3px,-9px)}}
+.roomart.lu-sleep .lu-zzz text{animation:luZzz 3.2s ease-in-out infinite}
+.roomart.lu-sleep .lu-zzz text:nth-child(2){animation-delay:.45s}
+.roomart.lu-sleep .lu-zzz text:nth-child(3){animation-delay:.9s}
+@keyframes luZzz{0%,100%{opacity:.3}50%{opacity:1}}
+.roomart.lu-sleep .lu-lid{fill:#8C837A;stroke:#6E665E}
+.roomart.lu-sleep .lu-glare{fill:#9A928A;opacity:.55}
+.roomart.lu-sleep .lu-lap-top{fill:#B3A895}
+.roomart.lu-sleep .lu-armStroke,.roomart.lu-sleep .lu-arm-far,.roomart.lu-sleep .lu-arm-near{animation:none}
+.roomart.lu-sleep .lu-head{animation:luDoze 4.2s ease-in-out infinite}
+@keyframes luDoze{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2.6px) rotate(-2deg)}}
+.roomart.lu-sleep .lu-body{animation:luBreathe 4.2s ease-in-out infinite}
+.roomart.lu-sleep .lu-steam{opacity:0;animation:none}
+/* 고양이 */
+.roomart .rm-catBody{fill:#E8C7A2}
+.roomart .rm-catEye{fill:#4A3A2E}
+.roomart .rm-catNose{fill:#D98E96}
+.roomart .rm-catShadow{fill:#B99B72;opacity:.22}
+.roomart .rm-catLimb{stroke:#E0BC96;stroke-width:2.4;stroke-linecap:round;fill:none}
+.roomart .rm-catTail{fill:none;stroke:#E8C7A2;stroke-width:2.8;stroke-linecap:round;animation:catTailWag 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 0%}
+@keyframes catTailWag{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+.roomart .rm-catWalk{animation:catWalk 22s ease-in-out infinite}
+.roomart .rm-catFlip{animation:catFlip 22s steps(1,end) infinite}
+.roomart .rm-catG{animation:catBob .46s ease-in-out infinite}
+.roomart .rm-catHead{animation:catHead 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:40% 80%}
+@keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.9px)}}
+@keyframes catHead{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+.roomart .rm-catLimb.l1{animation:catStep .46s ease-in-out infinite}
+.roomart .rm-catLimb.l2{animation:catStep .46s ease-in-out -.11s infinite}
+.roomart .rm-catLimb.l3{animation:catStep .46s ease-in-out -.23s infinite}
+.roomart .rm-catLimb.l4{animation:catStep .46s ease-in-out -.34s infinite}
+@keyframes catStep{0%,100%{transform:translateX(0)}50%{transform:translateX(2.6px)}}
+
+.roomart .rm-glass{fill:#CFE4EA}
+.roomart .rm-glass2{fill:#E9F3F4}
+.roomart .rm-curtain{fill:#F3CFCF;opacity:.93}
+.roomart .rm-rod{fill:#B99B72}
+.roomart .rm-artA{fill:#E9A6AE}
+.roomart .rm-artB{fill:#C2CBE2}
+.roomart .rm-frame-near{fill:#FBF4E6;stroke:#CBAF8C;stroke-width:1.1}
+.roomart .rm-artA-near{fill:#E9A6AE}
+.roomart .rm-artB-near{fill:#C2CBE2}
+.roomart .rm-bookA-near{fill:#DC949D}
+
+.room-state i{display:inline-block}
+
 </style>
 </head>
 <body>
@@ -1012,176 +1231,156 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
           <button class="room-state" type="button" id="roomState" aria-pressed="false" title="눌러서 일하는 중 / 쉬는 중 바꾸기"><i></i><span id="roomStateTxt">일하는 중</span></button>
         </div>
         <div class="room-stage" id="roomStage">
-<svg class="roomart" id="roomArt" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="원근감 있는 방 안에서 고양이가 걸어 다니고 루나가 노트북으로 일하는 그림">
-<polygon class="rm-ceil" points="0.0,110.0 180.0,40.0 360.0,110.0"/>
-<line class="rm-ceilLine" x1="154.3" y1="50.0" x2="205.7" y2="50.0"/>
-<line class="rm-ceilLine" x1="128.6" y1="60.0" x2="231.4" y2="60.0"/>
-<line class="rm-ceilLine" x1="102.9" y1="70.0" x2="257.1" y2="70.0"/>
-<line class="rm-ceilLine" x1="77.1" y1="80.0" x2="282.9" y2="80.0"/>
-<line class="rm-ceilLine" x1="51.4" y1="90.0" x2="308.6" y2="90.0"/>
-<line class="rm-ceilLine" x1="25.7" y1="100.0" x2="334.3" y2="100.0"/>
-<polygon class="rm-wallL" points="180.0,40.0 0.0,110.0 0.0,270.0 180.0,196.0"/>
-<polygon class="rm-wallR" points="180.0,40.0 360.0,110.0 360.0,270.0 180.0,196.0"/>
-<line class="rm-wallLine" x1="140.4" y1="212.3" x2="140.4" y2="55.4"/>
-<line class="rm-wallLine" x1="97.2" y1="230.0" x2="97.2" y2="72.2"/>
-<line class="rm-wallLine" x1="54.0" y1="247.8" x2="54.0" y2="89.0"/>
-<line class="rm-wallLine" x1="219.6" y1="212.3" x2="219.6" y2="55.4"/>
-<line class="rm-wallLine" x1="262.8" y1="230.0" x2="262.8" y2="72.2"/>
-<line class="rm-wallLine" x1="306.0" y1="247.8" x2="306.0" y2="89.0"/>
-<polygon class="rm-base" points="180.0,196.0 0.0,270.0 0.0,278.0 180.0,203.0"/>
-<polygon class="rm-base" points="180.0,196.0 360.0,270.0 360.0,278.0 180.0,203.0"/>
-<polygon class="rm-floor" points="0.0,278.0 180.0,203.0 360.0,278.0 360.0,336.0 0.0,336.0"/>
-<line class="rm-plank" x1="40.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="80.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="120.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="160.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="200.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="240.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="280.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="320.0" y1="336.0" x2="180.0" y2="203.0"/>
-<line class="rm-plank" x1="0.0" y1="287.7" x2="180.0" y2="225.2"/>
-<line class="rm-plank" x1="180.0" y1="225.2" x2="360.0" y2="287.7"/>
-<line class="rm-plank" x1="0.0" y1="297.3" x2="180.0" y2="247.3"/>
-<line class="rm-plank" x1="180.0" y1="247.3" x2="360.0" y2="297.3"/>
-<line class="rm-plank" x1="0.0" y1="307.0" x2="180.0" y2="269.5"/>
-<line class="rm-plank" x1="180.0" y1="269.5" x2="360.0" y2="307.0"/>
-<line class="rm-plank" x1="0.0" y1="316.7" x2="180.0" y2="291.7"/>
-<line class="rm-plank" x1="180.0" y1="291.7" x2="360.0" y2="316.7"/>
-<line class="rm-plank" x1="0.0" y1="326.3" x2="180.0" y2="313.8"/>
-<line class="rm-plank" x1="180.0" y1="313.8" x2="360.0" y2="326.3"/>
-<polygon class="rm-rug" points="104.0,278.0 180.0,297.0 148.0,318.0 72.0,299.0"/>
-<polygon class="rm-rug2" points="112.0,281.0 172.0,297.0 148.0,311.0 88.0,295.0"/>
-<polygon class="rm-frame" points="151.2,138.9 68.4,172.1 68.4,105.6 151.2,73.1"/>
-<polygon class="rm-glass" points="145.8,136.4 73.8,165.2 73.8,108.2 145.8,79.9"/>
-<polygon class="rm-glass2" points="145.8,136.4 73.8,165.2 109.8,116.1 145.8,101.9"/>
-<line class="rm-mull" x1="145.8" y1="108.2" x2="73.8" y2="136.7" stroke-width="2"/>
-<line class="rm-mull" x1="109.8" y1="150.8" x2="109.8" y2="94.1" stroke-width="2"/>
-<polygon class="rm-curtain" points="163.8,137.0 151.2,142.1 151.2,70.0 163.8,65.1"/>
-<polygon class="rm-curtain" points="68.4,175.3 55.8,180.4 55.8,107.4 68.4,102.4"/>
-<polygon class="rm-curtainRod" points="163.8,67.4 55.8,109.7 55.8,105.0 163.8,62.7"/>
-<polygon class="rm-frame" points="230.4,138.2 277.2,156.9 277.2,111.0 230.4,92.6"/>
-<polygon class="rm-bookA" points="235.8,135.6 271.8,150.0 271.8,113.6 235.8,99.4"/>
-<polygon class="rm-frame" points="291.6,153.1 324.0,166.0 324.0,135.8 291.6,123.0"/>
-<polygon class="rm-bookD" points="296.1,151.0 319.5,160.3 319.5,138.0 296.1,128.8"/>
-<ellipse class="rm-frame" cx="342.0" cy="152.5" rx="13.0" ry="13.0"/>
-<ellipse class="rm-clock" cx="342.0" cy="152.5" rx="10.6" ry="10.6"/>
-<line class="rm-hand" x1="342.0" y1="152.5" x2="342.0" y2="146.9"/>
-<line class="rm-hand h" x1="342.0" y1="152.5" x2="346.6" y2="154.1"/>
-<polygon class="rm-wood" points="216.0,155.9 291.6,186.4 300.6,199.4 225.0,168.9"/>
-<polygon class="rm-woodSide" points="225.0,168.9 300.6,199.4 300.6,203.4 225.0,172.9"/>
-<polygon class="rm-bookA" points="228.6,148.4 236.7,151.7 236.7,146.1 228.6,142.8"/>
-<polygon class="rm-bookC" points="239.4,152.8 247.5,156.0 247.5,150.4 239.4,147.2"/>
-<polygon class="rm-bookB" points="250.2,157.1 258.3,160.4 258.3,154.8 250.2,151.5"/>
-<polygon class="rm-pot" points="269.6,165.5 277.6,167.5 276.6,171.5 268.6,169.5"/>
-<ellipse class="rm-leaf2" cx="272.6" cy="162.5" rx="6.0" ry="3.2"/>
-<ellipse class="rm-leaf" cx="276.6" cy="160.9" rx="4.0" ry="2.2"/>
-<path class="rm-string" d="M180,40 Q158,58 136,68 Q114,80 92,90 Q70,102 48,112 Q26,122 0,136"/>
-<circle class="rm-bulb b1" cx="151.2" cy="68.9" r="1.6"/>
-<circle class="rm-bulb b2" cx="118.8" cy="81.5" r="1.6"/>
-<circle class="rm-bulb b3" cx="86.4" cy="94.2" r="1.6"/>
-<circle class="rm-bulb b4" cx="54.0" cy="106.9" r="1.6"/>
-<path class="rm-string" d="M180,40 Q202,58 224,68 Q246,80 268,90 Q290,102 312,112 Q334,122 360,136"/>
-<circle class="rm-bulb b1" cx="208.8" cy="68.9" r="1.6"/>
-<circle class="rm-bulb b2" cx="241.2" cy="81.5" r="1.6"/>
-<circle class="rm-bulb b3" cx="273.6" cy="94.2" r="1.6"/>
-<circle class="rm-bulb b4" cx="306.0" cy="106.9" r="1.6"/>
-<ellipse class="rm-shadow" cx="238.0" cy="252.0" rx="44.0" ry="14.0"/>
-<ellipse class="rm-shadow" cx="146.0" cy="282.0" rx="30.0" ry="10.0"/>
-<polygon class="rm-leg" points="210.0,232.0 215.0,233.3 215.0,256.0 210.0,254.7"/>
-<polygon class="rm-leg" points="258.0,244.0 263.0,245.3 263.0,268.0 258.0,266.7"/>
-<polygon class="rm-leg" points="220.0,252.0 225.0,253.3 225.0,278.0 220.0,276.7"/>
-<polygon class="rm-leg" points="268.0,264.0 273.0,265.3 273.0,290.0 268.0,288.7"/>
-<polygon class="rm-wood" points="206.0,226.0 256.0,238.0 266.0,258.0 216.0,246.0"/>
-<polygon class="rm-woodFront" points="216.0,246.0 266.0,258.0 266.0,264.0 216.0,252.0"/>
-<polygon class="rm-woodSide" points="256.0,238.0 266.0,258.0 266.0,264.0 256.0,244.0"/>
-<polygon class="rm-frame" points="234.0,216.0 254.0,220.5 254.0,232.0 234.0,227.5"/>
-<polygon class="rm-glass" points="236.0,218.0 252.0,221.5 252.0,230.0 236.0,226.5"/>
-<polygon class="rm-woodSide" points="240.0,232.0 249.0,234.0 247.0,237.6 238.0,235.6"/>
-<polygon class="rm-lamp" points="228.0,214.0 243.0,217.6 240.0,224.0 225.0,220.4"/>
-<line class="rm-stand" x1="234" y1="223" x2="235" y2="232"/>
-<ellipse class="rm-lampShade" cx="235.0" cy="232.0" rx="5.4" ry="2.1"/>
-<polygon class="rm-pot" points="256.0,228.0 262.0,229.5 261.6,235.0 255.6,233.5"/>
-<path class="rm-stand" d="M262,229.6 q2.6,1 1.8,3.2"/>
-<polygon class="rm-bookC" points="212.0,224.0 226.0,227.4 226.0,231.0 212.0,227.6"/>
-<polygon class="rm-bookB" points="212.0,227.8 226.0,231.2 226.0,234.4 212.0,231.0"/>
-<polygon class="rm-frame" points="145.8,194.4 120.6,204.7 120.6,177.9 145.8,167.7"/>
-<polygon class="rm-cal" points="143.1,193.1 123.3,201.2 123.3,179.2 143.1,171.2"/>
-<line class="rm-calLine" x1="143.1" y1="186.1" x2="123.3" y2="194.1"/>
-<line class="rm-calLine" x1="143.1" y1="179.8" x2="123.3" y2="187.9"/>
-<line class="rm-calLine" x1="143.1" y1="174.3" x2="123.3" y2="182.4"/>
-<circle class="rm-calDot" cx="139.5" cy="191.5" r=".9"/>
-<circle class="rm-calDot" cx="133.6" cy="193.9" r=".9"/>
-<circle class="rm-calDot" cx="127.6" cy="196.3" r=".9"/>
-<circle class="rm-calDot" cx="139.5" cy="185.2" r=".9"/>
-<circle class="rm-calDot" cx="133.6" cy="187.6" r=".9"/>
-<circle class="rm-calDot" cx="127.6" cy="190.0" r=".9"/>
-<circle class="rm-calDot" cx="139.5" cy="178.9" r=".9"/>
-<circle class="rm-calDot" cx="133.6" cy="181.3" r=".9"/>
-<circle class="rm-calDot" cx="127.6" cy="183.7" r=".9"/>
-<circle class="rm-calDot" cx="139.5" cy="173.4" r=".9"/>
-<circle class="rm-calDot" cx="133.6" cy="175.8" r=".9"/>
-<circle class="rm-calDot" cx="127.6" cy="178.2" r=".9"/>
-<polygon class="rm-cabTop" points="36.0,256.0 104.0,256.0 112.0,258.0 44.0,258.0"/>
-<polygon class="rm-cabFront" points="44.0,258.0 112.0,258.0 112.0,292.0 44.0,292.0"/>
-<polygon class="rm-cabSide" points="112.0,258.0 104.0,256.0 104.0,286.0 112.0,292.0"/>
-<polygon class="rm-bookA" points="51.0,289.0 59.2,289.0 59.2,267.0 51.0,267.0"/>
-<polygon class="rm-bookB" points="61.4,289.0 69.6,289.0 69.6,267.0 61.4,267.0"/>
-<polygon class="rm-bookC" points="71.8,289.0 80.0,289.0 80.0,267.0 71.8,267.0"/>
-<polygon class="rm-bookD" points="82.2,289.0 90.4,289.0 90.4,267.0 82.2,267.0"/>
-<polygon class="rm-bookA" points="92.6,289.0 100.8,289.0 100.8,267.0 92.6,267.0"/>
-<polygon class="rm-bookB" points="103.0,289.0 111.2,289.0 111.2,267.0 103.0,267.0"/>
-<polygon class="rm-pot" points="74.0,240.0 90.0,240.0 88.0,254.0 76.0,254.0"/>
-<ellipse class="rm-leaf2" cx="82.0" cy="235.0" rx="11.0" ry="5.0"/>
-<ellipse class="rm-leaf2" cx="75.0" cy="239.0" rx="7.6" ry="3.6"/>
-<ellipse class="rm-leaf" cx="89.0" cy="238.0" rx="7.0" ry="3.4"/>
-<polygon class="rm-chair" points="198.0,258.0 222.0,264.0 216.0,272.0 192.0,266.0"/>
-<polygon class="rm-chairBack" points="216.0,272.0 222.0,264.0 222.0,270.0 216.0,278.0"/>
-<polygon class="rm-leg" points="196.0,268.0 200.0,269.0 200.0,284.0 196.0,283.0"/>
-<polygon class="rm-leg" points="214.0,274.0 218.0,275.0 218.0,290.0 214.0,289.0"/>
-<polygon class="rm-pot" points="66.0,318.0 82.0,322.0 80.0,334.0 64.0,330.0"/>
-<g class="rm-plant">
-<ellipse class="rm-leaf2" cx="74.0" cy="312.0" rx="13.0" ry="6.2"/>
-<ellipse class="rm-leaf2" cx="66.0" cy="316.0" rx="8.8" ry="4.2"/>
-<ellipse class="rm-leaf" cx="82.0" cy="315.0" rx="7.8" ry="4.0"/>
-</g>
-<polygon class="rm-pot" points="304.0,262.0 326.0,267.0 324.0,284.0 302.0,279.0"/>
-<polygon class="rm-potTop" points="304.0,262.0 326.0,267.0 326.0,271.0 304.0,266.0"/>
-<g class="rm-plant2">
-<ellipse class="rm-leaf2" cx="310.0" cy="256.0" rx="13.0" ry="6.0"/>
-<ellipse class="rm-leaf2" cx="322.0" cy="251.0" rx="11.0" ry="5.2"/>
-<ellipse class="rm-leaf" cx="304.0" cy="248.0" rx="9.0" ry="4.6"/>
-</g>
-<polygon class="rm-bookA" points="178.0,296.0 196.0,300.4 196.0,304.0 178.0,299.6"/>
-<polygon class="rm-bookC" points="178.0,300.6 196.0,304.8 196.0,308.0 178.0,303.8"/>
-<ellipse class="rm-slipper" cx="252.0" cy="314.0" rx="7.6" ry="3.2"/>
-<ellipse class="rm-slipper" cx="263.0" cy="317.0" rx="7.6" ry="3.2"/>
-<g class="rm-catWalk"><g class="rm-catFlip"><g class="rm-catG" transform="scale(.74)">
-<ellipse class="rm-catShadow" cx="0.0" cy="1.0" rx="13.0" ry="3.6"/>
+<svg class="roomart" id="roomArt" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한 점 원근으로 그린 3D 방 안에서 고양이가 걸어 다니고 루나가 노트북으로 일하는 그림">
+<polygon class="rm-floor" points="62.7,254.1 297.3,254.1 356.0,302.5 4.0,302.5"/>
+<polygon class="rm-back" points="62.7,254.1 297.3,254.1 297.3,85.4 62.7,85.4"/>
+<polygon class="rm-wallL" points="4.0,302.5 4.0,49.5 62.7,85.4 62.7,254.1"/>
+<polygon class="rm-wallR" points="356.0,302.5 356.0,49.5 297.3,85.4 297.3,254.1"/>
+<polygon class="rm-ceil" points="62.7,85.4 297.3,85.4 356.0,49.5 4.0,49.5"/>
+<polygon class="rm-frame" points="27.0,201.3 61.9,191.3 61.9,116.0 27.0,103.7"/>
+<polygon class="rm-glass" points="30.8,194.6 59.5,187.4 59.5,119.6 30.8,110.7"/>
+<polygon class="rm-glass2" points="30.8,194.6 59.5,187.4 59.5,158.8 30.8,159.2"/>
+<line class="rm-mull" x1="46.7" y1="190.6" x2="46.7" y2="115.6" stroke-width="3"/>
+<line class="rm-mull" x1="30.8" y1="152.6" x2="59.5" y2="153.5" stroke-width="3"/>
+<polygon class="rm-curtain" points="24.2,202.1 37.5,198.3 37.5,100.3 24.2,95.0"/>
+<polygon class="rm-curtain" points="54.7,193.3 63.4,190.8 63.4,110.7 54.7,107.2"/>
+<polygon class="rm-rod" points="22.2,94.2 22.2,89.2 64.6,107.5 64.6,111.1"/>
+<polygon class="rm-frame" points="14.0,238.2 32.1,229.4 32.1,196.1 14.0,200.9"/>
+<polygon class="rm-frame" points="324.3,157.3 305.7,157.3 305.7,119.6 324.3,114.0"/>
+<polygon class="rm-artA" points="16.3,233.0 30.2,226.6 30.2,200.4 16.3,204.4"/>
+<polygon class="rm-artB" points="321.9,153.8 307.5,154.1 307.5,122.2 321.9,118.3"/>
+<polygon class="rm-frame" points="347.6,136.3 330.4,138.5 330.4,108.4 347.6,102.8"/>
+<polygon class="rm-artA" points="345.3,133.5 332.4,135.4 332.4,110.6 345.3,106.7"/>
+<path class="rm-string" d="M 7.5,73.2 L 17.9,86.2 L 27.1,96.2 L 35.4,102.7 L 42.8,105.5 L 49.5,105.2 L 55.6,102.7 L 61.1,99.3"/>
+<circle class="rm-bulb b1" cx="17.9" cy="89.8" r="2.1"/>
+<circle class="rm-bulb b2" cx="27.1" cy="99.7" r="2.1"/>
+<circle class="rm-bulb b3" cx="35.4" cy="105.9" r="2.1"/>
+<circle class="rm-bulb b4" cx="42.8" cy="108.6" r="2.1"/>
+<circle class="rm-bulb b1" cx="49.5" cy="108.1" r="2.1"/>
+<circle class="rm-bulb b2" cx="55.6" cy="105.5" r="2.1"/>
+<path class="rm-string" d="M 352.5,73.2 L 342.1,86.2 L 332.9,96.2 L 324.6,102.7 L 317.2,105.5 L 310.5,105.2 L 304.4,102.7 L 298.9,99.3"/>
+<circle class="rm-bulb b1" cx="342.1" cy="89.8" r="2.1"/>
+<circle class="rm-bulb b2" cx="332.9" cy="99.7" r="2.1"/>
+<circle class="rm-bulb b3" cx="324.6" cy="105.9" r="2.1"/>
+<circle class="rm-bulb b4" cx="317.2" cy="108.6" r="2.1"/>
+<circle class="rm-bulb b1" cx="310.5" cy="108.1" r="2.1"/>
+<circle class="rm-bulb b2" cx="304.4" cy="105.5" r="2.1"/>
+<line class="rm-wallLine" x1="-15.6" y1="318.6" x2="-15.6" y2="37.5"/>
+<line class="rm-wallLine" x1="375.6" y1="318.6" x2="375.6" y2="37.5"/>
+<line class="rm-wallLine" x1="16.3" y1="292.4" x2="16.3" y2="57.0"/>
+<line class="rm-wallLine" x1="343.7" y1="292.4" x2="343.7" y2="57.0"/>
+<line class="rm-wallLine" x1="39.2" y1="273.5" x2="39.2" y2="71.1"/>
+<line class="rm-wallLine" x1="320.8" y1="273.5" x2="320.8" y2="71.1"/>
+<line class="rm-wallLine" x1="56.5" y1="259.2" x2="56.5" y2="81.7"/>
+<line class="rm-wallLine" x1="303.5" y1="259.2" x2="303.5" y2="81.7"/>
+<line class="rm-plank" x1="26.0" y1="302.5" x2="77.3" y2="254.1"/>
+<line class="rm-plank" x1="48.0" y1="302.5" x2="92.0" y2="254.1"/>
+<line class="rm-plank" x1="70.0" y1="302.5" x2="106.7" y2="254.1"/>
+<line class="rm-plank" x1="92.0" y1="302.5" x2="121.3" y2="254.1"/>
+<line class="rm-plank" x1="114.0" y1="302.5" x2="136.0" y2="254.1"/>
+<line class="rm-plank" x1="136.0" y1="302.5" x2="150.7" y2="254.1"/>
+<line class="rm-plank" x1="158.0" y1="302.5" x2="165.3" y2="254.1"/>
+<line class="rm-plank" x1="180.0" y1="302.5" x2="180.0" y2="254.1"/>
+<line class="rm-plank" x1="202.0" y1="302.5" x2="194.7" y2="254.1"/>
+<line class="rm-plank" x1="224.0" y1="302.5" x2="209.3" y2="254.1"/>
+<line class="rm-plank" x1="246.0" y1="302.5" x2="224.0" y2="254.1"/>
+<line class="rm-plank" x1="268.0" y1="302.5" x2="238.7" y2="254.1"/>
+<line class="rm-plank" x1="290.0" y1="302.5" x2="253.3" y2="254.1"/>
+<line class="rm-plank" x1="312.0" y1="302.5" x2="268.0" y2="254.1"/>
+<line class="rm-plank" x1="334.0" y1="302.5" x2="282.7" y2="254.1"/>
+<line class="rm-plank" x1="14.0" y1="294.3" x2="346.0" y2="294.3"/>
+<line class="rm-plank" x1="28.3" y1="282.5" x2="331.7" y2="282.5"/>
+<line class="rm-plank" x1="40.3" y1="272.5" x2="319.7" y2="272.5"/>
+<line class="rm-plank" x1="50.6" y1="264.1" x2="309.4" y2="264.1"/>
+<line class="rm-plank" x1="59.5" y1="256.8" x2="300.5" y2="256.8"/>
+<polygon class="rm-base" points="62.7,254.1 297.3,254.1 297.3,249.0 62.7,249.0"/>
+<polygon class="rm-baseSide" points="62.7,254.1 4.0,302.5 4.0,294.8 62.7,249.0"/>
+<polygon class="rm-baseSide" points="297.3,254.1 356.0,302.5 356.0,294.8 297.3,249.0"/>
+<polygon class="rm-mold" points="62.7,90.6 297.3,90.6 297.3,85.4 62.7,85.4"/>
+<polygon class="rm-mold" points="62.7,90.6 4.0,57.2 4.0,49.5 62.7,85.4"/>
+<polygon class="rm-mold" points="297.3,90.6 356.0,57.2 356.0,49.5 297.3,85.4"/>
+<ellipse class="rm-slipper" cx="236.3" cy="252.5" rx="5.2" ry="2.2"/>
+<ellipse class="rm-slipper" cx="246.0" cy="254.1" rx="5.3" ry="2.3"/>
+<polygon class="rm-frame-near" points="106.0,117.4 137.1,117.4 137.1,89.2 106.0,89.2"/>
+<polygon class="rm-frame-near" points="151.9,114.4 178.5,114.4 178.5,90.7 151.9,90.7"/>
+<circle class="rm-frame" cx="200.7" cy="111.4" r="10.3"/>
+<polygon class="rm-artA-near" points="109.0,114.4 134.1,114.4 134.1,92.2 109.0,92.2"/>
+<polygon class="rm-artB-near" points="154.8,111.4 175.6,111.4 175.6,93.7 154.8,93.7"/>
+<circle class="rm-clock" cx="200.7" cy="111.4" r="8.4"/>
+<line class="rm-hand" x1="200.7" y1="111.4" x2="200.7" y2="106.3"/>
+<line class="rm-hand" x1="200.7" y1="111.4" x2="205.2" y2="113.3"/>
+<circle cx="200.7" cy="111.4" r="1.1" fill="#8E7A5E"/>
+<ellipse class="rm-leaf2 rm-sway" cx="74.5" cy="209.6" rx="8.6" ry="3.4"/>
+<ellipse class="rm-leaf2 rm-sway" cx="68.4" cy="205.5" rx="6.7" ry="2.6"/>
+<ellipse class="rm-leaf2 rm-sway" cx="79.6" cy="206.5" rx="5.9" ry="2.3"/>
+<polygon class="rm-bookD-near" points="107.2,253.4 118.4,253.4 118.4,250.4 107.2,250.4"/>
+<polygon class="rm-bookD-top" points="107.2,250.4 118.4,250.4 120.1,247.9 109.1,247.9"/>
+<polygon class="rm-bookD-side" points="118.4,253.4 120.1,250.9 120.1,247.9 118.4,250.4"/>
+<polygon class="rm-bookC-near" points="104.7,256.8 119.0,256.8 119.0,253.7 104.7,253.7"/>
+<polygon class="rm-bookC-top" points="104.7,253.7 119.0,253.7 121.0,250.5 107.2,250.5"/>
+<polygon class="rm-bookC-side" points="119.0,256.8 121.0,253.5 121.0,250.5 119.0,253.7"/>
+<polygon class="rm-chair-near" points="219.4,230.1 246.8,230.1 246.8,208.9 219.4,208.9"/>
+<polygon class="rm-chair-top" points="219.4,208.9 246.8,208.9 245.4,207.8 218.6,207.8"/>
+<polygon class="rm-chair-side" points="219.4,230.1 218.6,228.7 218.6,207.8 219.4,208.9"/>
+<ellipse class="rm-leaf2 rm-sway" cx="149.6" cy="123.7" rx="5.9" ry="2.4"/>
+<ellipse class="rm-leaf2 rm-sway" cx="145.4" cy="120.9" rx="4.6" ry="1.8"/>
+<ellipse class="rm-leaf2 rm-sway" cx="153.0" cy="121.6" rx="4.0" ry="1.6"/>
+<polygon class="rm-pot-near" points="59.2,259.6 79.3,259.6 79.3,220.8 59.2,220.8"/>
+<polygon class="rm-pot-top" points="59.2,220.8 79.3,220.8 85.9,216.6 67.1,216.6"/>
+<polygon class="rm-pot-side" points="79.3,259.6 85.9,252.8 85.9,216.6 79.3,220.8"/>
+<polygon class="rm-bookA-near" points="103.4,139.3 110.4,139.3 110.4,113.5 103.4,113.5"/>
+<polygon class="rm-bookB-near" points="112.0,139.3 119.0,139.3 119.0,116.6 112.0,116.6"/>
+<polygon class="rm-bookC-near" points="119.8,139.3 126.8,139.3 126.8,112.0 119.8,112.0"/>
+<polygon class="rm-bookD-near" points="127.6,139.3 134.7,139.3 134.7,119.0 127.6,119.0"/>
+<polygon class="rm-pot-near" points="140.9,139.3 154.2,139.3 154.2,129.2 140.9,129.2"/>
+<polygon class="rm-pot-top" points="140.9,129.2 154.2,129.2 155.7,130.8 143.1,130.8"/>
+<polygon class="rm-pot-side" points="154.2,139.3 155.7,140.3 155.7,130.8 154.2,129.2"/>
+<polygon class="rm-wood-near" points="98.1,144.7 191.0,144.7 191.0,139.2 98.1,139.2"/>
+<polygon class="rm-wood-top" points="98.1,139.2 191.0,139.2 190.2,140.5 104.1,140.5"/>
+<polygon class="rm-wood-side" points="191.0,144.7 190.2,145.6 190.2,140.5 191.0,139.2"/>
+<polygon class="rm-chair-near" points="221.0,265.7 253.9,265.7 253.9,236.1 221.0,236.1"/>
+<polygon class="rm-chair-top" points="221.0,236.1 253.9,236.1 246.9,228.7 217.2,228.7"/>
+<polygon class="rm-chair-side" points="221.0,265.7 217.2,255.4 217.2,228.7 221.0,236.1"/>
+<polygon class="rm-leg-near" points="203.1,266.1 208.8,266.1 208.8,214.2 203.1,214.2"/>
+<polygon class="rm-leg-top" points="203.1,214.2 208.8,214.2 208.1,212.7 202.5,212.7"/>
+<polygon class="rm-leg-side" points="203.1,266.1 202.5,263.3 202.5,212.7 203.1,214.2"/>
+<polygon class="rm-leg-near" points="278.1,266.1 283.8,266.1 283.8,214.2 278.1,214.2"/>
+<polygon class="rm-leg-top" points="278.1,214.2 283.8,214.2 281.2,212.7 275.5,212.7"/>
+<polygon class="rm-leg-side" points="278.1,266.1 275.5,263.3 275.5,212.7 278.1,214.2"/>
+<polygon class="rm-bookC-near" points="210.6,208.3 225.0,208.3 225.0,204.9 210.6,204.9"/>
+<polygon class="rm-bookC-top" points="210.6,204.9 225.0,204.9 223.2,202.9 209.3,202.9"/>
+<polygon class="rm-bookC-side" points="210.6,208.3 209.3,206.2 209.3,202.9 210.6,204.9"/>
+<polygon class="rm-bookA-near" points="208.4,212.3 227.3,212.3 227.3,208.9 208.4,208.9"/>
+<polygon class="rm-bookA-top" points="208.4,208.9 227.3,208.9 224.8,206.2 206.9,206.2"/>
+<polygon class="rm-bookA-side" points="208.4,212.3 206.9,209.4 206.9,206.2 208.4,208.9"/>
+<polygon class="rm-cup-near" points="271.8,212.7 280.5,212.7 280.5,204.9 271.8,204.9"/>
+<polygon class="rm-cup-top" points="271.8,204.9 280.5,204.9 276.7,203.1 268.3,203.1"/>
+<polygon class="rm-cup-side" points="271.8,212.7 268.3,210.6 268.3,203.1 271.8,204.9"/>
+<g class="rm-catWalk"><g class="rm-catFlip"><g class="rm-catG" transform="scale(1.6394)">
+<ellipse class="rm-catShadow" cx="0" cy="2" rx="17" ry="4.4"/>
 <g class="rm-catLegs">
-<path class="rm-catLimb l1" d="M-8,-5 L-9,0.6"/>
-<path class="rm-catLimb l2" d="M-3,-4 L-3,1.4"/>
-<path class="rm-catLimb l3" d="M4,-4 L5,1.4"/>
-<path class="rm-catLimb l4" d="M8,-5 L9,0.6"/>
+<path class="rm-catLimb l1" d="M-9,-8 L-10,1"/><path class="rm-catLimb l2" d="M-4,-7 L-4,2"/>
+<path class="rm-catLimb l3" d="M4,-7 L5,2"/><path class="rm-catLimb l4" d="M9,-8 L10,1"/>
 </g>
-<path class="rm-catTail" d="M-12,-9 q-9,-2.6 -8.4,-11"/>
-<ellipse class="rm-catBody" cx="0.0" cy="-8.0" rx="13.0" ry="7.4"/>
+<path class="rm-catTail" d="M-13,-13 q-12,-4 -11,-16"/>
+<ellipse class="rm-catBody" cx="0" cy="-12" rx="15" ry="9"/>
 <g class="rm-catHead">
-<ellipse class="rm-catBody" cx="11.6" cy="-13.4" rx="6.6" ry="6.2"/>
-<path class="rm-catBody" d="M6.4,-18.4 l0.8,-5.6 3.4,3.2z"/>
-<path class="rm-catBody" d="M14.4,-18.8 l3.4,-4 0.4,5.4z"/>
-<circle class="rm-catEye" cx="9.6" cy="-14" r="0.9"/>
-<circle class="rm-catEye" cx="14" cy="-14" r="0.9"/>
-<path class="rm-catNose" d="M12.1,-11.8 l1.1,0.5 -1.1,0.5z"/>
+<ellipse class="rm-catBody" cx="14" cy="-20" rx="9" ry="8.2"/>
+<path class="rm-catBody" d="M6.8,-26.6 l.6,-7.6 5,4.4z"/>
+<path class="rm-catBody" d="M17.4,-27.4 l5.4,-5 .4,7.2z"/>
+<circle class="rm-catEye" cx="11.2" cy="-20.6" r="1.35"/>
+<circle class="rm-catEye" cx="17.4" cy="-20.6" r="1.35"/>
+<path class="rm-catNose" d="M14,-17.4 l1.6,.8 -1.6,.8z"/>
+<path class="rm-catLimb" d="M22.4,-19 L27.6,-17.8"/>
+<path class="rm-catLimb" d="M22.4,-16.4 L27.6,-15"/>
 </g></g></g></g>
-<g class="lu" transform="translate(118.0,306.0) scale(1.32)">
-<ellipse class="rm-shadow" cx="0.0" cy="6.0" rx="13.0" ry="3.6"/>
-<g class="lu-laptop">
-<polygon class="lu-lid" points="-9,2 9,7 9,-9 -9,-14"/>
-<polygon class="lu-glare" points="-6.6,0.4 6.6,5.4 6.6,-6.4 -6.6,-11.4"/>
-<polygon class="lu-base" points="-9,2 9,7 3,12 -15,7"/>
-<polygon class="lu-keys" points="-7.6,3.4 6.6,8.4 2.6,11.4 -11.6,6.4"/>
-<rect class="lu-caret" x="-1.6" y="-6.2" width="1.2" height="3.2" transform="rotate(24 -1 -4.6)" fill="#F05A8E"/>
-</g>
+<polygon class="rm-rug" points="117.7,285.8 254.0,285.8 238.1,258.1 131.1,258.1"/>
+<polygon class="rm-rug2" points="126.7,283.0 244.8,283.0 232.9,259.9 136.5,259.9"/>
+<polygon class="rm-mon-near" points="245.5,217.2 251.1,217.2 251.1,213.5 245.5,213.5"/>
+<polygon class="rm-mon-top" points="245.5,213.5 251.1,213.5 249.4,212.1 243.9,212.1"/>
+<polygon class="rm-mon-side" points="245.5,217.2 243.9,215.7 243.9,212.1 245.5,213.5"/>
+<g class="lu" transform="translate(170.6,281.4) scale(1.7393)">
+<ellipse class="rm-shadow" cx="0" cy="8.4" rx="17" ry="4"/>
 <g class="lu-headwrap"><g class="lu-head">
 <ellipse class="lu-bunny" cx="-3.4" cy="-21.6" rx="2.6" ry="8.4" transform="rotate(-12 -3.4 -19.2)"/>
 <ellipse class="lu-earIn" cx="-3.3" cy="-21.2" rx="1.15" ry="5.4" transform="rotate(-12 -3.3 -19)"/>
@@ -1200,15 +1399,20 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 <circle class="lu-eye" cx="-3.3" cy="-7.9" r="1"/>
 <circle class="lu-eye" cx="3.3" cy="-7.9" r="1"/>
 </g></g>
-<path class="lu-armStroke lu-arm-far" d="M6.6,-6 Q11,-3.4 13.4,-0.6"/>
-<ellipse class="lu-bunny lu-arm-far" cx="13.4" cy="-0.6" rx="2" ry="1.6"/>
-<path class="lu-armStroke lu-arm-near" d="M-6.6,-6 Q-11,-3.4 -13.4,-0.6"/>
-<ellipse class="lu-bunny lu-arm-near" cx="-13.4" cy="-0.6" rx="2" ry="1.6"/>
+<g class="lu-laptop">
+<rect class="lu-lapbase" x="-8.6" y="2.6" width="17.2" height="6.2" rx="1.2"/>
+<rect class="lu-lapscreen" x="-7.6" y="-1.6" width="15.2" height="4.2" rx=".9"/>
+<rect class="lu-lapkey" x="-6" y="4.6" width="12" height="2.8" rx=".7"/>
+</g>
+<path class="lu-armStroke lu-arm-far" d="M7.4,-5.2 Q9.4,-2.2 7.4,2.2"/>
+<ellipse class="lu-bunny lu-arm-far" cx="7.2" cy="2.8" rx="1.8" ry="1.4"/>
+<path class="lu-armStroke lu-arm-near" d="M-7.4,-5.2 Q-9.4,-2.2 -7.4,2.2"/>
+<ellipse class="lu-bunny lu-arm-near" cx="-7.2" cy="2.8" rx="1.8" ry="1.4"/>
 <g class="lu-cupg">
-<polygon class="lu-cup" points="17,-8 23,-5.4 22.6,-0.6 16.6,-3.2"/>
-<path class="lu-cupHandle" d="M23,-5.8 q2.4,1.4 1.6,3.2"/>
-<path class="lu-steam" d="M18.4,-11.4 q1.5,-2 0,-4"/>
-<path class="lu-steam lu-steam2" d="M21,-10.8 q1.3,-1.8 0,-3.6"/>
+<polygon class="lu-cup" points="12.6,-.4 17.4,2.2 16.8,5.4 12,3"/>
+<path class="lu-cupHandle" d="M17.4,.6 q2.2,1.3 1,3.3"/>
+<path class="lu-steam" d="M14.2,-3.2 q1.3,-1.8 0,-3.5"/>
+<path class="lu-steam lu-steam2" d="M16.4,-2.4 q1.1,-1.5 0,-3"/>
 </g>
 <g class="lu-think">
 <circle class="lu-dot lu-dot1" cx="-15" cy="-22" r="1.4"/>
@@ -1226,16 +1430,47 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 <g class="lu-note n3"><ellipse cx="18" cy="-8" rx="1.7" ry="1.4" transform="rotate(-18 18 -8)"/><path d="M19.6,-8 L19.6,-15"/></g>
 </g>
 <g class="lu-free">
-<rect x="-22" y="16" width="44" height="13.4" rx="6.7"/>
-<text x="0" y="25.4" text-anchor="middle" font-size="7.4" font-weight="800" font-family="system-ui,sans-serif">자유시간 ♪</text>
+<rect x="-16" y="-38" width="32" height="9.8" rx="4.9"/>
+<text x="0" y="-31.2" text-anchor="middle" font-size="5.4" font-weight="800" font-family="system-ui,sans-serif">자유시간 ♪</text>
 </g>
 </g>
+<polygon class="rm-mon-near" points="227.4,218.0 271.0,218.0 271.0,191.4 227.4,191.4"/>
+<polygon class="rm-mon-top" points="227.4,191.4 271.0,191.4 268.7,190.6 226.2,190.6"/>
+<polygon class="rm-mon-side" points="227.4,218.0 226.2,216.5 226.2,190.6 227.4,191.4"/>
+<polygon class="rm-lamp-near" points="208.7,218.5 220.2,218.5 220.2,215.6 208.7,215.6"/>
+<polygon class="rm-lamp-top" points="208.7,215.6 220.2,215.6 218.2,212.8 207.3,212.8"/>
+<polygon class="rm-lamp-side" points="208.7,218.5 207.3,215.5 207.3,212.8 208.7,215.6"/>
+<polygon class="rm-lampShade" points="207.0,214.2 220.1,214.2 217.3,198.3 209.8,198.3"/>
+<line class="rm-rod2" x1="213.6" y1="214.2" x2="213.6" y2="198.3"/>
+<ellipse class="rm-leaf2 rm-sway" cx="90.6" cy="230.5" rx="7.4" ry="3.0"/>
+<ellipse class="rm-leaf2 rm-sway" cx="85.4" cy="227.1" rx="5.7" ry="2.3"/>
+<ellipse class="rm-leaf2 rm-sway" cx="94.9" cy="227.9" rx="5.0" ry="2.0"/>
+<polygon class="rm-leg-near" points="207.5,286.9 214.4,286.9 214.4,225.1 207.5,225.1"/>
+<polygon class="rm-leg-top" points="207.5,225.1 214.4,225.1 213.3,223.0 206.7,223.0"/>
+<polygon class="rm-leg-side" points="207.5,286.9 206.7,283.0 206.7,223.0 207.5,225.1"/>
+<polygon class="rm-leg-near" points="296.9,286.9 303.8,286.9 303.8,225.1 296.9,225.1"/>
+<polygon class="rm-leg-top" points="296.9,225.1 303.8,225.1 300.0,223.0 293.3,223.0"/>
+<polygon class="rm-leg-side" points="296.9,286.9 293.3,283.0 293.3,223.0 296.9,225.1"/>
+<polygon class="rm-wood-near" points="205.8,225.7 306.8,225.7 306.8,220.7 205.8,220.7"/>
+<polygon class="rm-wood-top" points="205.8,220.7 306.8,220.7 282.0,208.3 200.7,208.3"/>
+<polygon class="rm-wood-side" points="205.8,225.7 200.7,212.3 200.7,208.3 205.8,220.7"/>
+<polygon class="rm-pot-near" points="76.5,253.7 94.6,253.7 94.6,241.7 76.5,241.7"/>
+<polygon class="rm-pot-top" points="76.5,241.7 94.6,241.7 101.1,235.3 84.4,235.3"/>
+<polygon class="rm-pot-side" points="94.6,253.7 101.1,246.4 101.1,235.3 94.6,241.7"/>
+<polygon class="rm-cab-near" points="23.7,293.0 99.8,293.0 99.8,256.0 23.7,256.0"/>
+<polygon class="rm-cab-top" points="23.7,256.0 99.8,256.0 113.0,239.8 49.4,239.8"/>
+<polygon class="rm-cab-side" points="99.8,293.0 113.0,270.7 113.0,239.8 99.8,256.0"/>
+<polygon class="rm-bookA-near" points="30.5,290.3 39.8,290.3 39.8,267.6 30.5,267.6"/>
+<polygon class="rm-bookB-near" points="43.4,290.3 52.7,290.3 52.7,264.0 43.4,264.0"/>
+<polygon class="rm-bookC-near" points="56.3,290.3 65.6,290.3 65.6,260.4 56.3,260.4"/>
+<polygon class="rm-bookD-near" points="69.2,290.3 78.5,290.3 78.5,267.6 69.2,267.6"/>
+<polygon class="rm-bookA-near" points="82.1,290.3 91.3,290.3 91.3,264.0 82.1,264.0"/>
 </svg>
-          <button class="pin m" style="left:60.5%;top:45.8%" data-goto="musinsa" aria-label="무신사 방 열기">
+          <button class="pin m" style="left:77.5%;top:50%" data-goto="musinsa" aria-label="무신사 방 열기">
             <span class="pt"><i></i>무신사</span>
             <span class="ps">책상 · 모집 136</span>
           </button>
-          <button class="pin n" style="left:20.5%;top:58.5%" data-goto="naver" aria-label="네이버 방 열기">
+          <button class="pin n" style="left:15%;top:66%" data-goto="naver" aria-label="네이버 방 열기">
             <span class="pt"><i></i>네이버</span>
             <span class="ps">수납장 · 모집 19</span>
           </button>
