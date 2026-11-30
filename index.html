@@ -2443,11 +2443,8 @@ var THUMB = {"50566":"0,0","50479":"46,0","50478":"92,0","50564":"138,0","50567"
 <script>
 (function(){
   /* ── 셋톡 최근 글 (data/settok.json 이 1시간마다 갱신됨) ── */
-  var listEl=document.getElementById('settokList');
-  var atEl=document.getElementById('settokAt');
-  var offEl=document.getElementById('offSettokList');
-  var offAt=document.getElementById('offSettokAt');
-  if(!listEl && !offEl) return;
+  var $=function(id){return document.getElementById(id);};
+  if(!$('settokList') && !$('offSettokList')) return;
   var EMO={'다실':'🗣️','루나':'🌙','꿍이':'🥒','꿍나':'🌵','뮤즈':'🦉'};
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -2457,15 +2454,32 @@ var THUMB = {"50566":"0,0","50479":"46,0","50478":"92,0","50564":"138,0","50567"
       esc(it.emoji||EMO[who]||'💬')+' '+esc(who)+'</span><span class="tk-txt">'+
       esc(it.text)+'</span><em>'+esc(it.at||'')+'</em></li>';
   }
-  fetch('data/settok.json',{cache:'no-store'}).then(function(r){
-    return r.ok? r.json() : null;
-  }).then(function(d){
-    if(!d || !d.items || !d.items.length) return;
-    if(listEl) listEl.innerHTML=d.items.map(itemHtml).join('');
+  var SETTOK=null;
+  function paint(){
+    var listEl=$('settokList'), atEl=$('settokAt'), offEl=$('offSettokList'), offAt=$('offSettokAt');
+    var d=SETTOK;
+    if(!d || !d.items || !d.items.length){
+      if(atEl) atEl.textContent='자동 갱신 준비 중';
+      if(offAt) offAt.textContent='자동 갱신 준비 중';
+      return;
+    }
+    if(listEl && !listEl.children.length) listEl.innerHTML=d.items.map(itemHtml).join('');
     if(atEl && d.updated) atEl.textContent=(d.updated+' KST · 최근 '+d.items.length+'개');
-    if(offEl) offEl.innerHTML=d.items.slice(-6).map(itemHtml).join('');
+    if(offEl && !offEl.children.length) offEl.innerHTML=d.items.slice(-6).map(itemHtml).join('');
     if(offAt && d.updated) offAt.textContent=d.updated+' KST';
-  }).catch(function(){});
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('.tab,[data-tab]'):null;
+    if(t) setTimeout(paint,60);
+  },true);
+  function pull(url){return fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;});}
+  pull('data/settok.json').catch(function(){return null;}).then(function(d){return d||pull('data/settok.json?t='+Date.now()).catch(function(){return null;});}).then(function(d){
+    SETTOK=d; paint();
+  }).catch(function(){
+    var atEl=$('settokAt'), offAt=$('offSettokAt');
+    if(atEl) atEl.textContent='자동 갱신 준비 중';
+    if(offAt) offAt.textContent='자동 갱신 준비 중';
+  });
 })();
 </script>
 <script>
