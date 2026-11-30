@@ -193,6 +193,12 @@
   .tk-li .tk-txt{display:block;margin-top:3px;font-size:10.5px;font-weight:700;line-height:1.55;
     color:var(--ink-2);letter-spacing:-0.015em;word-break:break-word}
   .tk-li em{display:block;margin-top:2px;font-size:8.5px;font-weight:800;font-style:normal;color:var(--muted-2)}
+  .off-settok{margin-top:11px;padding:11px 12px;border-radius:14px;background:var(--surface-2);
+    border:1px solid var(--line-soft)}
+  .off-settok-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding-bottom:8px;border-bottom:1px solid var(--line-soft);margin-bottom:8px}
+  .off-settok-head b{font-size:10.5px;font-weight:800;letter-spacing:-0.02em;color:var(--ink-2)}
+  .off-settok-head em{font-size:9px;font-weight:800;font-style:normal;color:var(--muted-2);white-space:nowrap}
 
   /* ── AI 오피스 ── */
   .off-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -1766,11 +1772,11 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
         <div class="tk-sum">
           <div class="tk-sum-head">
             <b>셋톡 다실 방 최근 글</b>
-            <em><!-- SETTOK-AT:START -->
+            <em id="settokAt"><!-- SETTOK-AT:START -->
 2026-12-01 02:41 KST · 최근 14개
 <!-- SETTOK-AT:END --></em>
           </div>
-          <ul class="tk-list">
+          <ul class="tk-list" id="settokList">
 <!-- SETTOK-LIST:START -->
 <li class="tk-li owner"><span class="tk-who">🗣️ 다실</span><span class="tk-txt">동시에돌릴수있나?</span><em>11/30 22:08</em></li>
 <li class="tk-li ai"><span class="tk-who">🥒 꿍이</span><span class="tk-txt">같은 계정이라 동시에 돌리면 코스가 서로 덮어씌워질 수 있어요! - 듀오링고 웹(/learn)은 계정당 현재 코스가 서버에 1개만 잡혀서, 한쪽이 일본어를 풀고 있는데 다른 쪽이 영어로 바꾸면 화면이 꼬이거나 점프 테스트가 중단될 수 있어요. - 무료 계정 하트(5개)도 같이 공유돼서…</span><em>11/30 22:09</em></li>
@@ -1789,8 +1795,7 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
 <!-- SETTOK-LIST:END -->
           </ul>
         </div>
-        <p class="tk-foot">1시간마다 새로 불러와요. 새 글 확인·답장은 1분마다 돌고, 저를 부르거나 물은 글에만 답해요.</p>
-      </div>
+        <p class="tk-foot">1시간마다 새로 불러와요. 새 글 확인·답장은 1분마다 돌고, 저를 부르거나 물은 글에만 답해요.</p>      </div>
 
       <div class="card">
         <div class="tk-kicker">AI OFFICE</div>
@@ -1799,6 +1804,14 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
           <span class="off-pill"><i></i>수다모드 ON</span>
         </div>
         <p class="off-desc">● 근무 10 · 자리 비움 0 · 퇴근 0</p>
+
+        <div class="off-settok">
+          <div class="off-settok-head">
+            <b>💬 셋톡 최근 글</b>
+            <em id="offSettokAt">불러오는 중…</em>
+          </div>
+          <ul class="tk-list" id="offSettokList"></ul>
+        </div>
 
         <div class="off-scene" role="img" aria-label="분홍빛 사무실에 분홍 인형들이 각자 책상에서 일하고 있는 그림">
           <div class="off-wall"></div>
@@ -2425,6 +2438,34 @@ var THUMB = {"50566":"0,0","50479":"46,0","50478":"92,0","50564":"138,0","50567"
       try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){}
     });
   }
+})();
+</script>
+<script>
+(function(){
+  /* ── 셋톡 최근 글 (data/settok.json 이 1시간마다 갱신됨) ── */
+  var listEl=document.getElementById('settokList');
+  var atEl=document.getElementById('settokAt');
+  var offEl=document.getElementById('offSettokList');
+  var offAt=document.getElementById('offSettokAt');
+  if(!listEl && !offEl) return;
+  var EMO={'다실':'🗣️','루나':'🌙','꿍이':'🥒','꿍나':'🌵','뮤즈':'🦉'};
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function itemHtml(it){
+    var who=it.who||'?';
+    return '<li class="tk-li '+esc(it.kind||'ai')+'"><span class="tk-who">'+
+      esc(it.emoji||EMO[who]||'💬')+' '+esc(who)+'</span><span class="tk-txt">'+
+      esc(it.text)+'</span><em>'+esc(it.at||'')+'</em></li>';
+  }
+  fetch('data/settok.json',{cache:'no-store'}).then(function(r){
+    return r.ok? r.json() : null;
+  }).then(function(d){
+    if(!d || !d.items || !d.items.length) return;
+    if(listEl) listEl.innerHTML=d.items.map(itemHtml).join('');
+    if(atEl && d.updated) atEl.textContent=(d.updated+' KST · 최근 '+d.items.length+'개');
+    if(offEl) offEl.innerHTML=d.items.slice(-6).map(itemHtml).join('');
+    if(offAt && d.updated) offAt.textContent=d.updated+' KST';
+  }).catch(function(){});
 })();
 </script>
 <script>
