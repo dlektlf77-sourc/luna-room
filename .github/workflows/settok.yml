@@ -18,17 +18,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch settalk messages
-        run: python3 build/settok_json.py
+        run: |
+          mkdir -p data
+          python3 build/settok_json.py
       - name: Commit if changed
         run: |
           set -euo pipefail
           git config user.name "luna-bot"
           git config user.email "luna-bot@users.noreply.github.com"
-          if git diff --quiet -- data/settok.json; then
+          mkdir -p data
+          git add -A -- data
+          if git diff --cached --quiet; then
             echo "no change"
             exit 0
           fi
-          git add data/settok.json
           git commit -m "settok refresh"
           for i in 1 2 3; do
             if git push; then exit 0; fi
