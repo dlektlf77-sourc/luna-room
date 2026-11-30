@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- LUNAVER 2026-11-30T1150 refresh1130 nv19 sprite736 espoir -->
+<!-- LUNAVER 2026-11-30T1218 animfix luTypeHead BreatheSteam caret -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -382,16 +382,25 @@
   .roomart .lu-steam{stroke:#C9B49B;stroke-width:1.1;stroke-linecap:round;opacity:.6}
   .roomart .lu-dot{fill:#B99BA2}
   .roomart .lu-headwrap{transform:rotate(3deg);transform-origin:190px 240px}
-  .roomart .lu-head{animation:luHead 3.4s ease-in-out infinite;transform-origin:190px 236px}
-  .roomart .lu-arm-far{animation:luType 1.05s ease-in-out infinite;transform-origin:196.6px 236px}
-  .roomart .lu-steam{animation:luSteam 2.6s ease-in-out infinite}
-  .roomart .lu-dot1{animation:luDot 1.5s ease-in-out infinite}
-  .roomart .lu-dot2{animation:luDot 1.5s ease-in-out .25s infinite}
-  .roomart .lu-dot3{animation:luDot 1.5s ease-in-out .5s infinite}
-  @keyframes luHead{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.1px)}}
-  @keyframes luType{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-2.6deg)}65%{transform:rotate(1.6deg)}}
-  @keyframes luSteam{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.65;transform:translateY(-2.2px)}}
-  @keyframes luDot{0%,100%{opacity:.18}50%{opacity:.95}}
+  .roomart .lu-body{animation:luBreathe 2.4s ease-in-out infinite;transform-origin:190px 242px}
+  .roomart .lu-head{animation:luHead 2.6s ease-in-out infinite;transform-origin:190px 240px}
+  .roomart .lu-arm-far{animation:luType 0.72s ease-in-out infinite;transform-origin:196.6px 236px}
+  .roomart .lu-arm-near{animation:luType2 0.72s ease-in-out infinite;transform-origin:183.4px 236px}
+  .roomart .lu-steam{animation:luSteam 2s ease-in-out infinite}
+  .roomart .lu-steam2{animation:luSteam 2s ease-in-out .8s infinite}
+  .roomart .lu-dot1{animation:luDot 1.3s ease-in-out infinite}
+  .roomart .lu-dot2{animation:luDot 1.3s ease-in-out .22s infinite}
+  .roomart .lu-dot3{animation:luDot 1.3s ease-in-out .44s infinite}
+  .roomart .lu-keys{animation:luKey .64s ease-in-out infinite}
+  .roomart .lu-caret{animation:luCaret .82s steps(1,end) infinite}
+  @keyframes luBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.965)}}
+  @keyframes luHead{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3.6px) rotate(-2.4deg)}}
+  @keyframes luType{0%,100%{transform:rotate(0deg)}24%{transform:rotate(-12deg)}54%{transform:rotate(5deg)}78%{transform:rotate(-5deg)}}
+  @keyframes luType2{0%,100%{transform:rotate(0deg)}30%{transform:rotate(11deg)}62%{transform:rotate(-6deg)}84%{transform:rotate(4deg)}}
+  @keyframes luSteam{0%{opacity:0;transform:translateY(2.5px)}35%{opacity:.72}70%{opacity:.4}100%{opacity:0;transform:translateY(-9px)}}
+  @keyframes luDot{0%,100%{opacity:.14;transform:translateY(0)}50%{opacity:1;transform:translateY(-3.2px)}}
+  @keyframes luKey{0%,100%{opacity:.45}50%{opacity:1}}
+  @keyframes luCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
   .roomart .rm-hand{stroke:#A98A63;stroke-width:1.6;stroke-linecap:round}
   @media (prefers-color-scheme: dark){
     .roomart .rm-wallL{fill:#3A3027}
@@ -766,15 +775,16 @@
 <polygon class="lu-glare" points="198.6,214.6 215.4,222.4 215.4,211.6 198.6,203.8"/>
 <polygon class="lu-base" points="196,216 218,226 211,232 189,222"/>
 <polygon class="lu-keys" points="197.6,217.6 214.2,225.2 209.4,229.2 192.8,221.6"/>
+<rect class="lu-caret" x="204.2" y="211.4" width="1.1" height="3" transform="rotate(24 205 213)" fill="#F05A8E"/>
 </g>
 <g class="lu-headwrap"><g class="lu-head">
 <ellipse class="lu-bunny" cx="187.6" cy="221.4" rx="2.4" ry="7.7" transform="rotate(-11 187.6 223.6)"/>
 <ellipse class="lu-earIn" cx="187.7" cy="221.8" rx="1.05" ry="5" transform="rotate(-11 187.7 223.8)"/>
 <ellipse class="lu-bunny" cx="192.8" cy="221.4" rx="2.4" ry="7.7" transform="rotate(11 192.8 223.6)"/>
 <ellipse class="lu-earIn" cx="192.7" cy="221.8" rx="1.05" ry="5" transform="rotate(11 192.7 223.8)"/>
-<circle class="lu-bunny" cx="190.2" cy="233.4" r="8.9"/>
+<g class="lu-body"><circle class="lu-bunny" cx="190.2" cy="233.4" r="8.9"/>
 <ellipse class="lu-bunny" cx="182.4" cy="239.6" rx="3.5" ry="3"/>
-<ellipse class="lu-bunny" cx="198" cy="239.6" rx="3.5" ry="3"/>
+<ellipse class="lu-bunny" cx="198" cy="239.6" rx="3.5" ry="3"/></g>
 <ellipse class="lu-blush" cx="184.8" cy="237.2" rx="1.9" ry="1.15"/>
 <ellipse class="lu-blush" cx="195.6" cy="237.2" rx="1.9" ry="1.15"/>
 <circle class="lu-glass" cx="187.1" cy="234" r="2.85"/>
@@ -787,10 +797,13 @@
 </g></g>
 <path class="lu-armStroke lu-arm-far" d="M196.6,236 Q200.4,233.6 202.4,230.6"/>
 <ellipse class="lu-bunny lu-arm-far" cx="202.4" cy="230.6" rx="1.8" ry="1.5"/>
+<path class="lu-armStroke lu-arm-near" d="M183.4,236 Q179.6,233.4 177.6,230.4"/>
+<ellipse class="lu-bunny lu-arm-near" cx="177.6" cy="230.4" rx="1.8" ry="1.5"/>
 </g><g class="lu-cupg">
 <polygon class="lu-cup" points="241,214 246.4,216.4 246,220.6 240.6,218.2"/>
 <path class="lu-cupHandle" d="M246.4,215.6 q2.2,1.3 1.5,2.9"/>
 <path class="lu-steam" d="M242,210.8 q1.4,-1.8 0,-3.6"/>
+<path class="lu-steam lu-steam2" d="M244.4,211.4 q1.2,-1.6 0,-3.2"/>
 </g>
 <g class="lu-think">
 <circle class="lu-dot lu-dot1" cx="174" cy="200" r="1.3"/>
