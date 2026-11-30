@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- LUNAVER 2026-11-30T1218 animfix luTypeHead BreatheSteam caret -->
+<!-- LUNAVER 2026-11-30T2012 roomstate-toggle chatmode usage freetime cat lamp decor -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -190,6 +190,63 @@
     font-size:9.5px;font-weight:800;color:#B05A63;letter-spacing:-0.01em}
   .off-pill i{width:5px;height:5px;border-radius:50%;background:#D9727F;
     animation:offBlink 2.4s ease-in-out infinite}
+  .off-pill.is-off{border-color:var(--line);background:var(--surface-2);color:var(--muted)}
+  .off-pill.is-off i{background:var(--muted-2);animation:none}
+
+  /* ── 수다모드 토글 ── */
+  .mo-row{display:flex;align-items:center;gap:9px;margin-top:11px;padding:10px 12px;
+    border-radius:14px;background:var(--surface-2);border:1px solid var(--line-soft)}
+  .mo-row .mo-lab{flex:1 1 auto;min-width:0}
+  .mo-row .mo-lab b{display:block;font-size:11px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+  .mo-row .mo-lab span{display:block;margin-top:2px;font-size:9.5px;font-weight:700;
+    color:var(--muted-2);letter-spacing:-0.01em}
+  .mo-sw{position:relative;flex:0 0 auto;width:46px;height:26px;border-radius:999px;border:0;
+    padding:0;cursor:pointer;background:#DCD3C4;transition:background .22s ease}
+  .mo-sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 4px rgba(90,70,50,.28);
+    transition:transform .24s cubic-bezier(.34,1.42,.5,1)}
+  .mo-sw[aria-checked="true"]{background:var(--rose)}
+  .mo-sw[aria-checked="true"]::after{transform:translateX(20px)}
+  .mo-sw:active::after{width:23px}
+  .mo-sw[aria-checked="true"]:active::after{transform:translateX(17px)}
+
+  /* ── 한도 근무 상태 ── */
+  .usg-top{display:flex;align-items:center;gap:8px}
+  .usg-top h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-0.03em;flex:1 1 auto}
+  .usg-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 11px;
+    border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-0.01em;
+    border:1px solid var(--sage-line);background:var(--sage-soft);color:#4E6B4B}
+  .usg-badge i{width:5px;height:5px;border-radius:50%;background:var(--sage);
+    animation:usgPulse 1.8s ease-in-out infinite}
+  .usg-badge.rest{border-color:var(--line);background:var(--surface-2);color:var(--muted)}
+  .usg-badge.rest i{background:var(--muted-2);animation:usgRest 3s ease-in-out infinite}
+  @keyframes usgPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes usgRest{0%,100%{opacity:.4}50%{opacity:.9}}
+  .usg-bars{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .usg-bar{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;color:var(--muted)}
+  .usg-bar .nm{flex:0 0 34px;color:var(--ink-2)}
+  .usg-bar .tr{flex:1 1 auto;height:7px;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line-soft);overflow:hidden}
+  .usg-bar .fl{display:block;height:100%;border-radius:999px;background:var(--rose);
+    transform-origin:left center;animation:usgFill .9s cubic-bezier(.2,.9,.3,1) both}
+  .usg-bar .vl{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--ink)}
+  @keyframes usgFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .usg-note{margin:9px 0 0;font-size:9.5px;font-weight:700;color:var(--muted-2);line-height:1.55}
+
+  /* ── 루나 잠들기(한도 없음) ── */
+  .roomart .lu-zzz{opacity:0;transition:opacity .3s ease}
+  .roomart.lu-sleep .lu-zzz{opacity:1}
+  .roomart.lu-sleep .lu-zzz text{animation:luZzz 3.2s ease-in-out infinite}
+  .roomart.lu-sleep .lu-zzz text:nth-child(2){animation-delay:.45s}
+  .roomart.lu-sleep .lu-zzz text:nth-child(3){animation-delay:.9s}
+  @keyframes luZzz{0%{opacity:0;transform:translateY(3px)}30%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translateY(-7px)}}
+  .roomart.lu-sleep .lu-arm-far,.roomart.lu-sleep .lu-arm-near{animation:none}
+  .roomart.lu-sleep .lu-caret{opacity:0;animation:none}
+  .roomart.lu-sleep .lu-head{animation:luDoze 4.2s ease-in-out infinite}
+  .roomart.lu-sleep .lu-body{animation:luBreatheSlow 4.2s ease-in-out infinite}
+  .roomart.lu-sleep .lu-steam{animation:none;opacity:0}
+  @keyframes luDoze{0%,100%{transform:translateY(0) rotate(3.2deg)}50%{transform:translateY(-2.2px) rotate(5deg)}}
+  @keyframes luBreatheSlow{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,.94)}}
   .off-desc{margin:5px 0 0;font-size:10px;font-weight:800;color:var(--muted-2);letter-spacing:-0.01em}
   .off-stat{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
   .off-scene{position:relative;margin-top:10px;border-radius:15px;overflow:hidden;
@@ -356,6 +413,54 @@
   .roomart .rm-leaf2{fill:#87AC86}
   .roomart .rm-lamp{fill:#EDB3BB}
   .roomart .rm-clock{fill:#FFFDF6}
+  .roomart .rm-curtain{fill:#F3CFCF;opacity:.9}
+  .roomart .rm-bookD{fill:#C9C3DE}
+  .roomart .rm-string{fill:none;stroke:#B99B72;stroke-width:.55;opacity:.75}
+  .roomart .rm-bulb{fill:#FFE9B8;stroke:#E2BE7C;stroke-width:.4}
+  .roomart .rm-bulb.b1{animation:bulbGlow 3.4s ease-in-out infinite}
+  .roomart .rm-bulb.b2{animation:bulbGlow 3.4s ease-in-out .5s infinite}
+  .roomart .rm-bulb.b3{animation:bulbGlow 3.4s ease-in-out 1s infinite}
+  .roomart .rm-bulb.b4{animation:bulbGlow 3.4s ease-in-out 1.5s infinite}
+  @keyframes bulbGlow{0%,100%{opacity:.45}50%{opacity:1}}
+  .roomart .rm-cat{animation:catTail 3s ease-in-out infinite;transform-origin:70px 289px}  @keyframes catTail{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+  /* 방 상태 토글 */
+  .room-state{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 11px;
+    border-radius:999px;border:1px solid var(--sage-line);background:var(--sage-soft);color:#4E6B4B;
+    font-size:9.5px;font-weight:800;letter-spacing:-0.01em;cursor:pointer;font-family:inherit}
+  .room-state i{width:5px;height:5px;border-radius:50%;background:var(--sage);
+    animation:usgPulse 1.8s ease-in-out infinite}
+  .room-state.rest{border-color:var(--line);background:var(--surface-2);color:var(--muted)}
+  .room-state.rest i{background:var(--muted-2);animation:usgRest 3s ease-in-out infinite}
+  .room-state:active{transform:scale(.97)}
+  /* 쉬는 중: 컴퓨터 끄고 자유시간 */
+  .roomart.lu-sleep .lu-lid{fill:#8C837A;stroke:#6E665E}
+  .roomart.lu-sleep .lu-glare{fill:#9A928A;opacity:.55}
+  .roomart.lu-sleep .lu-mon{fill:#8C837A}
+  .roomart.lu-sleep .lu-keys{opacity:.3}
+  .roomart .lu-music,.roomart .lu-free{opacity:0;transition:opacity .35s ease}
+  .roomart.lu-sleep .lu-music,.roomart.lu-sleep .lu-free{opacity:1}
+  .roomart .lu-free rect{fill:#FBE3EA;stroke:#F3B6C8;stroke-width:.6}
+  .roomart .lu-free text{fill:#C4577C}
+  .roomart.lu-sleep .lu-free{animation:freeBob 3.6s ease-in-out infinite}
+  @keyframes freeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+  .roomart.lu-sleep .lu-note{fill:#C79AB0}
+  .roomart.lu-sleep .lu-note path{stroke:#C79AB0;stroke-width:.9;stroke-linecap:round}
+  .roomart.lu-sleep .lu-note.n1{animation:luNote 3s ease-in-out infinite}
+  .roomart.lu-sleep .lu-note.n2{animation:luNote 3s ease-in-out 1.5s infinite}
+  .roomart.lu-sleep .lu-note.n3{animation:luNote 3s ease-in-out .75s infinite}
+  @keyframes luNote{0%{opacity:0;transform:translate(0,2px)}25%{opacity:.95}75%{opacity:.5}100%{opacity:0;transform:translate(3px,-9px)}}
+  .roomart .rm-catBody{fill:#E8C7A2}
+  .roomart .rm-catTail{fill:none;stroke:#E8C7A2;stroke-width:2.4;stroke-linecap:round;
+    animation:catTailWag 2.6s ease-in-out infinite;transform-origin:119px 309px}
+  @keyframes catTailWag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
+  .roomart .rm-slipper{fill:#F0BFC6}
+  .roomart .rm-stand{stroke:#B99B72;stroke-width:1.6;stroke-linecap:round}
+  .roomart .rm-lampShade{fill:#D8BC93}
+  .roomart .rm-cal{fill:#FFFDF6}
+  .roomart .rm-calLine{stroke:#C9AE8B;stroke-width:.5}
+  .roomart .rm-plant2{animation:leafSway 5.4s ease-in-out .7s infinite;transform-origin:320px 284px}
+  .roomart .rm-catEye{fill:#4A3A2E}
+  .roomart .rm-mat{fill:#DCC8A8}
   /* 루나 (분홍 키링 인형) */
   .roomart .lu-bunny{fill:#F9A9C2}
   .roomart .lu-earIn{fill:#FBCBD9}
@@ -695,10 +800,10 @@
       <div class="card room-card">
         <div class="room-head">
           <h2>루나의 방</h2>
-          <span>가구를 눌러 방 이동</span>
+          <button class="room-state" type="button" id="roomState" aria-pressed="false" title="눌러서 일하는 중 / 쉬는 중 바꾸기"><i></i><span id="roomStateTxt">일하는 중</span></button>
         </div>
         <div class="room-stage" id="roomStage">
-<svg class="roomart" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="40 60 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나무 바닥, 창문, 책상과 수납장, 화분이 있는 아늑한 방 일러스트">
+<svg class="roomart" id="roomArt" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="40 60 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나무 바닥, 창문, 책상과 수납장, 화분이 있는 아늑한 방 일러스트">
 <!-- 바닥 -->
 <polygon class="rm-floor" points="200,196 354,273 200,350 46,273"/>
 <line class="rm-seam" x1="151" y1="222" x2="305" y2="299"/>
@@ -723,6 +828,35 @@
 <circle class="rm-clock" cx="313" cy="153" r="12"/>
 <line class="rm-hand" x1="313" y1="153" x2="313" y2="146"/>
 <line class="rm-hand h" x1="313" y1="153" x2="318" y2="155"/>
+<!-- 왼쪽 벽 작은 액자 -->
+<polygon class="rm-frame" points="89.1,196 67.6,206.8 67.6,183 89.1,172.2"/>
+<polygon class="rm-bookB" points="86,194.6 70.6,202.3 70.6,186.2 86,178.5"/>
+<!-- 오른쪽 벽 선반 -->
+<polygon class="rm-wood" points="264.7,199.3 307.8,220.9 310,219.6 266.9,198"/>
+<polygon class="rm-woodSide" points="264.7,199.3 307.8,220.9 307.8,225 264.7,203.4"/>
+<!-- 선반 위 소품 -->
+<polygon class="rm-pot" points="279,199 286,202.5 285,207 278,203.5"/>
+<ellipse class="rm-leaf2" cx="282" cy="196.5" rx="5" ry="2.8"/>
+<ellipse class="rm-leaf" cx="285.6" cy="194.6" rx="3.4" ry="2"/>
+<polygon class="rm-bookA" points="294,205.6 300.4,208.8 300.4,213.2 294,210"/>
+<polygon class="rm-bookC" points="300.4,208.8 305.6,211.4 305.6,215.6 300.4,213"/>
+<polygon class="rm-bookD" points="288,205.6 292,207.6 292,211.8 288,209.8"/>
+<!-- 창 커튼 -->
+<polygon class="rm-curtain" points="166,107.6 98,141.6 98,136 166,102"/>
+<polygon class="rm-curtain" points="98,142 105,138.6 105,193.6 98,197"/>
+<polygon class="rm-curtain" points="166,107.6 173,104.2 173,159.2 166,162.6"/>
+<!-- 전구 줄 (왼쪽 벽) -->
+<path class="rm-string" d="M200,64 Q184.6,72.4 169.2,84.1 Q153.8,95.4 138.4,99.6 Q123,107.6 107.6,115 Q92.2,122.2 76.8,130.3 Q61.4,135.6 46,141"/>
+<circle class="rm-bulb b1" cx="169.2" cy="85.6" r="1.5"/>
+<circle class="rm-bulb b2" cx="138.4" cy="101.1" r="1.5"/>
+<circle class="rm-bulb b3" cx="107.6" cy="116.5" r="1.5"/>
+<circle class="rm-bulb b4" cx="76.8" cy="131.8" r="1.5"/>
+<!-- 전구 줄 (오른쪽 벽) -->
+<path class="rm-string" d="M200,64 Q215.4,72.4 230.8,84.1 Q246.2,95.4 261.6,99.6 Q277,107.6 292.4,115 Q307.8,122.2 323.2,130.3 Q338.6,135.6 354,141"/>
+<circle class="rm-bulb b1" cx="230.8" cy="85.6" r="1.5"/>
+<circle class="rm-bulb b2" cx="261.6" cy="101.1" r="1.5"/>
+<circle class="rm-bulb b3" cx="292.4" cy="116.5" r="1.5"/>
+<circle class="rm-bulb b4" cx="323.2" cy="131.8" r="1.5"/>
 <!-- 바닥 그림자 -->
 <ellipse class="rm-shadow" cx="233" cy="230" rx="50" ry="26"/>
 <ellipse class="rm-shadow" cx="104" cy="260" rx="32" ry="17"/>
@@ -735,7 +869,7 @@
 <!-- 모니터 -->
 <polygon class="rm-woodFront" points="232,185 240,189 240,196 232,192"/>
 <polygon class="rm-woodSide" points="236,171 250,178 250,190 236,183"/>
-<polygon class="rm-glass" points="238,174 248,179 248,187 238,182"/>
+<polygon class="rm-glass lu-mon" points="238,174 248,179 248,187 238,182"/>
 <!-- 스탠드 -->
 <polygon class="rm-lamp" points="216,174 224,178 222,184 214,180"/>
 <polygon class="rm-leg" points="218,180 220,181 221,196 219,195"/>
@@ -758,6 +892,30 @@
 <polygon class="rm-bookB" points="100,220 113,217 113,229 100,232"/>
 <polygon class="rm-bookC" points="116,211 120,213 109,218 105,216"/>
 <polygon class="rm-bookC" points="105,216 120,213 120,225 105,228"/>
+<!-- 바닥 책더미 -->
+<polygon class="rm-bookA" points="160,292 176,300 176,304 160,296"/>
+<polygon class="rm-bookC" points="159,296 175,304 175,308 159,300"/>
+<polygon class="rm-bookB" points="161,300 174,306.5 174,310 161,303.5"/>
+<!-- 슬리퍼 -->
+<ellipse class="rm-slipper" cx="222" cy="309" rx="6.4" ry="3.4"/>
+<ellipse class="rm-slipper" cx="232" cy="313" rx="6.4" ry="3.4"/>
+<!-- 오른쪽 키 큰 화분 -->
+<g class="rm-plant2">
+<polygon class="rm-pot" points="313,268 330,276.5 328,289 312,280.5"/>
+<ellipse class="rm-leaf2" cx="318" cy="262" rx="12" ry="6.4"/>
+<ellipse class="rm-leaf2" cx="327" cy="255" rx="10" ry="5.6"/>
+<ellipse class="rm-leaf" cx="310" cy="255" rx="8.5" ry="4.8"/>
+</g>
+<!-- 왼쪽 스탠드 -->
+<line class="rm-stand" x1="166" y1="288" x2="166" y2="262"/>
+<polygon class="rm-lamp" points="158,262 174,262 170,250 162,250"/>
+<ellipse class="rm-lampShade" cx="166" cy="288" rx="9" ry="3"/>
+<!-- 벽 달력 (왼쪽 벽) -->
+<polygon class="rm-frame" points="52,224 80,238 80,215 52,201"/>
+<polygon class="rm-cal" points="55,223 77,234 77,218 55,207"/>
+<line class="rm-calLine" x1="55" y1="211.4" x2="77" y2="222.4"/>
+<line class="rm-calLine" x1="62.4" y1="215" x2="62.4" y2="218.2"/>
+<line class="rm-calLine" x1="69.7" y1="218.6" x2="69.7" y2="221.8"/>
 <!-- 화분 -->
 <g class="rm-plant">
 <polygon class="rm-pot" points="196,314 208,320 207,331 197,326"/>
@@ -766,6 +924,17 @@
 <ellipse class="rm-leaf2" cx="209" cy="305" rx="12" ry="7"/>
 </g>
 <ellipse class="rm-leaf" cx="98" cy="235" rx="8" ry="5"/>
+<!-- 바닥 고양이 -->
+<g class="rm-cat">
+<ellipse class="rm-shadow" cx="134" cy="315" rx="13" ry="4"/>
+<ellipse class="rm-catBody" cx="130" cy="308" rx="11.5" ry="6.6"/>
+<circle class="rm-catBody" cx="141" cy="302" r="5.6"/>
+<polygon class="rm-catBody" points="137.2,298.6 137.9,293.4 140.9,296.6"/>
+<polygon class="rm-catBody" points="143.6,297.8 146.8,294.4 146.2,299.4"/>
+<circle class="rm-catEye" cx="139.6" cy="302" r=".72"/>
+<circle class="rm-catEye" cx="143.2" cy="302" r=".72"/>
+<path class="rm-catTail" d="M119,309 q-8,-1.6 -8.6,-7.4"/>
+</g>
 <ellipse class="rm-leaf" cx="101" cy="238" rx="7" ry="4"/>
 <!-- 루나 (분홍 키링 인형이 일하는 중) -->
 <g class="lu">
@@ -805,10 +974,24 @@
 <path class="lu-steam" d="M242,210.8 q1.4,-1.8 0,-3.6"/>
 <path class="lu-steam lu-steam2" d="M244.4,211.4 q1.2,-1.6 0,-3.2"/>
 </g>
+<g class="lu-music">
+<g class="lu-note n1"><ellipse cx="250" cy="204" rx="2.4" ry="1.9" transform="rotate(-18 250 204)"/><path d="M252.2,204 L252.2,194.6"/></g>
+<g class="lu-note n2"><ellipse cx="258" cy="196" rx="2" ry="1.6" transform="rotate(-18 258 196)"/><path d="M259.8,196 L259.8,188.4"/></g>
+<g class="lu-note n3"><ellipse cx="243" cy="212" rx="1.7" ry="1.4" transform="rotate(-18 243 212)"/><path d="M244.6,212 L244.6,205.4"/></g>
+</g>
+<g class="lu-free">
+<rect x="140" y="252" width="40" height="12.4" rx="6.2"/>
+<text x="160" y="260.7" text-anchor="middle" font-size="7" font-weight="800" font-family="system-ui,sans-serif">자유시간 ♪</text>
+</g>
 <g class="lu-think">
 <circle class="lu-dot lu-dot1" cx="174" cy="200" r="1.3"/>
 <circle class="lu-dot lu-dot2" cx="178.2" cy="196" r="1.6"/>
 <circle class="lu-dot lu-dot3" cx="183" cy="192" r="1.9"/>
+</g>
+<g class="lu-zzz">
+<text x="173" y="212" font-size="6" font-weight="700" fill="#B98A93" font-family="system-ui,sans-serif">z</text>
+<text x="167.5" y="205" font-size="7.5" font-weight="700" fill="#B98A93" font-family="system-ui,sans-serif">z</text>
+<text x="160.5" y="196.5" font-size="9" font-weight="700" fill="#B98A93" font-family="system-ui,sans-serif">z</text>
 </g>
 </svg>
           <span class="lamp-glow" aria-hidden="true"></span>
@@ -825,6 +1008,18 @@
           <span>2개 방 · 11.30 기준</span>
           <span>루나 방</span>
         </div>
+      </div>
+
+      <div class="card" id="usgCard">
+        <div class="usg-top">
+          <h2>지금 루나 상태</h2>
+          <span class="usg-badge" id="usgBadge"><i></i><span id="usgBadgeTxt">일하는 중</span></span>
+        </div>
+        <div class="usg-bars">
+          <div class="usg-bar"><span class="nm">오늘</span><span class="tr"><span class="fl" id="usgDayFl" style="width:19%"></span></span><span class="vl" id="usgDayVl">19%</span></div>
+          <div class="usg-bar"><span class="nm">이번 달</span><span class="tr"><span class="fl" id="usgMonFl" style="width:11%"></span></span><span class="vl" id="usgMonVl">11%</span></div>
+        </div>
+        <p class="usg-note" id="usgNote">한도가 남아 있으면 <b>일하는 중</b>, 다 쓰면 <b>쉬는 중</b>으로 표시해요. 한도는 12월 1일 00:00에 다시 채워져요.</p>
       </div>
 
       <div class="card">
@@ -965,6 +1160,14 @@
           <button class="tk-ib" type="button" id="settokHide" aria-label="카드 숨기기" title="카드 숨기기">✕</button>
         </div>
         <p class="tk-status"><i></i>chat.gonipro.app · 방 열기 준비 완료 · 주소는 이 브라우저에만 저장돼요</p>
+        <div class="mo-row">
+          <div class="mo-lab">
+            <b>수다모드</b>
+            <span id="moState">켜짐 · 새 글에 답장해요</span>
+          </div>
+          <button class="mo-sw" type="button" id="moSwitch" role="switch" aria-checked="true"
+            aria-label="수다모드 켜기/끄기"></button>
+        </div>
         <div class="tk-sum">
           <div class="tk-sum-head">
             <b>셋톡 다실 방 최근 요약</b>
@@ -1612,6 +1815,108 @@ var THUMB = {"50566":"0,0","50479":"46,0","50478":"92,0","50564":"138,0","50567"
       try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){}
     });
   }
+})();
+</script>
+<script>
+(function(){
+  /* ── 수다모드 토글 ── */
+  var MKEY='luna.chatmode.v1';
+  var sw=document.getElementById('moSwitch');
+  var lab=document.getElementById('moState');
+  var pill=document.querySelector('.off-pill');
+  var on=true;
+  try{ var v=localStorage.getItem(MKEY); if(v==='off') on=false; }catch(e){}
+  function paint(){
+    if(sw) sw.setAttribute('aria-checked', on?'true':'false');
+    if(lab) lab.textContent = on ? '켜짐 · 새 글에 답장해요' : '꺼짐 · 조용히 지켜만 봐요';
+    if(pill){
+      pill.classList.toggle('is-off', !on);
+      pill.innerHTML = '<i></i>수다모드 ' + (on?'ON':'OFF');
+    }
+  }
+  paint();
+  if(sw){
+    sw.addEventListener('click',function(){
+      on=!on;
+      try{ localStorage.setItem(MKEY, on?'on':'off'); }catch(e){}
+      paint();
+    });
+  }
+
+  /* ── 한도 상태: 일하는 중 / 쉬는 중 ── */
+  var ST={day:19, month:11, dayReset:'2026-12-01T00:00:00+09:00', monthReset:'2026-12-01T00:00:00+09:00', at:'2026-11-30 20:05'};
+  var dayFl=document.getElementById('usgDayFl'), monFl=document.getElementById('usgMonFl');
+  var dayVl=document.getElementById('usgDayVl'), monVl=document.getElementById('usgMonVl');
+  var badge=document.getElementById('usgBadge'), btxt=document.getElementById('usgBadgeTxt');
+  var note=document.getElementById('usgNote'), art=document.getElementById('roomArt');
+
+  function fmtReset(iso){
+    var d=new Date(iso); if(isNaN(d)) return '';
+    var mm=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2);
+    return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+
+      ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  }
+  function setBar(fl,vl,pct){
+    pct=Math.max(0,Math.min(100,Math.round(pct)));
+    if(fl) fl.style.width=pct+'%';
+    if(vl) vl.textContent=pct+'%';
+  }
+  function paintStatus(){
+    setBar(dayFl,dayVl,ST.day); setBar(monFl,monVl,ST.month);
+    var blocked = ST.day>=100 || ST.month>=100;
+    var which = ST.day>=100 ? 'day' : 'month';
+    if(badge){
+      badge.classList.toggle('rest', blocked);
+      if(btxt) btxt.textContent = blocked ? '쉬는 중' : '일하는 중';
+    }
+    if(art && manual===null) art.classList.toggle('lu-sleep', blocked);
+    if(note){
+      if(blocked){
+        note.innerHTML = (which==='day'?'오늘':'이번 달')+' 한도를 다 써서 <b>쉬는 중</b>이에요. '+
+          fmtReset(which==='day'?ST.dayReset:ST.monthReset)+'에 다시 채워지면 <b>일하는 중</b>으로 돌아와요.';
+      }else{
+        note.innerHTML = '한도가 남아 있어서 <b>일하는 중</b>이에요. 오늘 한도는 '+
+          fmtReset(ST.dayReset)+'에 다시 채워져요. · '+ST.at+' 기준';
+      }
+    }
+  }
+  /* ── 방 안 상태 토글 (일하는 중 ↔ 쉬는 중) ── */
+  var RKEY='luna.roomstate.v1';      // 'work' | 'rest'
+  var manual=null;
+  try{ manual=localStorage.getItem(RKEY); }catch(e){}
+  var rbtn=document.getElementById('roomState'), rtxt=document.getElementById('roomStateTxt');
+
+  function applyRest(rest, isManual){
+    if(art) art.classList.toggle('lu-sleep', rest);
+    if(rbtn){
+      rbtn.classList.toggle('rest', rest);
+      rbtn.setAttribute('aria-pressed', rest?'true':'false');
+      rbtn.setAttribute('aria-label', rest?'지금 쉬는 중 · 눌러서 일하는 중으로':'지금 일하는 중 · 눌러서 쉬는 중으로');
+    }
+    if(rtxt) rtxt.textContent = rest?'쉬는 중':'일하는 중';
+    if(badge){ badge.classList.toggle('rest', rest); if(btxt) btxt.textContent = rest?'쉬는 중':'일하는 중'; }
+    if(isManual && note){
+      note.innerHTML = rest
+        ? '직접 <b>쉬는 중</b>으로 바꿨어요. 컴퓨터를 끄고 자유시간을 보내는 중이에요. 다시 누르면 <b>일하는 중</b>으로 돌아와요.'
+        : '직접 <b>일하는 중</b>으로 바꿨어요. 오늘 한도는 '+fmtReset(ST.dayReset)+'에 다시 채워져요. · '+ST.at+' 기준';
+    }
+  }
+  function baseRest(){ return ST.day>=100 || ST.month>=100; }
+  // 수동 선택이 있으면 그것을, 없으면 한도 기준
+  var restNow = manual==='rest' ? true : (manual==='work' ? false : baseRest());
+  applyRest(restNow, manual!==null);
+  if(rbtn){
+    rbtn.addEventListener('click',function(){
+      restNow=!restNow;
+      manual = restNow?'rest':'work';
+      try{ localStorage.setItem(RKEY, manual); }catch(e){}
+      applyRest(restNow, true);
+    });
+  }
+
+  paintStatus();
+  // paintStatus 는 한도만 보고 클래스를 다시 정하므로, 수동 상태가 있으면 덮어쓴다
+  if(manual!==null) applyRest(restNow, true);
 })();
 </script>
 </body>
