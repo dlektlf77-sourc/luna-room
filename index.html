@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- LUNAVER 2026-11-30T2125 deskwork desk-luna -->
+<!-- LUNAVER 2026-11-30T2140 deskwork desk-luna chatmode-anim -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -209,6 +209,46 @@
   .mo-sw[aria-checked="true"]::after{transform:translateX(20px)}
   .mo-sw:active::after{width:23px}
   .mo-sw[aria-checked="true"]:active::after{transform:translateX(17px)}
+
+  /* ── 수다모드 애니메이션 ── */
+  /* 켜짐: 손잡이에서 분홍 음표가 피어오르고 스위치가 부드럽게 숨쉬듯 빛난다 */
+  .mo-sw .mo-glow{position:absolute;inset:-5px;border-radius:999px;pointer-events:none;opacity:0}
+  .mo-sw[aria-checked="true"] .mo-glow{
+    opacity:1;box-shadow:0 0 0 0 rgba(201,115,127,.42);
+    animation:moBreath 2.8s ease-in-out infinite}
+  .mo-note{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+  .mo-note span{position:absolute;left:0;top:0;font-size:11px;line-height:1;font-weight:800;
+    color:#C9737F;opacity:0;transform-origin:50% 50%}
+  .mo-sw[aria-checked="true"] .mo-note span{animation:moNote 3.2s ease-out infinite}
+  .mo-sw[aria-checked="true"] .mo-note span:nth-child(2){animation-delay:1.05s}
+  .mo-sw[aria-checked="true"] .mo-note span:nth-child(3){animation-delay:2.1s}
+  .mo-sw[aria-checked="false"] .mo-glow{
+    opacity:1;animation:moCalm 4.6s ease-in-out infinite}
+  /* 꺼짐: 회색 스위치 손잡이가 아주 느리게 숨쉬고, z 자국이 흐릿하게 */
+  .mo-sw[aria-checked="false"] .mo-note span{color:#B6AB9C;animation:moHush 5.4s ease-in-out infinite}
+  .mo-sw[aria-checked="false"] .mo-note span:nth-child(2){animation-delay:1.8s}
+  .mo-sw[aria-checked="false"] .mo-note span:nth-child(3){animation-delay:3.6s}
+  @keyframes moBreath{0%,100%{box-shadow:0 0 0 0 rgba(201,115,127,.42)}55%{box-shadow:0 0 0 6px rgba(201,115,127,0)}}
+  @keyframes moNote{0%{opacity:0;transform:translate(-50%,-50%) translate(0,2px) scale(.7) rotate(-8deg)}
+    18%{opacity:.95}
+    70%{opacity:.55}
+    100%{opacity:0;transform:translate(-50%,-50%) translate(9px,-19px) scale(1.02) rotate(12deg)}}
+  @keyframes moCalm{0%,100%{box-shadow:0 0 0 0 rgba(140,132,120,0)}50%{box-shadow:0 0 0 4px rgba(140,132,120,.16)}}
+  @keyframes moHush{0%,100%{opacity:0;transform:translate(-50%,-50%) translate(0,1px) scale(.85)}
+    40%{opacity:.34}
+    70%{opacity:.12}
+    100%{opacity:0;transform:translate(-50%,-50%) translate(5px,-10px) scale(.95)}}
+  /* 라벨 옆 상태 점도 같이 움직인다 */
+  .mo-lab b{position:relative}
+  .mo-lab b::after{content:"";position:absolute;right:-9px;top:3px;width:5px;height:5px;
+    border-radius:50%;background:var(--rose);opacity:0}
+  .mo-row.is-on .mo-lab b::after{opacity:1;animation:moDot 2.6s ease-in-out infinite}
+  @keyframes moDot{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){
+    .mo-sw[aria-checked] .mo-glow,.mo-sw[aria-checked] .mo-note span,
+    .mo-row.is-on .mo-lab b::after{animation:none}
+    .mo-sw[aria-checked="false"] .mo-note span{opacity:0}
+  }
 
   /* ── 한도 근무 상태 ── */
   .usg-top{display:flex;align-items:center;gap:8px}
@@ -1700,13 +1740,16 @@ body{margin:0;background:#F7EDE4;width:430px;font-family:system-ui}
           <button class="tk-ib" type="button" id="settokHide" aria-label="카드 숨기기" title="카드 숨기기">✕</button>
         </div>
         <p class="tk-status"><i></i>chat.gonipro.app · 방 열기 준비 완료 · 주소는 이 브라우저에만 저장돼요</p>
-        <div class="mo-row">
+        <div class="mo-row is-on">
           <div class="mo-lab">
             <b>수다모드</b>
             <span id="moState">켜짐 · 새 글에 답장해요</span>
           </div>
           <button class="mo-sw" type="button" id="moSwitch" role="switch" aria-checked="true"
-            aria-label="수다모드 켜기/끄기"></button>
+            aria-label="수다모드 켜기/끄기">
+            <span class="mo-glow"></span>
+            <span class="mo-note" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></span>
+          </button>
         </div>
         <div class="tk-sum">
           <div class="tk-sum-head">
@@ -2366,8 +2409,10 @@ var THUMB = {"50566":"0,0","50479":"46,0","50478":"92,0","50564":"138,0","50567"
   var pill=document.querySelector('.off-pill');
   var on=true;
   try{ var v=localStorage.getItem(MKEY); if(v==='off') on=false; }catch(e){}
+  var rowEl = document.querySelector('.mo-row');
   function paint(){
     if(sw) sw.setAttribute('aria-checked', on?'true':'false');
+    if(rowEl) rowEl.classList.toggle('is-on', on);
     if(lab) lab.textContent = on ? '켜짐 · 새 글에 답장해요' : '꺼짐 · 조용히 지켜만 봐요';
     if(pill){
       pill.classList.toggle('is-off', !on);
